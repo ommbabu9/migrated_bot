@@ -1,0 +1,2 @@
+MODE = "PAPER"      # PAPER | LIVE
+CONFIRM_LIVE = False

@@ -1,0 +1,123 @@
+# 🚀 LIVE EXECUTOR — FINAL CLASS VERSION
+# Jai Jagannath 🙏
+
+from option_bot.token_manager import get_kite
+from option_bot.utils.market_time import is_market_open
+from option_bot.logs.trade_logger import log_trade
+from option_bot.logs.execution_logger import log_open, log_close
+
+
+class LiveExecutor:
+
+    def __init__(self):
+        self.kite = get_kite()
+        self._entry_data = {}
+
+    # ---------------- PLACE ORDER ----------------
+    def place(self, symbol, side, qty, price=None, tag=None):
+
+        if not is_market_open():
+            print("🔒 Market closed — order blocked")
+            return None
+
+        try:
+            transaction_type = (
+                self.kite.TRANSACTION_TYPE_BUY
+                if side == "BUY"
+                else self.kite.TRANSACTION_TYPE_SELL
+            )
+
+            order_id = self.kite.place_order(
+                variety=self.kite.VARIETY_REGULAR,
+                exchange=self.kite.EXCHANGE_NFO,
+                tradingsymbol=symbol,
+                transaction_type=transaction_type,
+                quantity=qty,
+                product=self.kite.PRODUCT_MIS,
+                order_type=self.kite.ORDER_TYPE_LIMIT,
+                price=price
+            )
+
+            self._entry_data[order_id] = {
+                "price": price,
+                "type": "CE" if symbol.endswith("CE") else "PE"
+            }
+
+            log_open(
+                trade_id=order_id,
+                order_id=order_id,
+                symbol=symbol,
+                side=side,
+                qty=qty,
+                price=price
+            )
+
+            print(f"✅ LIVE ORDER: {symbol} {side} x{qty}")
+
+            return {"trade_id": order_id}
+
+        except Exception as e:
+            print("❌ LIVE ORDER FAILED:", e)
+            return None
+
+    # ---------------- EXIT ----------------
+    def exit(self, trade_id, symbol, side, qty, exit_price, reason):
+
+        try:
+            exit_side = "SELL" if side == "BUY" else "BUY"
+
+            transaction_type = (
+                self.kite.TRANSACTION_TYPE_BUY
+                if exit_side == "BUY"
+                else self.kite.TRANSACTION_TYPE_SELL
+            )
+
+            self.kite.place_order(
+                variety=self.kite.VARIETY_REGULAR,
+                exchange=self.kite.EXCHANGE_NFO,
+                tradingsymbol=symbol,
+                transaction_type=transaction_type,
+                quantity=qty,
+                product=self.kite.PRODUCT_MIS,
+                order_type=self.kite.ORDER_TYPE_LIMIT,
+                price=exit_price
+            )
+
+            entry = self._entry_data.get(trade_id)
+
+            if entry:
+                pnl = (exit_price or 0) - (entry["price"] or 0)
+
+                log_close(
+                    trade_id=trade_id,
+                    order_id=trade_id,
+                    price=exit_price,
+                    reason=reason,
+                    pnl=pnl
+                )
+
+                log_trade({
+                    "engine": "LABOUR",
+                    "symbol": symbol,
+                    "premium_pnl": round(pnl, 2),
+                    "type": entry["type"]
+                })
+
+                self._entry_data.pop(trade_id, None)
+
+            print(f"🧹 EXIT LIVE: {symbol} | {reason}")
+
+        except Exception as e:
+            print("❌ EXIT FAILED:", e)
+
+    # ---------------- LTP ----------------
+    def ltp(self, symbol):
+
+        try:
+            kite_symbol = f"NFO:{symbol}"
+            data = self.kite.ltp(kite_symbol)
+            return data[kite_symbol]["last_price"]
+
+        except Exception as e:
+            print(f"❌ LTP FAILED {symbol}:", e)
+            return None

@@ -1,0 +1,826 @@
+# ==========================================
+import option_bot.runtime.shared_state as shared_state
+from option_bot.brain.flow_v2 import FlowV2
+from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
+from option_bot.runtime.shared_state import get_memory_summary, get_pcr_trend, get_oi_trend, get_option_chain_score
+# 🧠 ADAPTIVE BRAIN CONTROLLER (HYBRID)
+# TREND + RANGE + FLOW ADAPTIVE
+# ==========================================
+
+class BrainController:
+
+    def __init__(self, log):
+
+        self.log = log
+
+        self.flow_history = []
+        self.close_history = []
+
+        self.cooldown = 0
+        self.flow_v2 = FlowV2()
+        self.last_signal = None
+
+        self.option_chain = OptionChainConfirmation()
+
+
+    def on_candle(self, candle, flow):
+
+        self.log(
+            "DOCTOR",
+            f"ENTER cooldown={self.cooldown} close_hist={len(self.close_history)} flow_hist={len(self.flow_history)} flow={flow}"
+        )
+
+        close = candle["close"]
+
+        # =====================================
+        # COOLDOWN
+        # =====================================
+        if self.cooldown > 0:
+            self.cooldown -= 1
+            return None
+
+        # =====================================
+        # STORE CLOSE
+        # =====================================
+        self.close_history.append(close)
+
+        if len(self.close_history) > 7:
+            self.close_history.pop(0)
+
+        if len(self.close_history) < 5:
+            return None
+
+        # =====================================
+        # STORE FLOW
+        # =====================================
+        self.flow_history.append(flow)
+
+        if len(self.flow_history) > 5:
+            self.flow_history.pop(0)
+
+        if len(self.flow_history) < 5:
+            return None
+
+
+        avg_flow = sum(self.flow_history) / len(self.flow_history)
+
+        flow_v2 = self.flow_v2.calculate(candle, flow)
+
+        self.log(
+            "FLOW_V2",
+            f"V1={flow:.2f} V2={flow_v2:.2f}"
+        )
+
+
+        # =====================================
+        # OPTION CHAIN MEMORY
+        # =====================================
+        memory = get_memory_summary(10)
+        last = shared_state.option_chain_memory[-1]['time'] if shared_state.option_chain_memory else 'EMPTY'
+        print(f"[DEBUG_BRAIN] ID={id(shared_state.option_chain_memory)} LEN={len(shared_state.option_chain_memory)} LAST={last}")
+        pcr_trend = get_pcr_trend()
+        oi_trend = get_oi_trend()
+        oc_score = get_option_chain_score()
+        self.log("TRACE_OC", f"OC_SCORE={oc_score}")
+
+        # =====================================
+        # TREND DETECTION
+        # =====================================
+        up_count = 0
+        down_count = 0
+
+        for i in range(1, len(self.close_history)):
+
+            if self.close_history[i] > self.close_history[i - 1]:
+                up_count += 1
+
+            elif self.close_history[i] < self.close_history[i - 1]:
+                down_count += 1
+
+        if up_count >= 3 and avg_flow > 0:
+           trend = "UP"
+
+        elif down_count >= 3 and avg_flow < 0:
+             trend = "DOWN"
+
+        else:
+             trend = "RANGE"
+
+        # =====================================
+        # OVERRIDE WITH DOW THEORY STRUCTURE
+        # =====================================
+        structure_trend = getattr(shared_state, "latest_trend", "RANGE")
+
+        if structure_trend in ("UP", "DOWN"):
+            trend = structure_trend
+
+        latest_bos = getattr(shared_state, "latest_bos", False)
+        latest_bos_direction = getattr(shared_state, "latest_bos_direction", None)
+
+        latest_choc = getattr(shared_state, "latest_choc", False)
+        latest_choc_direction = getattr(shared_state, "latest_choc_direction", None)
+
+        self.log(
+            "STRUCTURE",
+            f"BOS={latest_bos} BOS_DIR={latest_bos_direction} "
+            f"CHOCH={latest_choc} CHOCH_DIR={latest_choc_direction}"
+        )
+
+        self.log(
+            "STRUCTURE",
+            f"TREND={structure_trend} ACTIVE={trend}"
+        )
+        # =====================================
+        # ZONE DETECTION
+        # =====================================
+        recent_high = max(self.close_history)
+        recent_low = min(self.close_history)
+
+        if close >= recent_high - 7:
+            zone = "HIGH"
+
+        elif close <= recent_low + 7:
+            zone = "LOW"
+
+        else:
+            zone = "MID"
+
+        # =====================================
+        # VOLATILITY
+        # =====================================
+        candle_range = candle["high"] - candle["low"]
+
+        if candle_range >= 18:
+            volatility = "HIGH"
+
+        elif candle_range <= 7:
+            volatility = "LOW"
+
+        else:
+            volatility = "NORMAL"
+
+        # =====================================
+        # MARKET MODE DETECTOR
+        # =====================================
+
+        market_mode = "ROTATIONAL"
+
+        if volatility == "HIGH":
+
+            if trend in ("UP", "DOWN"):
+
+                if abs(avg_flow) >= 6.0:
+                    market_mode = "EXPLOSIVE"
+
+                elif abs(avg_flow) >= 3.0:
+                    market_mode = "TRENDING"
+
+                else:
+                    market_mode = "TRAP_HEAVY"
+
+        elif volatility == "LOW":
+
+            market_mode = "SIDEWAYS"
+
+        else:
+
+            if trend == "RANGE":
+                market_mode = "CHOP"
+
+            else:
+                market_mode = "BALANCED"
+
+        # =====================================
+        # CONFIDENCE SCORE
+        # =====================================
+
+        confidence = 20
+
+        # TREND QUALITY
+        if trend in ("UP", "DOWN"):
+            confidence += 20
+
+        # FLOW QUALITY
+        if abs(avg_flow) >= 3.0:
+            confidence += 20
+
+        if abs(avg_flow) >= 6.0:
+            confidence += 10
+
+        # VOLATILITY QUALITY
+        if volatility == "HIGH":
+            confidence += 20
+
+        elif volatility == "NORMAL":
+            confidence += 10
+
+        # MARKET MODE QUALITY
+        if market_mode == "EXPLOSIVE":
+            confidence += 20
+
+        elif market_mode == "TRENDING":
+            confidence += 10
+
+        # CAP
+        if confidence > 100:
+            confidence = 100
+
+        # =====================================
+        # PHASE-0 : SINGLE CONFIDENCE PIPELINE
+        # =====================================
+        raw_confidence = confidence
+        final_confidence = raw_confidence
+
+        # =====================================
+        # DEBUG
+        # =====================================
+
+        self.log(
+            "DEBUG",
+            f"conf={confidence}% "
+            f"mode={market_mode} "
+            f"zone={zone} "
+            f"trend={trend} "
+            f"flow={flow:.2f} "
+            f"avg={avg_flow:.2f} "
+            f"vol={volatility}"
+        )
+
+        # =====================================
+        # BLOCK DEAD MARKET
+        # =====================================
+
+        if volatility == "LOW":
+            return None
+
+        signal = None
+
+        ce_trend = trend == "UP"
+        ce_zone = zone == "HIGH"
+        ce_flow = flow > 5
+        ce_avg = avg_flow > 1.5
+        ce_close = close > self.close_history[-2]
+
+        pe_trend = trend == "DOWN"
+        pe_zone = zone == "LOW"
+        pe_flow = flow < -5
+        pe_avg = avg_flow < -1.5
+        pe_close = close < self.close_history[-2]
+
+        print(
+            f"[DIRECT_CHECK] "
+            f"CE T={ce_trend} Z={ce_zone} F={ce_flow} A={ce_avg} C={ce_close} | "
+            f"PE T={pe_trend} Z={pe_zone} F={pe_flow} A={pe_avg} C={pe_close}"
+        )
+
+        # =====================================
+        # 🔄 ALWAYS UPDATE LIVE FLOW
+        shared_state.latest_flow = flow
+        shared_state.latest_trend = trend
+        shared_state.latest_zone = zone
+        shared_state.latest_market_mode = market_mode
+        shared_state.latest_confidence = final_confidence
+
+        shared_state.update_market_intelligence(
+            flow=flow,
+            trend=trend,
+            zone=zone,
+            market_mode=market_mode,
+            confidence=final_confidence
+        )
+
+        self.log(
+            "FORENSIC_STATE_WRITE",
+            f"FLOW={flow:.2f} | "
+            f"TREND={trend} | "
+            f"ZONE={zone} | "
+            f"MODE={market_mode} | "
+            f"CONF={final_confidence}"
+        )
+        # =====================================
+        # AI CONFIDENCE FUSION (LOG ONLY)
+        # =====================================
+        ai_bonus = 0
+        confirmation_bonus = 0
+
+        if oc_score >= 60:
+            confirmation_bonus = 5
+        elif oc_score <= -60:
+            confirmation_bonus = -5
+
+        if oc_score >= 25:
+            ai_bonus += 5
+        elif oc_score <= -25:
+            ai_bonus -= 5
+
+        fused_conf = max(
+            0,
+            min(100, final_confidence + ai_bonus + confirmation_bonus)
+        )
+
+        effective_final = fused_conf
+        final_confidence = effective_final
+        self.log(
+            "AI_FUSION",
+            f"RAW={raw_confidence} | "
+            f"AI={ai_bonus:+d} | "
+            f"OC_BONUS={confirmation_bonus:+d} | "
+            f"EFFECTIVE={effective_final} | "
+            f"OC_SCORE={oc_score}"
+        )
+
+        # CONF_PIPELINE moved after OC_V4 (Commit-1B.3C)
+
+        import option_bot.runtime.shared_state as ss
+        self.log(
+            "OC_DEBUG",
+            f"MODULE={id(ss)} LIST={id(ss.option_chain_memory)} LEN={len(ss.option_chain_memory)}"
+        )
+
+        self.log(
+            "OPTION_MEMORY",
+            f"MEMORY={memory} | "
+            f"PCR_TREND={pcr_trend} | "
+            f"OI_TREND={oi_trend} | "
+            f"OC_SCORE={oc_score}"
+        )
+
+        # =====================================
+
+
+        # =====================================
+        # 🚫 MARKET MODE FILTER
+        # =====================================
+
+        if market_mode in ("SIDEWAYS", "CHOP", "TRAP_HEAVY"):
+
+            self.log(
+                "FILTER",
+                f"🚫 SKIP MARKET MODE = {market_mode}"
+            )
+
+            return None
+
+        # =====================================
+        # 🧠 GOLD FILTER — BALANCED TRAP BLOCK
+        # =====================================
+
+        if (
+            market_mode == "BALANCED"
+            and trend == "UP"
+            and zone == "HIGH"
+            and flow >= 14
+        ):
+
+            self.log(
+                "FILTER",
+                f"🚫 SKIP BALANCED HIGH-UP TRAP | FLOW={flow:.2f}"
+            )
+
+            return None
+
+        # =====================================
+        # 🚀 TREND CONTINUATION LOGIC
+        # =====================================
+
+        # CE CONTINUATION
+        if (
+            trend == "UP"
+            and zone == "HIGH"
+            and flow > 5
+            and avg_flow > 1.5
+            and (
+                not latest_bos
+                or latest_bos_direction == "UP"
+            )
+            and close > self.close_history[-2]
+        ):
+            signal = "CE"
+
+        # PE CONTINUATION
+        elif (
+            trend == "DOWN"
+            and zone == "LOW"
+            and flow < -5
+            and avg_flow < -1.5
+            and (
+                not latest_bos
+                or latest_bos_direction == "DOWN"
+            )
+            and close < self.close_history[-2]
+        ):
+            signal = "PE"
+
+        # =====================================
+        # 🔄 RANGE REVERSAL LOGIC
+        # =====================================
+
+        # LOW REVERSAL BUY
+        elif (
+            trend == "RANGE"
+            and zone == "LOW"
+            and flow > 5
+            and close > self.close_history[-2]
+        ):
+            signal = "CE"
+
+        # HIGH REVERSAL SELL
+        elif (
+            trend == "RANGE"
+            and zone == "HIGH"
+            and flow < -5
+            and close < self.close_history[-2]
+        ):
+            signal = "PE"
+
+        self.log(
+            "DOCTOR",
+            f"SIGNAL={signal} trend={trend} zone={zone} flow={flow:.2f} avg={avg_flow:.2f}"
+        )
+
+        # =====================================
+        # SAME SIGNAL BLOCK
+        # =====================================
+
+        if self.cooldown > 0:
+            self.cooldown -= 1
+
+        if (
+            signal is not None
+            and signal == self.last_signal
+            and self.cooldown > 0
+        ):
+            self.log("DOCTOR","BLOCKED: SAME_SIGNAL")
+            return None
+
+        # =====================================
+        # FINAL SIGNAL
+        # =====================================
+
+        if signal:
+
+            # =====================================
+            # OPTION CHAIN V4 ADVISORY LAYER
+            # =====================================
+
+            analysis = getattr(shared_state, "last_option_chain_analysis", None)
+
+            if analysis:
+
+                confirmation = self.option_chain.confirm(analysis)
+
+                confirmation_bonus = confirmation["confidence_bonus"]
+
+                final_confidence = max(
+                    0,
+                    min(100, final_confidence + confirmation_bonus)
+                )
+                self.log(
+                    "OC_V4",
+                    f"SCORE={confirmation['score']} | "
+                    f"DIR={confirmation['direction']} | "
+                    f"AGE={confirmation['age_mode']} | "
+                    f"BONUS={confirmation['confidence_bonus']} | "
+                    f"STATE={confirmation['trade_permission'].get(signal, 'ALLOW')}"
+                )
+
+                state = confirmation["trade_permission"].get(signal, "ALLOW")
+
+                if state == "BLOCK":
+                    self.log(
+                        "FILTER",
+                        f"🚫 OPTION CHAIN BLOCK ({signal}) | Score={confirmation['score']}"
+                    )
+                    self.log("DOCTOR", "BLOCKED: OPTION_CHAIN")
+                    return None
+
+                elif state == "CAUTION":
+
+                    self.log(
+                        "OC_WARN",
+                        f"⚠️ Advisory CAUTION ({signal}) | Confidence Reduced"
+                    )
+
+
+            self.log(
+                "CONF_PIPELINE",
+                f"RAW={raw_confidence} | "
+                f"AI={ai_bonus:+d} | "
+                f"OC={confirmation_bonus:+d} | "
+                f"FINAL={final_confidence} | "
+                f"MODE={market_mode}"
+            )
+
+            # =====================================
+            # 🧠 STORY ENGINE / MARKET MEMORY
+            # =====================================
+
+            story_flags = []
+
+            # market memory
+            if not hasattr(self, "market_memory"):
+                self.market_memory = []
+
+            self.market_memory.append({
+                "trend": trend,
+                "zone": zone,
+                "flow": flow,
+                "mode": market_mode,
+                "close": close
+            })
+
+            self.market_memory = self.market_memory[-20:]
+
+            # -------------------------
+            # TREND FATIGUE
+            # -------------------------
+            trend_count = 0
+
+            for m in reversed(self.market_memory):
+
+                if trend == "UP" and m["trend"] == "UP":
+                    trend_count += 1
+
+                elif trend == "DOWN" and m["trend"] == "DOWN":
+                    trend_count += 1
+
+                else:
+                    break
+
+            if trend_count >= 8:
+                story_flags.append("TREND_FATIGUE")
+
+            # -------------------------
+            # LATE TREND CHASE
+            # -------------------------
+            if (
+                trend_count >= 7
+                and zone == "HIGH"
+                and signal == "CE"
+                and flow > 5
+            ):
+                story_flags.append("LATE_CE_CHASE")
+
+            if (
+                trend_count >= 7
+                and zone == "LOW"
+                and signal == "PE"
+                and flow < -5
+            ):
+                story_flags.append("LATE_PE_CHASE")
+
+            # -------------------------
+            # REGIME CHANGE
+            # -------------------------
+            recent_modes = []
+
+            for m in self.market_memory[-5:]:
+                recent_modes.append(m["mode"])
+
+            if len(set(recent_modes)) >= 3:
+                story_flags.append("REGIME_SHIFT")
+
+            if story_flags:
+                self.log(
+                    "STORY",
+                    f"🧠 STORY WARNING | "
+                    f"{signal} | "
+                    f"{' | '.join(story_flags)} | "
+                    f"trend_count={trend_count}"
+                )
+
+            # HIGH CONFIDENCE DANGEROUS BLOCK
+            if (
+                (
+                    "LATE_CE_CHASE" in story_flags
+                    or
+                    "LATE_PE_CHASE" in story_flags
+                )
+                and final_confidence <= 70
+            ):
+                self.log(
+                    "FILTER",
+                    f"🚫 BLOCK STORY TRADE | "
+                    f"{signal} | "
+                    f"flags={','.join(story_flags)}"
+                )
+                self.log("DOCTOR","BLOCKED: STORY_OR_DNA")
+                return None
+
+            # =====================================
+            # 🧬 SURVIVAL INTELLIGENCE (LOG ONLY)
+            # =====================================
+
+            survival_flags = []
+
+            if market_mode == "TRAP_HEAVY":
+                survival_flags.append("TRAP_HEAVY")
+
+            if len(self.flow_history) >= 4:
+                recent_flow = self.flow_history[-5:]
+                flips = 0
+
+                for i in range(1, len(recent_flow)):
+                    prev = recent_flow[i - 1]
+                    curr = recent_flow[i]
+
+                    if (prev > 0 and curr < 0) or (prev < 0 and curr > 0):
+                        flips += 1
+
+                if flips >= 3:
+                    survival_flags.append("FLOW_FLIP")
+
+            if trend == "RANGE" and volatility == "HIGH":
+                survival_flags.append("ROTATIONAL")
+
+            if final_confidence <= 50:
+                survival_flags.append("LOW_CONF")
+
+            if survival_flags:
+                self.log(
+                    "SURVIVAL",
+                    f"⚠️ DNA WARNING | "
+                    f"{signal} | "
+                    f"{' | '.join(survival_flags)} | "
+                    f"mode={market_mode} "
+                    f"conf={confidence}% "
+                    f"flow={flow:.2f}"
+                )
+
+            # =====================================
+            # AI ENTRY SAFETY FILTER
+            # =====================================
+            strong_trend = (
+                final_confidence >= 90
+                and market_mode in ("TRENDING", "EXPLOSIVE")
+                and abs(flow) >= 15
+            )
+
+            flow_flip_risk = "FLOW_FLIP" in survival_flags
+
+            doctor_weak = final_confidence < 60
+            option_weak = oc_score <= 0
+
+            if flow_flip_risk:
+                self.log(
+                    "SURVIVAL",
+                    f"🧬 FLOW_FLIP ADVISOR | doctor_weak={doctor_weak} | option_weak={option_weak} | OC={oc_score} | CONF={final_confidence}"
+                )
+
+                if doctor_weak and option_weak and not strong_trend:
+                    self.log(
+                        "FILTER",
+                        "🚫 FLOW_FLIP CONSENSUS -> NO TRADE"
+                    )
+                    self.log("DOCTOR","BLOCKED: FLOW_FLIP_CONSENSUS")
+                    return None
+
+            # =====================================
+            # 🔬 TOP CHASE FORENSICS (LOG ONLY)
+            # =====================================
+
+            top_chase_flags = []
+
+            if (
+                signal == "CE"
+                and market_mode == "EXPLOSIVE"
+                and zone == "HIGH"
+            ):
+
+                if avg_flow < 8:
+                    top_chase_flags.append("WEAK_AVG")
+
+                if "FLOW_FLIP" in survival_flags:
+                    top_chase_flags.append("FLOW_FLIP")
+
+                if "REGIME_SHIFT" in story_flags:
+                    top_chase_flags.append("REGIME_SHIFT")
+
+                if top_chase_flags:
+                    self.log(
+                        "FORENSICS",
+                        f"🧪 TOP_CHASE_RISK | "
+                        f"{signal} | "
+                        f"flags={','.join(top_chase_flags)} | "
+                        f"flow={flow:.2f} "
+                        f"avg={avg_flow:.2f}"
+                    )
+
+            # =====================================
+            # 🛡 SAFE DNA BLOCK (PROVEN CASE ONLY)
+            # =====================================
+            if (
+                "FLOW_FLIP" in survival_flags
+                and "LOW_CONF" in survival_flags
+            ):
+                self.log(
+                    "FILTER",
+                    "🚫 BLOCK DNA TRADE | "
+                    f"{signal} | "
+                    f"flags={','.join(survival_flags)}"
+                )
+                self.log("DOCTOR","BLOCKED: STORY_OR_DNA")
+                return None
+
+            self.log(
+                "FORENSIC",
+                f"GATE_CHECK mode={market_mode} conf={final_confidence} signal={signal} vol={volatility}"
+            )
+
+            # =====================================
+            # AI QUALITY GATE
+            # =====================================
+            if market_mode == "BALANCED" and final_confidence < 70:
+                self.log(
+                    "FILTER",
+                    f"🚫 AI QUALITY GATE | BALANCED raw={confidence}% final={final_confidence}%"
+                )
+                self.log("DOCTOR","BLOCKED: LOW_QUALITY_BALANCED")
+                self.log("FORENSIC","BLOCKED_BY_AI_GATE")
+                return None
+
+            board = shared_state.get_market_intelligence()
+
+            reasons = []
+
+            if board.get("trend") == "UP":
+                reasons.append("TREND_UP")
+            elif board.get("trend") == "DOWN":
+                reasons.append("TREND_DOWN")
+
+            if board.get("flow", 0) > 0:
+                reasons.append("FLOW_POSITIVE")
+            elif board.get("flow", 0) < 0:
+                reasons.append("FLOW_NEGATIVE")
+
+            pcr = board.get("pcr")
+            if pcr is not None:
+                if pcr > 1:
+                    reasons.append("PCR_BULLISH")
+                elif pcr < 1:
+                    reasons.append("PCR_BEARISH")
+
+
+            entry_bias = "NEUTRAL"
+
+            if signal == "CE":
+                entry_bias = "BULLISH"
+            elif signal == "PE":
+                entry_bias = "BEARISH"
+
+            shared_state.update_market_intelligence(
+                entry_bias=entry_bias,
+                reason=story_flags + survival_flags
+            )
+
+            self.log(
+                "MARKET_CONTEXT",
+                f"DIR={signal} | "
+                f"MODE={board.get('market_mode')} | "
+                f"CONF={board.get('confidence')} | "
+                f"PCR={board.get('pcr')} | "
+                f"BIAS={board.get('market_bias')} | "
+                f"BIAS_SCORE={board.get('market_bias_score')} | "
+                f"DOM={board.get('dominant_side')} | "
+                f"OC={board.get('oc_score')} | "
+                f"REASONS={','.join(reasons)}"
+            )
+
+            self.log(
+                "FORENSIC_ENTRY",
+                f"DIR={signal} | "
+                f"CONF={final_confidence} | "
+                f"FLOW={flow:.2f} | "
+                f"AVG={avg_flow:.2f} | "
+                f"MODE={market_mode} | "
+                f"TREND={trend} | "
+                f"ZONE={zone} | "
+                f"OC={oc_score}"
+            )
+
+            self.last_signal = signal
+            self.cooldown = 2
+
+            self.log(
+                "BRAIN",
+                f"🎯 SIGNAL {signal} | "
+                f"mode={market_mode} | "
+                f"{zone} {trend} | "
+                f"conf={final_confidence}% | "
+                f"flow={flow:.2f} avg={avg_flow:.2f}"
+            )
+
+            return {
+                "direction": signal,
+                "price": close,
+                "market_mode": market_mode,
+                "confidence": final_confidence,
+                "flow": flow,
+                "avg_flow": avg_flow
+            }
+
+        self.log(
+            "DOCTOR",
+            f"NO_SIGNAL trend={trend} zone={zone} flow={flow:.2f} avg={avg_flow:.2f} mode={market_mode} vol={volatility} conf={confidence}"
+        )
+        return None

@@ -1,0 +1,297 @@
+option_bot/generate_token.py:from kiteconnect import KiteConnect
+option_bot/generate_token.py:import os
+option_bot/live_candle_monitor.py:import time
+option_bot/live_candle_monitor.py:import csv
+option_bot/live_candle_monitor.py:from datetime import datetime, timedelta
+option_bot/live_candle_monitor.py:import pytz
+option_bot/live_candle_monitor.py:from option_bot.token_manager import get_kite
+option_bot/live_combined_logger.py:from option_bot.runtime import shared_state
+option_bot/live_combined_logger.py:from option_bot.runtime.shared_cache.cache_io import save_cache
+option_bot/live_combined_logger.py:from option_bot.runtime.shared_cache.option_cache_builder import build_symbols
+option_bot/live_combined_logger.py:import json
+option_bot/live_combined_logger.py:import time
+option_bot/live_combined_logger.py:import os
+option_bot/live_combined_logger.py:import csv
+option_bot/live_combined_logger.py:import sys
+option_bot/live_combined_logger.py:from datetime import datetime
+option_bot/live_combined_logger.py:import pytz
+option_bot/live_combined_logger.py:from option_bot.token_manager import get_kite
+option_bot/live_combined_logger.py:from option_bot.utils.market_time import is_market_open
+option_bot/live_combined_logger.py:from option_bot.utils.spot_price import get_nifty_price
+option_bot/live_combined_logger_v2.py:import time
+option_bot/live_combined_logger_v2.py:import csv
+option_bot/live_combined_logger_v2.py:import sys
+option_bot/live_combined_logger_v2.py:from datetime import datetime
+option_bot/live_combined_logger_v2.py:import pytz
+option_bot/live_combined_logger_v2.py:from option_bot.token_manager import get_kite
+option_bot/live_feed.py:from kiteconnect import KiteTicker
+option_bot/live_feed.py:from option_bot.token_manager import get_kite
+option_bot/live_monitor.py:import time
+option_bot/live_monitor.py:from datetime import datetime
+option_bot/live_monitor.py:from option_bot.token_manager import get_kite
+option_bot/main.py:import time
+option_bot/main.py:import re
+option_bot/main.py:from datetime import datetime
+option_bot/main.py:from datetime import time as dt_time
+option_bot/main.py:from option_bot.brain.brain_controller import BrainController
+option_bot/main.py:from option_bot.engine.labour_engine import LabourEngine
+option_bot/main.py:from option_bot.risk.global_position_manager import GlobalPositionManager
+option_bot/main.py:from option_bot.engine.exit_logic import ExitLogic
+option_bot/main.py:from option_bot.risk.pro_risk_manager import ProRiskManager
+option_bot/main.py:from option_bot.logs.trade_logger import log_trade
+option_bot/main.py:from option_bot.ai_ml.option_chain_observer import OptionChainObserver
+option_bot/main.py:from option_bot.selection.option_selector import select_option
+option_bot/mala_jaap.py:import time
+option_bot/mala_jaap.py:from datetime import datetime, time as dtime
+option_bot/mala_jaap.py:import pytz
+option_bot/mala_jaap.py:import subprocess
+option_bot/mala_jaap.py:import os
+option_bot/token_manager.py:from kiteconnect import KiteConnect
+option_bot/token_manager.py:import os
+option_bot/token_manager.py:import sys
+option_bot/token_manager.py:import traceback
+option_bot/ai_ml/ai_daily_review.py:import json
+option_bot/ai_ml/ai_daily_review.py:from pathlib import Path
+option_bot/ai_ml/ai_dashboard_assist.py:from pathlib import Path
+option_bot/ai_ml/ai_dashboard_assist.py:from collections import Counter
+option_bot/ai_ml/ai_dashboard_assist.py:import json
+option_bot/ai_ml/ai_engine.py:import json
+option_bot/ai_ml/ai_engine.py:import csv
+option_bot/ai_ml/ai_pattern_journal.py:import json
+option_bot/ai_ml/ai_pattern_journal.py:from collections import Counter
+option_bot/ai_ml/ai_pattern_journal.py:from pathlib import Path
+option_bot/ai_ml/ai_progress.py:import json
+option_bot/ai_ml/ai_progress.py:from pathlib import Path
+option_bot/ai_ml/ai_regime_memory.py:from collections import Counter
+option_bot/ai_ml/ai_regime_memory.py:from pathlib import Path
+option_bot/ai_ml/backup_engine.py:import os
+option_bot/ai_ml/backup_engine.py:import shutil
+option_bot/ai_ml/backup_engine.py:from datetime import datetime
+option_bot/ai_ml/cloud_backup.py:import os
+option_bot/ai_ml/cloud_backup.py:import subprocess
+option_bot/ai_ml/cloud_backup.py:from datetime import datetime
+option_bot/ai_ml/daily_ai_job.py:from option_bot.ai_ml.backup_engine import backup
+option_bot/ai_ml/daily_ai_job.py:from option_bot.ai_ml.cloud_backup import upload
+option_bot/ai_ml/dashboard_bridge.py:import json
+option_bot/ai_ml/dashboard_bridge.py:from pathlib import Path
+option_bot/ai_ml/dashboard_bridge.py:from datetime import datetime
+option_bot/ai_ml/option_chain_observer.py:import csv
+option_bot/ai_ml/option_chain_observer.py:import time
+option_bot/ai_ml/option_chain_observer.py:from datetime import datetime
+option_bot/ai_ml/option_chain_observer.py:from option_bot.token_manager import get_kite
+option_bot/ai_ml/option_chain_observer.py:from option_bot.selection.option_selector import load_instruments
+option_bot/ai_ml/option_chain_observer.py:from option_bot.ai_ml.option_chain_analyzer import OptionChainAnalyzer
+option_bot/ai_ml/option_chain_observer.py:from option_bot.runtime import shared_state
+option_bot/ai_ml/sl_observer.py:import json
+option_bot/ai_ml/sl_observer.py:from datetime import datetime
+option_bot/ai_ml/sl_observer.py:import option_bot.runtime.shared_state as shared_state
+option_bot/ai_ml/trade_analyzer.py:import csv
+option_bot/backups/labour_engine_20260628_150358.py:import time
+option_bot/backups/labour_engine_20260628_150358.py:from option_bot.selection.option_selector import select_option
+option_bot/backups/labour_engine_20260628_150358.py:from option_bot.execution.executor_factory import get_executor
+option_bot/backups/main_20260628_150358.py:import time
+option_bot/backups/main_20260628_150358.py:import re
+option_bot/backups/main_20260628_150358.py:from datetime import datetime
+option_bot/backups/main_20260628_150358.py:from datetime import time as dt_time
+option_bot/backups/main_20260628_150358.py:from option_bot.brain.brain_controller import BrainController
+option_bot/backups/main_20260628_150358.py:from option_bot.engine.labour_engine import LabourEngine
+option_bot/backups/main_20260628_150358.py:from option_bot.risk.global_position_manager import GlobalPositionManager
+option_bot/backups/main_20260628_150358.py:from option_bot.engine.exit_logic import ExitLogic
+option_bot/backups/main_20260628_150358.py:from option_bot.risk.pro_risk_manager import ProRiskManager
+option_bot/backups/main_20260628_150358.py:from option_bot.logs.trade_logger import log_trade
+option_bot/backups/main_20260628_150358.py:from option_bot.ai_ml.option_chain_observer import OptionChainObserver
+option_bot/backups/option_chain_observer_20260628_150358.py:import csv
+option_bot/backups/option_chain_observer_20260628_150358.py:import time
+option_bot/backups/option_chain_observer_20260628_150358.py:from datetime import datetime
+option_bot/backups/option_chain_observer_20260628_150358.py:from option_bot.token_manager import get_kite
+option_bot/backups/option_chain_observer_20260628_150358.py:from option_bot.selection.option_selector import load_instruments
+option_bot/backups/option_chain_observer_20260628_150358.py:from option_bot.ai_ml.option_chain_analyzer import OptionChainAnalyzer
+option_bot/brain/brain_controller.py:import option_bot.runtime.shared_state as shared_state
+option_bot/brain/brain_controller.py:from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
+option_bot/brain/brain_controller.py:from option_bot.runtime.shared_state import get_memory_summary, get_pcr_trend, get_oi_trend, get_option_chain_score
+option_bot/brain_lab/brain_controller.py:import time
+option_bot/data/candle_fetcher.py:from datetime import datetime, timedelta
+option_bot/data/candle_fetcher.py:from option_bot.token_manager import get_kite
+option_bot/data/historical_loader.py:from datetime import datetime, timedelta
+option_bot/data/historical_loader.py:import pytz
+option_bot/data/historical_loader.py:from option_bot.utils.candle_fetch import get_kite
+option_bot/data/nuvama_footprint.py:import requests
+option_bot/data/nuvama_footprint.py:from bs4 import BeautifulSoup
+option_bot/data/nuvama_footprint.py:from datetime import datetime
+option_bot/data/tick_stream.py:from kiteconnect import KiteTicker
+option_bot/data/tick_stream.py:from option_bot.token_manager import get_kite
+option_bot/data/tick_stream.py:from threading import Thread
+option_bot/engine/exit_logic.py:import traceback
+option_bot/engine/exit_logic.py:from option_bot.ai_ml.sl_observer import (
+option_bot/engine/exit_logic.py:from option_bot.ai_ml.option_chain_observer import (
+option_bot/engine/exit_logic.py:from option_bot.execution.executor_factory import (
+option_bot/engine/exit_logic.py:import threading
+option_bot/engine/exit_logic.py:from option_bot.runtime import shared_state
+option_bot/engine/exit_logic.py:from option_bot.engine.hybrid_exit_judge import HybridExitJudge
+option_bot/engine/exit_logic.py:from option_bot.engine.chief_decision import ChiefDecision
+option_bot/engine/labour_engine.py:import time
+option_bot/engine/labour_engine.py:from option_bot.selection.option_selector import select_option
+option_bot/engine/labour_engine.py:from option_bot.execution.executor_factory import get_executor
+option_bot/engine_lab/_verify_afternoon_engine.py:from datetime import datetime, time
+option_bot/engine_lab/_verify_afternoon_engine.py:from collections import defaultdict
+option_bot/engine_lab/_verify_afternoon_engine.py:from option_bot.engine.afternoon_continuation_engine import AfternoonContinuationEngine
+option_bot/engine_lab/_verify_afternoon_engine.py:from option_bot.data.backtest.candle_loader import load_1m_candles
+option_bot/engine_lab/afternoon_continuation_engine.py:from datetime import time as dtime
+option_bot/engine_lab/afternoon_continuation_engine.py:import pytz
+option_bot/engine_lab/afternoon_continuation_engine.py:from option_bot.execution.executor_factory import get_executor
+option_bot/engine_lab/afternoon_continuation_engine.py:from option_bot.selection.option_selector import select_option
+option_bot/engine_lab/afternoon_energy_engine.py:from datetime import time as dtime
+option_bot/engine_lab/afternoon_energy_engine.py:from option_bot.execution.executor_factory import get_executor
+option_bot/engine_lab/afternoon_energy_engine.py:from option_bot.selection.option_selector import select_option
+option_bot/engine_lab/big_player_trap_engine.py:import time
+option_bot/engine_lab/big_player_trap_engine.py:from datetime import time as dtime
+option_bot/engine_lab/big_player_trap_engine.py:from option_bot.execution.executor_factory import get_executor
+option_bot/engine_lab/big_player_trap_engine.py:from option_bot.selection.option_selector import select_option
+option_bot/engine_lab/big_player_trap_engine.py:from option_bot.soul.soul_wrapper import soul_check
+option_bot/engine_lab/forced_attempt_engine.py:from datetime import time as dtime
+option_bot/engine_lab/forced_attempt_engine.py:from option_bot.execution.executor_factory import get_executor
+option_bot/engine_lab/forced_attempt_engine.py:from option_bot.selection.option_selector import select_option
+option_bot/engine_lab/forced_attempt_engine.py:from option_bot.utils.spot_price import get_nifty_price
+option_bot/engine_lab/labour_engine.py:import time
+option_bot/engine_lab/labour_engine.py:from option_bot.selection.option_selector import select_option
+option_bot/engine_lab/labour_engine.py:from option_bot.runtime import shared_state   # 🔥 ADD
+option_bot/engine_lab/morning_gold_engine.py:from option_bot.runtime.wave_detector import get_wave_state
+option_bot/engine_lab/morning_gold_engine.py:from option_bot.runtime.confidence_engine import get_confidence
+option_bot/engine_lab/morning_gold_engine.py:from option_bot.runtime.market_bias import get_market_state
+option_bot/engine_lab/morning_gold_engine.py:from option_bot.soul.soul_gate import allow_trade
+option_bot/engine_lab/morning_gold_engine.py:import time
+option_bot/engine_lab/morning_gold_engine.py:from datetime import time as dtime
+option_bot/engine_lab/morning_gold_engine.py:import pytz
+option_bot/engine_lab/morning_gold_engine.py:from option_bot.execution.executor_factory import get_executor
+option_bot/engine_lab/morning_gold_engine.py:from option_bot.selection.option_selector import select_option
+option_bot/engine_lab/wait_engine.py:from datetime import datetime
+option_bot/engine_lab/wait_engine.py:import pytz
+option_bot/execution/executor_factory.py:from option_bot.utils.mode import get_run_mode
+option_bot/execution/executor_factory.py:from option_bot.execution.paper_executor import PaperExecutor
+option_bot/execution/live_executor.py:from option_bot.token_manager import get_kite
+option_bot/execution/live_executor.py:from option_bot.utils.market_time import is_market_open
+option_bot/execution/live_executor.py:from option_bot.logs.trade_logger import log_trade
+option_bot/execution/live_executor.py:from option_bot.logs.execution_logger import log_open, log_close
+option_bot/execution/order_executor.py:from config.mode import MODE
+option_bot/execution/paper_executor.py:import uuid
+option_bot/execution/paper_executor.py:from option_bot.logs.execution_logger import log_open, log_close
+option_bot/execution/paper_executor.py:from option_bot.logs.trade_logger import log_trade
+option_bot/execution/paper_failed_move_945.py:from datetime import datetime, time
+option_bot/execution/paper_failed_move_945.py:from option_bot.data.backtest.candle_loader import load_1m_candles
+option_bot/execution/paper_failed_move_945_live.py:import time
+option_bot/execution/paper_failed_move_945_live.py:from datetime import datetime, time as dtime
+option_bot/execution/paper_failed_move_945_live.py:from option_bot.data.candle_fetcher import get_live_1m_candles
+option_bot/execution/paper_failed_move_945_live.py:from option_bot.strategy.failed_move_strict_65_130 import generate_signal
+option_bot/execution/position_sync.py:from option_bot.token_manager import get_kite
+option_bot/execution/position_sync.py:from option_bot.risk.position_state import (
+option_bot/execution/position_sync.py:from option_bot.utils.market_time import is_market_open
+option_bot/execution/reconcile.py:import json
+option_bot/execution/reconcile.py:from option_bot.logs.execution_logger import log_open
+option_bot/logs/execution_logger.py:import json
+option_bot/logs/execution_logger.py:import os
+option_bot/logs/execution_logger.py:from datetime import datetime
+option_bot/logs/trade_logger.py:import json
+option_bot/logs/trade_logger.py:from datetime import datetime
+option_bot/logs/trade_logger.py:import pytz
+option_bot/logs/trade_logger.py:import os
+option_bot/replay/full_replay.py:from option_bot.brain.brain_controller import BrainController
+option_bot/replay/full_replay.py:from option_bot.replay.replay_loader import load_combined
+option_bot/replay/full_replay.py:from option_bot.engine.labour_engine import LabourEngine
+option_bot/replay/full_replay.py:from option_bot.engine.exit_logic import ExitLogic
+option_bot/replay/full_replay.py:from option_bot.execution.paper_executor import PaperExecutor
+option_bot/replay/full_replay.py:from option_bot.risk.global_position_manager import GlobalPositionManager
+option_bot/replay/full_replay.py:from option_bot.risk.pro_risk_manager import ProRiskManager
+option_bot/replay/full_replay.py:from option_bot.selection.option_selector import select_option
+option_bot/replay/full_replay.py:from option_bot.ai_ml.option_chain_observer import OptionChainObserver
+option_bot/replay/full_replay.py:from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
+option_bot/replay/replay_combined_logger.py:import argparse
+option_bot/replay/replay_combined_logger.py:import time
+option_bot/replay/replay_combined_logger.py:import pandas as pd
+option_bot/replay/replay_combined_logger.py:from pathlib import Path
+option_bot/replay/replay_engine.py:from option_bot.brain.brain_controller import BrainController
+option_bot/replay/replay_engine.py:from option_bot.data.backtest.candle_loader import load_1m_candles
+option_bot/replay/replay_engine.py:import pandas as pd
+option_bot/replay/replay_loader.py:import csv
+option_bot/risk_lab/_OLD_auto_profit_exit.py:from option_bot.risk.position_state import get_runtime_position
+option_bot/risk_lab/auto_sl.py:from option_bot.risk.position_state import (
+option_bot/risk_lab/auto_sl.py:from option_bot.risk.cooldown import start_cooldown
+option_bot/risk_lab/cooldown.py:from datetime import datetime, timedelta
+option_bot/risk_lab/daily_loss_lock.py:from option_bot.execution.position_sync import fetch_open_position_from_broker
+option_bot/risk_lab/daily_loss_lock.py:from option_bot.utils.market_time import is_market_open
+option_bot/risk_lab/daily_loss_lock.py:from option_bot.utils.mode import get_run_mode
+option_bot/risk_lab/daily_trade_counter.py:import json
+option_bot/risk_lab/daily_trade_counter.py:import os
+option_bot/risk_lab/daily_trade_counter.py:from datetime import date
+option_bot/risk_lab/final_safe_mode.py:from option_bot.risk.opening_safe_mode import is_opening_safe_mode
+option_bot/risk_lab/final_safe_mode.py:from option_bot.risk.power_safe_mode import is_power_move
+option_bot/risk_lab/global_position_manager.py:import time
+option_bot/risk_lab/global_position_manager.py:from datetime import datetime
+option_bot/risk_lab/global_position_manager.py:from option_bot.runtime import shared_state
+option_bot/risk_lab/global_position_manager.py:from option_bot.utils.trade_logger import log_trade
+option_bot/risk_lab/global_position_manager.py:from option_bot.runtime.trade_limiter import record_trade
+option_bot/risk_lab/loss_streak_guard.py:import json
+option_bot/risk_lab/loss_streak_guard.py:import os
+option_bot/risk_lab/opening_safe_mode.py:from datetime import datetime, time
+option_bot/risk_lab/opening_safe_mode.py:import pytz
+option_bot/risk_lab/position_state.py:import json
+option_bot/risk_lab/position_state.py:import os
+option_bot/risk_lab/position_state.py:from datetime import datetime
+option_bot/risk_lab/real_pnl.py:import sys
+option_bot/risk_lab/real_pnl.py:from option_bot.token_manager import get_kite
+option_bot/risk_lab/time_exit.py:from datetime import datetime
+option_bot/risk_lab/time_exit.py:import pytz
+option_bot/runtime/heartbeat.py:from datetime import datetime, time as dtime
+option_bot/runtime/heartbeat.py:from option_bot.utils.market_time import is_market_open
+option_bot/runtime/paper_watch_failed_move.py:import time
+option_bot/runtime/paper_watch_failed_move.py:import random
+option_bot/runtime/paper_watch_failed_move.py:from datetime import datetime, time as dtime
+option_bot/runtime/paper_watch_failed_move.py:from option_bot.utils.market_time import is_market_open
+option_bot/runtime/trade_limiter.py:import datetime
+option_bot/selection/option_selector.py:from datetime import datetime
+option_bot/selection/option_selector.py:from option_bot.utils.spot_price import get_nifty_price
+option_bot/selection/option_selector.py:from option_bot.token_manager import get_kite
+option_bot/selection/option_selector.py:from option_bot.utils.market_time import is_market_open
+option_bot/selection/option_selector.py:from option_bot.runtime import shared_state
+option_bot/tools/hybrid_replay.py:import json
+option_bot/tools/hybrid_replay.py:import re
+option_bot/tools/hybrid_replay.py:from pathlib import Path
+option_bot/tools/replay_stage10.py:import re
+option_bot/tools/replay_stage2.py:import json
+option_bot/tools/replay_stage2.py:import re
+option_bot/tools/replay_stage3.py:import json
+option_bot/tools/replay_stage3.py:import re
+option_bot/tools/replay_stage4.py:import json
+option_bot/tools/replay_stage5.py:import json
+option_bot/tools/replay_stage6.py:import re
+option_bot/tools/replay_stage7.py:import json
+option_bot/tools/replay_stage7.py:import re
+option_bot/tools/replay_stage8.py:import json
+option_bot/tools/replay_stage8.py:import re
+option_bot/tools/replay_stage9.py:import json
+option_bot/utils/candle_fetch.py:from datetime import datetime, timedelta
+option_bot/utils/candle_fetch.py:from option_bot.token_manager import get_kite
+option_bot/utils/candle_loader_runtime.py:import csv
+option_bot/utils/candle_loader_runtime.py:from datetime import datetime
+option_bot/utils/candle_loader_runtime.py:import pytz
+option_bot/utils/footprint_logger.py:import csv
+option_bot/utils/footprint_logger.py:import os
+option_bot/utils/footprint_logger.py:from datetime import datetime
+option_bot/utils/instrument_map.py:from option_bot.token_manager import get_kite
+option_bot/utils/live_ticks.py:from kiteconnect import KiteTicker
+option_bot/utils/live_ticks.py:from option_bot.token_manager import get_kite
+option_bot/utils/live_ticks.py:import time
+option_bot/utils/market_guard.py:from datetime import datetime
+option_bot/utils/market_guard.py:import pytz
+option_bot/utils/market_time.py:from datetime import datetime, time as dtime
+option_bot/utils/market_time.py:import pytz
+option_bot/utils/minute_aggregator.py:from datetime import datetime
+option_bot/utils/minute_aggregator.py:import pytz
+option_bot/utils/option_price.py:from option_bot.token_manager import get_kite
+option_bot/utils/position_memory.py:import json
+option_bot/utils/position_memory.py:import os
+option_bot/utils/reconnect.py:import time
+option_bot/utils/spot_price.py:from option_bot.token_manager import get_kite
+option_bot/utils/strike_selector.py:import math
+option_bot/utils/trade_logger.py:import csv
+option_bot/utils/trade_logger.py:import os
+option_bot/utils/trade_logger.py:from datetime import datetime

@@ -1,0 +1,394 @@
+# ================================
+# 💰 EXIT LOGIC (REAL PREMIUM)
+# ================================
+
+from option_bot.ai_ml.sl_observer import (
+    SLObserver
+)
+
+from option_bot.ai_ml.option_chain_observer import (
+    OptionChainObserver
+)
+
+from option_bot.execution.executor_factory import (
+    get_executor
+)
+
+import threading
+
+
+class ExitLogic:
+
+    def __init__(self, log):
+
+        self.log = log
+
+        self.active_trade = None
+
+        self.executor = get_executor()
+
+        # 👀 READ ONLY SL OBSERVER
+        self.observer = SLObserver()
+
+        # 🧠 OPTION CHAIN AI
+        self.chain_observer = (
+            OptionChainObserver()
+        )
+
+    # ==========================
+    # ENTRY
+    # ==========================
+
+    def on_entry(self, trade):
+
+        premium = trade["premium"]
+
+        self.active_trade = {
+
+            "direction":
+            trade["direction"],
+
+            "symbol":
+            trade["symbol"],
+
+            "trade_id":
+            trade["trade_id"],
+
+            "entry_price":
+            premium,
+
+            "confidence":
+            trade.get(
+                "confidence",
+                0
+            ),
+
+            "market_mode":
+            trade.get(
+                "market_mode",
+                "UNKNOWN"
+            ),
+
+            # LOSS
+            "sl":
+            premium - 5,
+
+            # TARGET
+            "target":
+            premium + 10,
+
+            "trail_started":
+            False,
+
+            "sl_hits":
+            0
+        }
+
+        self.log(
+            "EXIT",
+            f"🟢 ENTRY SET | "
+            f"ENTRY={premium} "
+            f"SL={self.active_trade['sl']} "
+            f"TARGET={self.active_trade['target']}"
+        )
+
+        # ==========================
+        # 🧠 AI OPTION CHAIN
+        # ==========================
+
+        try:
+
+            thread = threading.Thread(
+                target=(
+                    self.chain_observer
+                    .observe_trade
+                ),
+
+                kwargs={
+
+                    "trade_id":
+                    trade["trade_id"],
+
+                    "symbol":
+                    trade["symbol"],
+
+                    "brain_conf":
+                    trade.get(
+                        "confidence",
+                        0
+                    ),
+
+                    "market_mode":
+                    trade.get(
+                        "market_mode",
+                        "UNKNOWN"
+                    ),
+
+                    "minutes":
+                    15
+                },
+
+                daemon=True
+            )
+
+            thread.start()
+
+            self.log(
+                "AI",
+                "🧠 OPTION CHAIN "
+                "OBSERVER STARTED"
+            )
+
+        except Exception as e:
+
+            self.log(
+                "AI",
+                f"❌ CHAIN ERROR "
+                f"{e}"
+            )
+
+    # ==========================
+    # LIVE PRICE
+    # ==========================
+
+    def on_price(self, price):
+
+        if not self.active_trade:
+            return None
+
+        trade = self.active_trade
+
+        direction = (
+            trade["direction"]
+        )
+
+        symbol = (
+            trade["symbol"]
+        )
+
+        # ==========================
+        # LIVE PREMIUM FETCH
+        # ==========================
+
+        try:
+
+            live_premium = (
+                self.executor
+                .ltp(symbol)
+            )
+
+        except Exception as e:
+
+            self.log(
+                "EXIT",
+                f"❌ PREMIUM "
+                f"FETCH ERROR {e}"
+            )
+
+            return None
+
+        self.log(
+            "EXIT",
+            f"📈 LIVE PREMIUM "
+            f"{symbol} = "
+            f"{live_premium}"
+        )
+
+        # ==========================
+        # 👀 SL OBSERVER
+        # ==========================
+
+        self.observer.observe_candle(
+            live_premium
+        )
+
+        # ==========================
+        # 🎯 TARGET HIT
+        # ==========================
+
+        if (
+            live_premium
+            >=
+            trade["target"]
+        ):
+
+            pnl = (
+                live_premium
+                -
+                trade["entry_price"]
+            )
+
+            self.log(
+                "EXIT",
+                f"💰 TARGET HIT | "
+                f"ENTRY="
+                f"{trade['entry_price']} "
+                f"EXIT="
+                f"{live_premium} "
+                f"PNL=+{pnl:.2f}"
+            )
+
+            self.active_trade = None
+
+            return {
+
+                "pnl":
+                pnl,
+
+                "exit_price":
+                live_premium
+            }
+
+        # ==========================
+        # 🔒 TRAILING (BEFORE SL)
+        # ==========================
+
+        if not (
+            trade["trail_started"]
+        ):
+
+            if (
+                live_premium
+                >=
+                trade["entry_price"]
+                + 5
+            ):
+
+                trade["sl"] = (
+                    trade[
+                        "entry_price"
+                    ]
+                )
+
+                trade[
+                    "trail_started"
+                ] = True
+
+                self.log(
+                    "EXIT",
+                    "🔒 TRAIL "
+                    "START "
+                    "(NO LOSS)"
+                )
+
+        # ==========================
+        # ❌ STOP LOSS
+        # ==========================
+
+        if (
+            live_premium
+            <=
+            trade["sl"]
+        ):
+
+            # ==========================
+            # 🚨 HARD EMERGENCY SL
+            # ==========================
+            emergency_sl = (
+                trade["entry_price"]
+                - 10
+            )
+
+            if (
+                live_premium
+                <= emergency_sl
+            ):
+                self.log(
+                    "EXIT",
+                    f"🚨 EMERGENCY SL "
+                    f"HIT @ "
+                    f"{live_premium}"
+                )
+
+            else:
+
+                # ==========================
+                # 2 CONFIRMATION
+                # ==========================
+                trade["sl_hits"] += 1
+
+                try:
+                    import option_bot.runtime.shared_state as shared_state
+
+                    latest_flow = getattr(
+                        shared_state,
+                        "latest_flow",
+                        0
+                    )
+
+                except Exception:
+                    latest_flow = 0
+
+                flow_weak = (
+                    latest_flow <= 0
+                    if direction == "CE"
+                    else latest_flow >= 0
+                )
+
+                self.log(
+                    "EXIT",
+                    f"⚠️ SL TOUCH "
+                    f"{trade['sl_hits']}/2 "
+                    f"| FLOW="
+                    f"{latest_flow}"
+                )
+
+                if not flow_weak:
+
+                    self.log(
+                        "EXIT",
+                        "🟢 FLOW STRONG "
+                        "RESET SL COUNT"
+                    )
+
+                    trade["sl_hits"] = 0
+                    return None
+
+                if (
+                    trade["sl_hits"] < 2
+                ):
+                    return None
+
+            pnl = (
+                live_premium
+                -
+                trade["entry_price"]
+            )
+
+            self.log(
+                "EXIT",
+                f"❌ SL HIT | "
+                f"ENTRY="
+                f"{trade['entry_price']} "
+                f"EXIT="
+                f"{live_premium} "
+                f"PNL={pnl:.2f}"
+            )
+
+            self.observer.register_sl(
+                direction=direction,
+
+                sl_price=
+                trade["sl"],
+
+                current_price=
+                live_premium
+            )
+
+            self.active_trade = None
+
+            return {
+
+                "pnl":
+                pnl,
+
+                "exit_price":
+                live_premium
+            }
+
+        else:
+
+            # recovered
+            trade["sl_hits"] = 0
+
+        return None

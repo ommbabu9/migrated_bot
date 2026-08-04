@@ -1,0 +1,237 @@
+2432-[AI_FUSION] RAW=70 | AI=+0 | OC_BONUS=+0 | EFFECTIVE=70 | OC_SCORE=-20
+2433-[OC_DEBUG] MODULE=134349277178960 LIST=134349238718016 LEN=100
+2434-[OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '2026-07-14 12:20:21', 'spot': 24083.05, 'expiry': '', 'analysis': {'ce_total_oi': 169514475, 'pe_total_oi': 190711430, 'pcr': 1.13, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 34464495, 'max_pe_oi': 51412530, 'call_oi': 169514475, 'put_oi': 190711430, 'oi_imbalance': 21196955, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.12504510308043}}, 'avg_pcr': 1.188, 'max_pcr': 1.24, 'min_pcr': 1.13, 'trend': 'DOWN'} | PCR_TREND={'old': 1.13, 'new': 1.13, 'delta': 0.0, 'trend': 'FLAT'} | OI_TREND={'call_oi_delta': 547170, 'put_oi_delta': -36010, 'call_writer': 'ADDING', 'put_writer': 'EXITING'} | OC_SCORE=-20
+2435-[DOCTOR] SIGNAL=PE trend=DOWN zone=LOW flow=-9.05 avg=-3.58
+2436-[CONF_PIPELINE] RAW=70 | AI=+0 | OC=+0 | FINAL=70 | MODE=BALANCED
+2437-[SURVIVAL] ⚠️ DNA WARNING | PE | FLOW_FLIP | mode=BALANCED conf=70% flow=-9.05
+2438-[SURVIVAL] 🧬 FLOW_FLIP ADVISOR | doctor_weak=False | option_weak=True | OC=-20 | CONF=70
+2439-[FORENSIC] GATE_CHECK mode=BALANCED conf=70 signal=PE vol=NORMAL
+2440-[MARKET_CONTEXT] DIR=PE | MODE=BALANCED | CONF=70 | PCR=1.13 | BIAS=BULLISH | BIAS_SCORE=70 | DOM=PUT | OC=-20 | REASONS=TREND_DOWN,FLOW_NEGATIVE,PCR_BULLISH
+2441-[FORENSIC_ENTRY] DIR=PE | CONF=70 | FLOW=-9.05 | AVG=-3.58 | MODE=BALANCED | TREND=DOWN | ZONE=LOW | OC=-20
+2442-[BRAIN] 🎯 SIGNAL PE | mode=BALANCED | LOW DOWN | conf=70% | flow=-9.05 avg=-3.58
+2443-[DEBUG_OC] TYPE= <class 'list'> LEN= 11
+2444:[ENGINE] 🚫 ENTRY BLOCKED | POSITION_EXISTS
+2445-12:20 | PE | CONF=70 | MODE=BALANCED
+2446-[REPLAY_ANALYSIS] {'ce_total_oi': 170495390, 'pe_total_oi': 190943675, 'pcr': 1.12, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 34960965, 'max_pe_oi': 51666355, 'call_oi': 170495390, 'put_oi': 190943675, 'oi_imbalance': 20448285, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1199345331272594}
+2447-[REPLAY SNAPSHOT] 2026-07-14 12:22 | CHAIN=11 | TRADES=0 | CACHE=27
+2448-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24082.25
+2449-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24082.25
+2450-[MOMENTUM] [MOMENTUM] HEALTH=50 | STATUS=WEAK
+2451-[DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=5.5
+2452-[REPLAY_ANALYSIS] {'ce_total_oi': 171578030, 'pe_total_oi': 191360455, 'pcr': 1.12, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 35216480, 'max_pe_oi': 51582960, 'call_oi': 171578030, 'put_oi': 191360455, 'oi_imbalance': 19782425, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.115296958474229}
+2453-[REPLAY SNAPSHOT] 2026-07-14 12:23 | CHAIN=11 | TRADES=0 | CACHE=27
+2454-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24077.05
+2455-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24077.05
+2456-[MOMENTUM] [MOMENTUM] HEALTH=50 | STATUS=WEAK
+2457-[DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=-5.2
+2458-[REPLAY_ANALYSIS] {'ce_total_oi': 171938520, 'pe_total_oi': 192672480, 'pcr': 1.12, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 35581065, 'max_pe_oi': 52041470, 'call_oi': 171938520, 'put_oi': 192672480, 'oi_imbalance': 20733960, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1205893827630946}
+2459-[REPLAY SNAPSHOT] 2026-07-14 12:24 | CHAIN=11 | TRADES=0 | CACHE=27
+2460-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24082.25
+2461-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24082.25
+2462-[MOMENTUM] [MOMENTUM] HEALTH=50 | STATUS=WEAK
+2463-[DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=5.2
+2464-[FLOW_V2] V1=5.20 V2=7.20
+--
+3457-[AI_FUSION] RAW=70 | AI=+0 | OC_BONUS=+0 | EFFECTIVE=70 | OC_SCORE=20
+3458-[OC_DEBUG] MODULE=134349277178960 LIST=134349238519232 LEN=100
+3459-[OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '2026-07-14 13:37:25', 'spot': 24070.3, 'expiry': '', 'analysis': {'ce_total_oi': 177922680, 'pe_total_oi': 222756365, 'pcr': 1.25, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 46586735, 'max_pe_oi': 58667115, 'call_oi': 177922680, 'put_oi': 222756365, 'oi_imbalance': 44833685, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.2519840921910574}}, 'avg_pcr': 1.177, 'max_pcr': 1.3, 'min_pcr': 1.1, 'trend': 'UP'} | PCR_TREND={'old': 1.25, 'new': 1.25, 'delta': 0.0, 'trend': 'FLAT'} | OI_TREND={'call_oi_delta': 440700, 'put_oi_delta': 364455, 'call_writer': 'ADDING', 'put_writer': 'ADDING'} | OC_SCORE=20
+3460-[DOCTOR] SIGNAL=PE trend=DOWN zone=LOW flow=-8.95 avg=-3.49
+3461-[CONF_PIPELINE] RAW=70 | AI=+0 | OC=+0 | FINAL=70 | MODE=BALANCED
+3462-[SURVIVAL] ⚠️ DNA WARNING | PE | FLOW_FLIP | mode=BALANCED conf=70% flow=-8.95
+3463-[SURVIVAL] 🧬 FLOW_FLIP ADVISOR | doctor_weak=False | option_weak=False | OC=20 | CONF=70
+3464-[FORENSIC] GATE_CHECK mode=BALANCED conf=70 signal=PE vol=NORMAL
+3465-[MARKET_CONTEXT] DIR=PE | MODE=BALANCED | CONF=70 | PCR=1.25 | BIAS=BULLISH | BIAS_SCORE=70 | DOM=PUT | OC=20 | REASONS=TREND_DOWN,FLOW_NEGATIVE,PCR_BULLISH
+3466-[FORENSIC_ENTRY] DIR=PE | CONF=70 | FLOW=-8.95 | AVG=-3.49 | MODE=BALANCED | TREND=DOWN | ZONE=LOW | OC=20
+3467-[BRAIN] 🎯 SIGNAL PE | mode=BALANCED | LOW DOWN | conf=70% | flow=-8.95 avg=-3.49
+3468-[DEBUG_OC] TYPE= <class 'list'> LEN= 11
+3469:[ENGINE] 🚫 ENTRY BLOCKED | POSITION_EXISTS
+3470-13:37 | PE | CONF=70 | MODE=BALANCED
+3471-[REPLAY_ANALYSIS] {'ce_total_oi': 179337015, 'pe_total_oi': 223909855, 'pcr': 1.25, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 47528910, 'max_pe_oi': 59143955, 'call_oi': 179337015, 'put_oi': 223909855, 'oi_imbalance': 44572840, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.2485423324348295}
+3472-[REPLAY SNAPSHOT] 2026-07-14 13:38 | CHAIN=11 | TRADES=0 | CACHE=27
+3473-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24044.65
+3474-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24044.65
+3475-[MOMENTUM] [MOMENTUM] HEALTH=15 | STATUS=WEAK
+3476-[EXIT] 🚨 EMERGENCY SL HIT @ 24044.65
+3477-[REPLAY_EXIT] {'pnl': -28.25, 'exit_price': 24044.65}
+3478-[PM] 🔒 POSITION CLOSED REPLAY_PE
+3479-[DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=-19.45
+3480-[REPLAY_ANALYSIS] {'ce_total_oi': 178268480, 'pe_total_oi': 214742385, 'pcr': 1.2, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 46473570, 'max_pe_oi': 56811820, 'call_oi': 178268480, 'put_oi': 214742385, 'oi_imbalance': 36473905, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.2046009760110143}
+3481-[REPLAY SNAPSHOT] 2026-07-14 13:39 | CHAIN=11 | TRADES=0 | CACHE=27
+3482-[DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=2.8
+3483-[REPLAY_ANALYSIS] {'ce_total_oi': 180728405, 'pe_total_oi': 198481270, 'pcr': 1.1, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 47512010, 'max_pe_oi': 53078090, 'call_oi': 180728405, 'put_oi': 198481270, 'oi_imbalance': 17752865, 'dominant_side': 'PUT', 'market_bias_score': 30, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.0982295229131247}
+3484-[REPLAY SNAPSHOT] 2026-07-14 13:40 | CHAIN=11 | TRADES=0 | CACHE=27
+3485-[DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=2.1
+3486-[FLOW_V2] V1=2.10 V2=3.60
+3487-[DEBUG_BRAIN] ID=134349180989120 LEN=100 LAST=2026-07-14 13:40:25
+3488-[TRACE_OC] OC_SCORE=-30
+3489-[DEBUG] conf=70% mode=BALANCED zone=LOW trend=DOWN flow=2.10 avg=-3.15 vol=NORMAL
+--
+4372-[DIRECT_CHECK] CE T=True Z=True F=True A=True C=True | PE T=False Z=False F=False A=False C=False
+4373-[FORENSIC_STATE_WRITE] FLOW=23.15 | TREND=UP | ZONE=HIGH | MODE=TRENDING | CONF=90
+4374-[AI_FUSION] RAW=90 | AI=+5 | OC_BONUS=+0 | EFFECTIVE=95 | OC_SCORE=30
+4375-[OC_DEBUG] MODULE=134349277178960 LIST=134349238715392 LEN=100
+4376-[OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '2026-07-14 14:56:28', 'spot': 24048.15, 'expiry': '', 'analysis': {'ce_total_oi': 187290220, 'pe_total_oi': 197633800, 'pcr': 1.06, 'resistance': 24050, 'support': 24000, 'max_ce_oi': 45945120, 'max_pe_oi': 61280180, 'call_oi': 187290220, 'put_oi': 197633800, 'oi_imbalance': 10343580, 'dominant_side': 'PUT', 'market_bias_score': 30, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.055227550055737}}, 'avg_pcr': 1.074, 'max_pcr': 1.17, 'min_pcr': 1.03, 'trend': 'DOWN'} | PCR_TREND={'old': 1.03, 'new': 1.06, 'delta': 0.030000000000000027, 'trend': 'UP'} | OI_TREND={'call_oi_delta': -1645410, 'put_oi_delta': 2174055, 'call_writer': 'EXITING', 'put_writer': 'ADDING'} | OC_SCORE=30
+4377-[DOCTOR] SIGNAL=CE trend=UP zone=HIGH flow=23.15 avg=3.19
+4378-[CONF_PIPELINE] RAW=90 | AI=+5 | OC=+0 | FINAL=95 | MODE=TRENDING
+4379-[FORENSIC] GATE_CHECK mode=TRENDING conf=95 signal=CE vol=HIGH
+4380-[MARKET_CONTEXT] DIR=CE | MODE=TRENDING | CONF=90 | PCR=1.06 | BIAS=BULLISH | BIAS_SCORE=30 | DOM=PUT | OC=30 | REASONS=TREND_UP,FLOW_POSITIVE,PCR_BULLISH
+4381-[FORENSIC_ENTRY] DIR=CE | CONF=95 | FLOW=23.15 | AVG=3.19 | MODE=TRENDING | TREND=UP | ZONE=HIGH | OC=30
+4382-[BRAIN] 🎯 SIGNAL CE | mode=TRENDING | HIGH UP | conf=95% | flow=23.15 avg=3.19
+4383-[DEBUG_OC] TYPE= <class 'list'> LEN= 11
+4384:[ENGINE] 🚫 ENTRY BLOCKED | POSITION_EXISTS
+4385-14:56 | CE | CONF=95 | MODE=TRENDING
+4386-[REPLAY_ANALYSIS] {'ce_total_oi': 178391915, 'pe_total_oi': 195433550, 'pcr': 1.1, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 46000695, 'max_pe_oi': 62240945, 'call_oi': 178391915, 'put_oi': 195433550, 'oi_imbalance': 17041635, 'dominant_side': 'PUT', 'market_bias_score': 30, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.0955291892012033}
+4387-[REPLAY SNAPSHOT] 2026-07-14 14:57 | CHAIN=11 | TRADES=0 | CACHE=27
+4388-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24045.75
+4389-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24045.75
+4390-[MOMENTUM] [MOMENTUM] HEALTH=75 | STATUS=MONSTER_ALIVE
+4391-[EXIT] 🔒 TRAIL START (NO LOSS)
+4392-[DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=-4.85
+4393-[REPLAY_ANALYSIS] {'ce_total_oi': 179619635, 'pe_total_oi': 197449525, 'pcr': 1.1, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 46688525, 'max_pe_oi': 63697595, 'call_oi': 179619635, 'put_oi': 197449525, 'oi_imbalance': 17829890, 'dominant_side': 'PUT', 'market_bias_score': 30, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.0992647045519273}
+4394-[REPLAY SNAPSHOT] 2026-07-14 14:58 | CHAIN=11 | TRADES=0 | CACHE=27
+4395-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24046.55
+4396-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24046.55
+4397-[MOMENTUM] [MOMENTUM] HEALTH=60 | STATUS=HEALTHY
+4398-[DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=0.8
+4399-[REPLAY_ANALYSIS] {'ce_total_oi': 178104290, 'pe_total_oi': 197867735, 'pcr': 1.11, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 46803510, 'max_pe_oi': 63842805, 'call_oi': 178104290, 'put_oi': 197867735, 'oi_imbalance': 19763445, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1109655752817633}
+4400-[REPLAY SNAPSHOT] 2026-07-14 14:59 | CHAIN=11 | TRADES=10 | CACHE=27
+4401-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24044.45
+4402-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24044.45
+4403-[MOMENTUM] [MOMENTUM] HEALTH=60 | STATUS=HEALTHY
+4404-[DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-2.1
+--
+4424-[OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '2026-07-14 15:00:28', 'spot': 24055.45, 'expiry': '', 'analysis': {'ce_total_oi': 178204520, 'pe_total_oi': 197804620, 'pcr': 1.11, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 46927660, 'max_pe_oi': 63446890, 'call_oi': 178204520, 'put_oi': 197804620, 'oi_imbalance': 19600100, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.10998654804042}}, 'avg_pcr': 1.073, 'max_pcr': 1.11, 'min_pcr': 1.03, 'trend': 'UP'} | PCR_TREND={'old': 1.11, 'new': 1.11, 'delta': 0.0, 'trend': 'FLAT'} | OI_TREND={'call_oi_delta': 100230, 'put_oi_delta': -63115, 'call_writer': 'ADDING', 'put_writer': 'EXITING'} | OC_SCORE=-20
+4425-[DOCTOR] SIGNAL=CE trend=UP zone=HIGH flow=18.20 avg=7.34
+4426-[CONF_PIPELINE] RAW=100 | AI=+0 | OC=+0 | FINAL=100 | MODE=EXPLOSIVE
+4427-[STORY] 🧠 STORY WARNING | CE | REGIME_SHIFT | trend_count=2
+4428-[SURVIVAL] ⚠️ DNA WARNING | CE | FLOW_FLIP | mode=EXPLOSIVE conf=100% flow=18.20
+4429-[SURVIVAL] 🧬 FLOW_FLIP ADVISOR | doctor_weak=False | option_weak=True | OC=-20 | CONF=100
+4430-[FORENSICS] 🧪 TOP_CHASE_RISK | CE | flags=WEAK_AVG,FLOW_FLIP,REGIME_SHIFT | flow=18.20 avg=7.34
+4431-[FORENSIC] GATE_CHECK mode=EXPLOSIVE conf=100 signal=CE vol=HIGH
+4432-[MARKET_CONTEXT] DIR=CE | MODE=EXPLOSIVE | CONF=100 | PCR=1.11 | BIAS=BULLISH | BIAS_SCORE=70 | DOM=PUT | OC=-20 | REASONS=TREND_UP,FLOW_POSITIVE,PCR_BULLISH
+4433-[FORENSIC_ENTRY] DIR=CE | CONF=100 | FLOW=18.20 | AVG=7.34 | MODE=EXPLOSIVE | TREND=UP | ZONE=HIGH | OC=-20
+4434-[BRAIN] 🎯 SIGNAL CE | mode=EXPLOSIVE | HIGH UP | conf=100% | flow=18.20 avg=7.34
+4435-[DEBUG_OC] TYPE= <class 'list'> LEN= 11
+4436:[ENGINE] 🚫 ENTRY BLOCKED | POSITION_EXISTS
+4437-15:00 | CE | CONF=100 | MODE=EXPLOSIVE
+4438-[REPLAY_ANALYSIS] {'ce_total_oi': 171609620, 'pe_total_oi': 193090235, 'pcr': 1.13, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 48839375, 'max_pe_oi': 57495360, 'call_oi': 171609620, 'put_oi': 193090235, 'oi_imbalance': 21480615, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1251713919068174}
+4439-[REPLAY SNAPSHOT] 2026-07-14 15:01 | CHAIN=11 | TRADES=0 | CACHE=27
+4440-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24053.9
+4441-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24053.9
+4442-[MOMENTUM] [MOMENTUM] HEALTH=85 | STATUS=MONSTER_ALIVE
+4443-[EXIT] 🚀 MONSTER TRADE HOLD | MODE=TRENDING | CONF=90
+4444-[DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=-8.75
+4445-[REPLAY_ANALYSIS] {'ce_total_oi': 170131390, 'pe_total_oi': 189917780, 'pcr': 1.12, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 48891375, 'max_pe_oi': 56559620, 'call_oi': 170131390, 'put_oi': 189917780, 'oi_imbalance': 19786390, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1163006426973883}
+4446-[REPLAY SNAPSHOT] 2026-07-14 15:02 | CHAIN=11 | TRADES=10 | CACHE=27
+4447-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24056.95
+4448-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24056.95
+4449-[MOMENTUM] [MOMENTUM] HEALTH=55 | STATUS=HEALTHY
+4450-[EXIT] 🚀 MONSTER TRADE HOLD | MODE=TRENDING | CONF=90
+4451-[DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=3.05
+4452-[REPLAY_ANALYSIS] {'ce_total_oi': 169831025, 'pe_total_oi': 187163015, 'pcr': 1.1, 'resistance': 24100, 'support': 24000, 'max_ce_oi': 49327265, 'max_pe_oi': 54389660, 'call_oi': 169831025, 'put_oi': 187163015, 'oi_imbalance': 17331990, 'dominant_side': 'PUT', 'market_bias_score': 30, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1020543213467622}
+4453-[REPLAY SNAPSHOT] 2026-07-14 15:03 | CHAIN=11 | TRADES=0 | CACHE=27
+4454-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24057.75
+4455-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24057.75
+4456-[MOMENTUM] [MOMENTUM] HEALTH=70 | STATUS=HEALTHY
+--
+4504-[FORENSIC_STATE_WRITE] FLOW=8.25 | TREND=UP | ZONE=HIGH | MODE=BALANCED | CONF=70
+4505-[AI_FUSION] RAW=70 | AI=+0 | OC_BONUS=+0 | EFFECTIVE=70 | OC_SCORE=10
+4506-[OC_DEBUG] MODULE=134349277178960 LIST=134349238665088 LEN=100
+4507-[OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '2026-07-14 15:06:29', 'spot': 24067.8, 'expiry': '', 'analysis': {'ce_total_oi': 161547230, 'pe_total_oi': 184207465, 'pcr': 1.14, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 47331895, 'max_pe_oi': 48059895, 'call_oi': 161547230, 'put_oi': 184207465, 'oi_imbalance': 22660235, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1402700312472087}}, 'avg_pcr': 1.114, 'max_pcr': 1.14, 'min_pcr': 1.1, 'trend': 'UP'} | PCR_TREND={'old': 1.12, 'new': 1.14, 'delta': 0.019999999999999796, 'trend': 'UP'} | OI_TREND={'call_oi_delta': -4014855, 'put_oi_delta': -1695785, 'call_writer': 'EXITING', 'put_writer': 'EXITING'} | OC_SCORE=10
+4508-[DOCTOR] SIGNAL=CE trend=UP zone=HIGH flow=8.25 avg=5.37
+4509-[CONF_PIPELINE] RAW=70 | AI=+0 | OC=+0 | FINAL=70 | MODE=BALANCED
+4510-[STORY] 🧠 STORY WARNING | CE | REGIME_SHIFT | trend_count=3
+4511-[FORENSIC] GATE_CHECK mode=BALANCED conf=70 signal=CE vol=NORMAL
+4512-[MARKET_CONTEXT] DIR=CE | MODE=BALANCED | CONF=70 | PCR=1.14 | BIAS=BULLISH | BIAS_SCORE=70 | DOM=PUT | OC=10 | REASONS=TREND_UP,FLOW_POSITIVE,PCR_BULLISH
+4513-[FORENSIC_ENTRY] DIR=CE | CONF=70 | FLOW=8.25 | AVG=5.37 | MODE=BALANCED | TREND=UP | ZONE=HIGH | OC=10
+4514-[BRAIN] 🎯 SIGNAL CE | mode=BALANCED | HIGH UP | conf=70% | flow=8.25 avg=5.37
+4515-[DEBUG_OC] TYPE= <class 'list'> LEN= 11
+4516:[ENGINE] 🚫 ENTRY BLOCKED | POSITION_EXISTS
+4517-15:06 | CE | CONF=70 | MODE=BALANCED
+4518-[REPLAY_ANALYSIS] {'ce_total_oi': 158754635, 'pe_total_oi': 179385505, 'pcr': 1.13, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 49530715, 'max_pe_oi': 46907965, 'call_oi': 158754635, 'put_oi': 179385505, 'oi_imbalance': 20630870, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1299544419600724}
+4519-[REPLAY SNAPSHOT] 2026-07-14 15:07 | CHAIN=11 | TRADES=10 | CACHE=27
+4520-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24068.6
+4521-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24068.6
+4522-[MOMENTUM] [MOMENTUM] HEALTH=85 | STATUS=MONSTER_ALIVE
+4523-[EXIT] 🚀 MONSTER TRADE HOLD | MODE=TRENDING | CONF=90
+4524-[DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=3.0
+4525-[REPLAY_ANALYSIS] {'ce_total_oi': 156881400, 'pe_total_oi': 175890910, 'pcr': 1.12, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 48776455, 'max_pe_oi': 48121450, 'call_oi': 156881400, 'put_oi': 175890910, 'oi_imbalance': 19009510, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1211712159631415}
+4526-[REPLAY SNAPSHOT] 2026-07-14 15:08 | CHAIN=11 | TRADES=0 | CACHE=27
+4527-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24064.95
+4528-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24064.95
+4529-[MOMENTUM] [MOMENTUM] HEALTH=70 | STATUS=HEALTHY
+4530-[EXIT] 🚀 MONSTER TRADE HOLD | MODE=TRENDING | CONF=90
+4531-[DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=-3.65
+4532-[REPLAY_ANALYSIS] {'ce_total_oi': 155931360, 'pe_total_oi': 175206070, 'pcr': 1.12, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 49589800, 'max_pe_oi': 49005320, 'call_oi': 155931360, 'put_oi': 175206070, 'oi_imbalance': 19274710, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.123610221830939}
+4533-[REPLAY SNAPSHOT] 2026-07-14 15:09 | CHAIN=11 | TRADES=0 | CACHE=27
+4534-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24069.15
+4535-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24069.15
+4536-[MOMENTUM] [MOMENTUM] HEALTH=70 | STATUS=HEALTHY
+--
+4620-[OC_DEBUG] MODULE=134349277178960 LIST=134349238715264 LEN=100
+4621-[OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '2026-07-14 15:13:29', 'spot': 24053.5, 'expiry': '', 'analysis': {'ce_total_oi': 144614600, 'pe_total_oi': 163662265, 'pcr': 1.13, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 44927155, 'max_pe_oi': 46869680, 'call_oi': 144614600, 'put_oi': 163662265, 'oi_imbalance': 19047665, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1317132917423276}}, 'avg_pcr': 1.1309999999999998, 'max_pcr': 1.15, 'min_pcr': 1.11, 'trend': 'UP'} | PCR_TREND={'old': 1.15, 'new': 1.13, 'delta': -0.020000000000000018, 'trend': 'DOWN'} | OI_TREND={'call_oi_delta': -3836755, 'put_oi_delta': -6708130, 'call_writer': 'EXITING', 'put_writer': 'EXITING'} | OC_SCORE=-10
+4622-[DOCTOR] SIGNAL=PE trend=DOWN zone=LOW flow=-11.45 avg=-3.36
+4623-[CONF_PIPELINE] RAW=70 | AI=+0 | OC=+0 | FINAL=70 | MODE=BALANCED
+4624-[STORY] 🧠 STORY WARNING | PE | REGIME_SHIFT | trend_count=1
+4625-[SURVIVAL] ⚠️ DNA WARNING | PE | FLOW_FLIP | mode=BALANCED conf=70% flow=-11.45
+4626-[SURVIVAL] 🧬 FLOW_FLIP ADVISOR | doctor_weak=False | option_weak=True | OC=-10 | CONF=70
+4627-[FORENSIC] GATE_CHECK mode=BALANCED conf=70 signal=PE vol=NORMAL
+4628-[MARKET_CONTEXT] DIR=PE | MODE=BALANCED | CONF=70 | PCR=1.13 | BIAS=BULLISH | BIAS_SCORE=70 | DOM=PUT | OC=-10 | REASONS=TREND_DOWN,FLOW_NEGATIVE,PCR_BULLISH
+4629-[FORENSIC_ENTRY] DIR=PE | CONF=70 | FLOW=-11.45 | AVG=-3.36 | MODE=BALANCED | TREND=DOWN | ZONE=LOW | OC=-10
+4630-[BRAIN] 🎯 SIGNAL PE | mode=BALANCED | LOW DOWN | conf=70% | flow=-11.45 avg=-3.36
+4631-[DEBUG_OC] TYPE= <class 'list'> LEN= 11
+4632:[ENGINE] 🚫 ENTRY BLOCKED | POSITION_EXISTS
+4633-15:13 | PE | CONF=70 | MODE=BALANCED
+4634-[REPLAY_ANALYSIS] {'ce_total_oi': 145701140, 'pe_total_oi': 159707535, 'pcr': 1.1, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 43872660, 'max_pe_oi': 44856110, 'call_oi': 145701140, 'put_oi': 159707535, 'oi_imbalance': 14006395, 'dominant_side': 'PUT', 'market_bias_score': 30, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.09613099115079}
+4635-[REPLAY SNAPSHOT] 2026-07-14 15:14 | CHAIN=11 | TRADES=0 | CACHE=27
+4636-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24050.95
+4637-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24050.95
+4638-[MOMENTUM] [MOMENTUM] HEALTH=55 | STATUS=HEALTHY
+4639-[EXIT] 🚀 MONSTER TRADE HOLD | MODE=TRENDING | CONF=90
+4640-[DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=2.8
+4641-[REPLAY_ANALYSIS] {'ce_total_oi': 142413180, 'pe_total_oi': 161621850, 'pcr': 1.13, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 42889210, 'max_pe_oi': 46889700, 'call_oi': 142413180, 'put_oi': 161621850, 'oi_imbalance': 19208670, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.134879861540905}
+4642-[REPLAY SNAPSHOT] 2026-07-14 15:15 | CHAIN=11 | TRADES=0 | CACHE=27
+4643-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24051.15
+4644-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24051.15
+4645-[MOMENTUM] [MOMENTUM] HEALTH=70 | STATUS=HEALTHY
+4646-[EXIT] 🚀 MONSTER TRADE HOLD | MODE=TRENDING | CONF=90
+4647-[DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=0.2
+4648-[REPLAY_ANALYSIS] {'ce_total_oi': 139404785, 'pe_total_oi': 159579680, 'pcr': 1.14, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 41689505, 'max_pe_oi': 47346325, 'call_oi': 139404785, 'put_oi': 159579680, 'oi_imbalance': 20174895, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1447216822578938}
+4649-[REPLAY SNAPSHOT] 2026-07-14 15:16 | CHAIN=11 | TRADES=0 | CACHE=27
+4650-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24044.35
+4651-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24044.35
+4652-[MOMENTUM] [MOMENTUM] HEALTH=45 | STATUS=WEAK
+--
+4661-[DIRECT_CHECK] CE T=False Z=False F=False A=False C=False | PE T=True Z=True F=True A=True C=True
+4662-[FORENSIC_STATE_WRITE] FLOW=-6.80 | TREND=DOWN | ZONE=LOW | MODE=BALANCED | CONF=70
+4663-[AI_FUSION] RAW=70 | AI=+0 | OC_BONUS=+0 | EFFECTIVE=70 | OC_SCORE=10
+4664-[OC_DEBUG] MODULE=134349277178960 LIST=134349238519552 LEN=100
+4665-[OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '2026-07-14 15:16:29', 'spot': 24043.55, 'expiry': '', 'analysis': {'ce_total_oi': 139404785, 'pe_total_oi': 159579680, 'pcr': 1.14, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 41689505, 'max_pe_oi': 47346325, 'call_oi': 139404785, 'put_oi': 159579680, 'oi_imbalance': 20174895, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1447216822578938}}, 'avg_pcr': 1.1310000000000002, 'max_pcr': 1.15, 'min_pcr': 1.1, 'trend': 'UP'} | PCR_TREND={'old': 1.13, 'new': 1.14, 'delta': 0.010000000000000009, 'trend': 'UP'} | OI_TREND={'call_oi_delta': -3008395, 'put_oi_delta': -2042170, 'call_writer': 'EXITING', 'put_writer': 'EXITING'} | OC_SCORE=10
+4666-[DOCTOR] SIGNAL=PE trend=DOWN zone=LOW flow=-6.80 avg=-5.56
+4667-[CONF_PIPELINE] RAW=70 | AI=+0 | OC=+0 | FINAL=70 | MODE=BALANCED
+4668-[FORENSIC] GATE_CHECK mode=BALANCED conf=70 signal=PE vol=NORMAL
+4669-[MARKET_CONTEXT] DIR=PE | MODE=BALANCED | CONF=70 | PCR=1.14 | BIAS=BULLISH | BIAS_SCORE=70 | DOM=PUT | OC=10 | REASONS=TREND_DOWN,FLOW_NEGATIVE,PCR_BULLISH
+4670-[FORENSIC_ENTRY] DIR=PE | CONF=70 | FLOW=-6.80 | AVG=-5.56 | MODE=BALANCED | TREND=DOWN | ZONE=LOW | OC=10
+4671-[BRAIN] 🎯 SIGNAL PE | mode=BALANCED | LOW DOWN | conf=70% | flow=-6.80 avg=-5.56
+4672-[DEBUG_OC] TYPE= <class 'list'> LEN= 11
+4673:[ENGINE] 🚫 ENTRY BLOCKED | POSITION_EXISTS
+4674-15:16 | PE | CONF=70 | MODE=BALANCED
+4675-[REPLAY_ANALYSIS] {'ce_total_oi': 137014800, 'pe_total_oi': 154255595, 'pcr': 1.13, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 36770695, 'max_pe_oi': 44083130, 'call_oi': 137014800, 'put_oi': 154255595, 'oi_imbalance': 17240795, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1258316254886334}
+4676-[REPLAY SNAPSHOT] 2026-07-14 15:17 | CHAIN=11 | TRADES=0 | CACHE=27
+4677-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24049.2
+4678-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24049.2
+4679-[MOMENTUM] [MOMENTUM] HEALTH=70 | STATUS=HEALTHY
+4680-[FORENSIC_STATE_READ] FLOW=-6.80 | TREND=RANGE | ZONE=MID | MODE=BALANCED | CONF=70
+4681-[EXIT] ⚠️ SL TOUCH 1/2 | FLOW=-6.8
+4682-[EXIT] 🚀 MONSTER SHAKEOUT SAVE | MODE=TRENDING | PROFIT=17.00
+4683-[DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=4.85
+4684-[REPLAY_ANALYSIS] {'ce_total_oi': 133456765, 'pe_total_oi': 153091640, 'pcr': 1.15, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 36042110, 'max_pe_oi': 46106450, 'call_oi': 133456765, 'put_oi': 153091640, 'oi_imbalance': 19634875, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1471253630342382}
+4685-[REPLAY SNAPSHOT] 2026-07-14 15:18 | CHAIN=11 | TRADES=0 | CACHE=27
+4686-[REPLAY] 🎬 REPLAY PREMIUM REPLAY_PE = 24037.5
+4687-[EXIT] 📈 LIVE PREMIUM REPLAY_PE = 24037.5
+4688-[MOMENTUM] [MOMENTUM] HEALTH=35 | STATUS=WEAK
+4689-[FORENSIC_STATE_READ] FLOW=-6.80 | TREND=RANGE | ZONE=MID | MODE=BALANCED | CONF=70
+4690-[EXIT] ⚠️ SL TOUCH 1/2 | FLOW=-6.8
+4691-[EXIT] 🚀 MONSTER SHAKEOUT SAVE | MODE=TRENDING | PROFIT=5.30
+4692-[DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=-11.7
+4693-[REPLAY_ANALYSIS] {'ce_total_oi': 133171025, 'pe_total_oi': 149950060, 'pcr': 1.13, 'resistance': 24100, 'support': 24050, 'max_ce_oi': 35001265, 'max_pe_oi': 44587920, 'call_oi': 133171025, 'put_oi': 149950060, 'oi_imbalance': 16779035, 'dominant_side': 'PUT', 'market_bias_score': 70, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.1259961391751696}

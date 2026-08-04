@@ -1,0 +1,9 @@
+{
+  "trade_id": "2b2dc387-929a-4f9e-95cf-ef43e8a24fde",
+  "symbol": "NIFTY_24600_PE",
+  "side": "BUY",
+  "qty": 65,
+  "entry_price": 68.8,
+  "sl_hit": false,
+  "created_at": "2026-08-03T22:28:38.025169"
+}

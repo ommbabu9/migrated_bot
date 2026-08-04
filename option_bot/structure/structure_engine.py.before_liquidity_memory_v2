@@ -1,0 +1,69 @@
+from option_bot.structure.swing_detector import SwingDetector
+from option_bot.structure.structure_builder import StructureBuilder
+from option_bot.structure.structure_classifier import StructureClassifier
+from option_bot.structure.bos_detector import BOSDetector
+from option_bot.structure.choch_detector import CHOCHDetector
+from option_bot.structure.liquidity_detector import LiquidityDetector
+from option_bot.structure.structure_state import StructureState
+
+
+class StructureEngine:
+
+    def __init__(self, logger):
+        self.log = logger
+
+        self.swing = SwingDetector()
+        self.builder = StructureBuilder()
+        self.classifier = StructureClassifier()
+        self.bos = BOSDetector()
+        self.choch = CHOCHDetector()
+        self.liquidity = LiquidityDetector()
+
+        self.state = StructureState()
+
+    def update(self, candle):
+
+        swing = self.swing.update(candle)
+
+        built = self.builder.update(swing)
+
+        classified = self.classifier.classify(built["swings"])
+
+        bos = self.bos.detect(
+            trend=classified["trend"],
+            current_close=candle["close"],
+            last_high=built["last_high"],
+            last_low=built["last_low"],
+        )
+
+        choch = self.choch.detect(
+            trend=classified["trend"],
+            current_close=candle["close"],
+            last_high=built["last_high"],
+            last_low=built["last_low"],
+        )
+
+        liquidity = self.liquidity.detect(
+            candle=candle,
+            last_high=built["last_high"],
+            last_low=built["last_low"],
+        )
+
+        self.state.trend = classified["trend"]
+        self.state.structure = classified["structure"]
+
+        self.state.last_high = built["last_high"]
+        self.state.last_low = built["last_low"]
+
+        self.state.bos = bos["bos"]
+        self.state.bos_direction = bos["direction"]
+
+        self.state.choch = choch["choch"]
+        self.state.choch_direction = choch["direction"]
+
+        self.state.liquidity = liquidity["liquidity"]
+        self.state.liquidity_side = liquidity["side"]
+        self.state.liquidity_level = liquidity["level"]
+        self.state.liquidity_direction = liquidity["direction"]
+
+        return self.state.snapshot()

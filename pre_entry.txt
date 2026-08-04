@@ -1,0 +1,101 @@
+51061:[10:08:49] [DATA] O:24194.3 H:24199.3 L:24192.75 C:24199.05 FLOW:4.75
+51062:[10:08:49] [TRACE] BEFORE on_candle
+51063:[10:08:49] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=4.75
+51064:[10:08:49] [FLOW_V2] V1=4.75 V2=6.25
+51066:[10:08:49] [TRACE_OC] OC_SCORE=0
+51067:[10:08:49] [DEBUG] conf=40% mode=SIDEWAYS zone=HIGH trend=UP flow=4.75 avg=2.28 vol=LOW
+51068:[10:08:49] [TRACE] AFTER on_candle decision=None
+51104:[10:09:50] [DATA] O:24199.05 H:24200.75 L:24194.75 C:24195.75 FLOW:-3.3
+51105:[10:09:50] [TRACE] BEFORE on_candle
+51106:[10:09:50] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-3.3
+51107:[10:09:50] [FLOW_V2] V1=-3.30 V2=-4.80
+51109:[10:09:50] [TRACE_OC] OC_SCORE=0
+51110:[10:09:50] [DEBUG] conf=40% mode=SIDEWAYS zone=HIGH trend=UP flow=-3.30 avg=0.84 vol=LOW
+51111:[10:09:50] [TRACE] AFTER on_candle decision=None
+51147:[10:10:50] [DATA] O:24195.75 H:24196.65 L:24192.75 C:24194.5 FLOW:-1.25
+51148:[10:10:50] [TRACE] BEFORE on_candle
+51149:[10:10:50] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-1.25
+51150:[10:10:50] [FLOW_V2] V1=-1.25 V2=-1.25
+51152:[10:10:50] [TRACE_OC] OC_SCORE=0
+51153:[10:10:50] [DEBUG] conf=40% mode=SIDEWAYS zone=HIGH trend=UP flow=-1.25 avg=1.51 vol=LOW
+51154:[10:10:50] [TRACE] AFTER on_candle decision=None
+51190:[10:11:51] [DATA] O:24194.5 H:24194.8 L:24189.15 C:24193.75 FLOW:-0.75
+51191:[10:11:51] [TRACE] BEFORE on_candle
+51192:[10:11:51] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-0.75
+51193:[10:11:51] [FLOW_V2] V1=-0.75 V2=0.75
+51195:[10:11:51] [TRACE_OC] OC_SCORE=0
+51196:[10:11:51] [DEBUG] conf=40% mode=SIDEWAYS zone=HIGH trend=UP flow=-0.75 avg=0.79 vol=LOW
+51197:[10:11:51] [TRACE] AFTER on_candle decision=None
+51233:[10:12:51] [DATA] O:24193.75 H:24201.2 L:24192.5 C:24200.15 FLOW:6.4
+51234:[10:12:51] [TRACE] BEFORE on_candle
+51235:[10:12:51] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=6.4
+51236:[10:12:51] [FLOW_V2] V1=6.40 V2=9.90
+51238:[10:12:51] [TRACE_OC] OC_SCORE=10
+51239:[10:12:51] [DEBUG] conf=50% mode=BALANCED zone=HIGH trend=UP flow=6.40 avg=1.17 vol=NORMAL
+51241:[10:12:51] [FORENSIC_STATE_WRITE] FLOW=6.40 | TREND=UP | ZONE=HIGH | MODE=BALANCED | CONF=50
+51242:[10:12:51] [AI_FUSION] RAW=50 | AI=+0 | OC_BONUS=+0 | EFFECTIVE=50 | OC_SCORE=10
+51243:[10:12:51] [OC_DEBUG] MODULE=138483828423984 LIST=138483775715968 LEN=100
+51244:[10:12:51] [OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '10:12:05', 'spot': 24193.45, 'expiry': '2026-07-21', 'analysis': {'ce_total_oi': 41512835, 'pe_total_oi': 41349490, 'pcr': 1.0, 'resistance': 24200, 'support': 24200, 'max_ce_oi': 9009390, 'max_pe_oi': 9165845, 'call_oi': 41512835, 'put_oi': 41349490, 'oi_imbalance': -163345, 'dominant_side': 'CALL', 'market_bias_score': -30, 'market_bias': 'BEARISH', 'put_call_ratio_raw': 0.9960651928493922}}, 'avg_pcr': 0.998, 'max_pcr': 1.03, 'min_pcr': 0.99, 'trend': 'DOWN'} | PCR_TREND={'old': 0.99, 'new': 1.0, 'delta': 0.010000000000000009, 'trend': 'UP'} | OI_TREND={'call_oi_delta': 59410, 'put_oi_delta': 139945, 'call_writer': 'ADDING', 'put_writer': 'ADDING'} | OC_SCORE=10
+51245:[10:12:51] [DOCTOR] SIGNAL=None trend=UP zone=HIGH flow=6.40 avg=1.17
+51246:[10:12:51] [DOCTOR] NO_SIGNAL trend=UP zone=HIGH flow=6.40 avg=1.17 mode=BALANCED vol=NORMAL conf=50
+51247:[10:12:51] [TRACE] AFTER on_candle decision=None
+51283:[10:13:52] [DATA] O:24200.15 H:24200.35 L:24195.35 C:24195.8 FLOW:-4.35
+51284:[10:13:52] [TRACE] BEFORE on_candle
+51285:[10:13:52] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-4.35
+51286:[10:13:52] [FLOW_V2] V1=-4.35 V2=-5.85
+51288:[10:13:52] [TRACE_OC] OC_SCORE=0
+51289:[10:13:52] [DEBUG] conf=40% mode=SIDEWAYS zone=HIGH trend=DOWN flow=-4.35 avg=-0.65 vol=LOW
+51290:[10:13:52] [TRACE] AFTER on_candle decision=None
+51326:[10:14:52] [DATA] O:24195.8 H:24202.35 L:24194.95 C:24202.25 FLOW:6.45
+51327:[10:14:52] [TRACE] BEFORE on_candle
+51328:[10:14:52] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=6.45
+51329:[10:14:52] [FLOW_V2] V1=6.45 V2=9.95
+51331:[10:14:52] [TRACE_OC] OC_SCORE=0
+51332:[10:14:52] [DEBUG] conf=30% mode=CHOP zone=HIGH trend=RANGE flow=6.45 avg=1.30 vol=NORMAL
+51334:[10:14:52] [FORENSIC_STATE_WRITE] FLOW=6.45 | TREND=RANGE | ZONE=HIGH | MODE=CHOP | CONF=30
+51335:[10:14:52] [AI_FUSION] RAW=30 | AI=+0 | OC_BONUS=+0 | EFFECTIVE=30 | OC_SCORE=0
+51336:[10:14:52] [OC_DEBUG] MODULE=138483828423984 LIST=138483775715968 LEN=100
+51337:[10:14:52] [OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '10:14:05', 'spot': 24199.1, 'expiry': '2026-07-21', 'analysis': {'ce_total_oi': 41668510, 'pe_total_oi': 41580500, 'pcr': 1.0, 'resistance': 24200, 'support': 24200, 'max_ce_oi': 9058725, 'max_pe_oi': 9294740, 'call_oi': 41668510, 'put_oi': 41580500, 'oi_imbalance': -88010, 'dominant_side': 'CALL', 'market_bias_score': -30, 'market_bias': 'BEARISH', 'put_call_ratio_raw': 0.9978878534413638}}, 'avg_pcr': 0.9940000000000001, 'max_pcr': 1.0, 'min_pcr': 0.99, 'trend': 'FLAT'} | PCR_TREND={'old': 1.0, 'new': 1.0, 'delta': 0.0, 'trend': 'FLAT'} | OI_TREND={'call_oi_delta': 109655, 'put_oi_delta': 111995, 'call_writer': 'ADDING', 'put_writer': 'ADDING'} | OC_SCORE=0
+51338:[10:14:52] [FILTER] 🚫 SKIP MARKET MODE = CHOP
+51339:[10:14:52] [TRACE] AFTER on_candle decision=None
+51375:[10:15:53] [DATA] O:24202.25 H:24205.7 L:24200.6 C:24203.45 FLOW:1.2
+51376:[10:15:53] [TRACE] BEFORE on_candle
+51377:[10:15:53] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=1.2
+51378:[10:15:53] [FLOW_V2] V1=1.20 V2=1.20
+51380:[10:15:53] [TRACE_OC] OC_SCORE=0
+51381:[10:15:53] [DEBUG] conf=40% mode=SIDEWAYS zone=HIGH trend=UP flow=1.20 avg=1.79 vol=LOW
+51382:[10:15:53] [TRACE] AFTER on_candle decision=None
+51418:[10:16:54] [DATA] O:24203.45 H:24206.45 L:24200.5 C:24204.1 FLOW:0.65
+51419:[10:16:54] [TRACE] BEFORE on_candle
+51420:[10:16:54] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=0.65
+51421:[10:16:54] [FLOW_V2] V1=0.65 V2=0.65
+51423:[10:16:54] [TRACE_OC] OC_SCORE=20
+51424:[10:16:54] [DEBUG] conf=40% mode=SIDEWAYS zone=HIGH trend=UP flow=0.65 avg=2.07 vol=LOW
+51425:[10:16:54] [TRACE] AFTER on_candle decision=None
+51461:[10:17:55] [DATA] O:24204.1 H:24215.75 L:24204.1 C:24215.35 FLOW:11.25
+51462:[10:17:55] [TRACE] BEFORE on_candle
+51463:[10:17:55] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=11.25
+51464:[10:17:55] [FLOW_V2] V1=11.25 V2=14.75
+51466:[10:17:55] [TRACE_OC] OC_SCORE=0
+51467:[10:17:55] [DEBUG] conf=70% mode=BALANCED zone=HIGH trend=UP flow=11.25 avg=3.04 vol=NORMAL
+51469:[10:17:55] [FORENSIC_STATE_WRITE] FLOW=11.25 | TREND=UP | ZONE=HIGH | MODE=BALANCED | CONF=70
+51470:[10:17:55] [AI_FUSION] RAW=70 | AI=+0 | OC_BONUS=+0 | EFFECTIVE=70 | OC_SCORE=0
+51471:[10:17:55] [OC_DEBUG] MODULE=138483828423984 LIST=138483775716864 LEN=100
+51472:[10:17:55] [OPTION_MEMORY] MEMORY={'samples': 10, 'latest': {'time': '10:17:05', 'spot': 24205.25, 'expiry': '2026-07-21', 'analysis': {'ce_total_oi': 41757040, 'pe_total_oi': 41920125, 'pcr': 1.0, 'resistance': 24200, 'support': 24200, 'max_ce_oi': 9048455, 'max_pe_oi': 9479795, 'call_oi': 41757040, 'put_oi': 41920125, 'oi_imbalance': 163085, 'dominant_side': 'PUT', 'market_bias_score': 30, 'market_bias': 'BULLISH', 'put_call_ratio_raw': 1.0039055689771115}}, 'avg_pcr': 0.9960000000000001, 'max_pcr': 1.0, 'min_pcr': 0.99, 'trend': 'UP'} | PCR_TREND={'old': 1.0, 'new': 1.0, 'delta': 0.0, 'trend': 'FLAT'} | OI_TREND={'call_oi_delta': 50700, 'put_oi_delta': 69420, 'call_writer': 'ADDING', 'put_writer': 'ADDING'} | OC_SCORE=0
+51473:[10:17:55] [DOCTOR] SIGNAL=CE trend=UP zone=HIGH flow=11.25 avg=3.04
+51474:[10:17:55] [OC_V4] SCORE=30 | DIR=BULLISH | AGE=FULL | BONUS=3 | STATE=ALLOW
+51475:[10:17:55] [CONF_PIPELINE] RAW=70 | AI=+0 | OC=+3 | FINAL=73 | MODE=BALANCED
+51476:[10:17:55] [FORENSIC] GATE_CHECK mode=BALANCED conf=73 signal=CE vol=NORMAL
+51477:[10:17:55] [MARKET_CONTEXT] DIR=CE | MODE=BALANCED | CONF=70 | PCR=1.0 | BIAS=BULLISH | BIAS_SCORE=30 | DOM=PUT | OC=0 | REASONS=TREND_UP,FLOW_POSITIVE
+51478:[10:17:55] [FORENSIC_ENTRY] DIR=CE | CONF=73 | FLOW=11.25 | AVG=3.04 | MODE=BALANCED | TREND=UP | ZONE=HIGH | OC=0
+51479:[10:17:55] [BRAIN] 🎯 SIGNAL CE | mode=BALANCED | HIGH UP | conf=73% | flow=11.25 avg=3.04
+51480:[10:17:55] [TRACE] AFTER on_candle decision={'direction': 'CE', 'price': 24215.35, 'market_mode': 'BALANCED', 'confidence': 73, 'flow': 11.25, 'avg_flow': 3.04}
+51481:[10:17:55] [DOCTOR] DECISION=CE CONF=73 MODE=BALANCED
+51483:[10:17:55] [OPTION_CHAIN] ENTER fetch_chain
+51484:[10:17:55] [OPTION_CHAIN] ERROR name 'shared_state' is not defined
+51485:[10:17:55] [ENGINE] 🎯 NIFTY2672124200CE | PREMIUM=161.35
+51488:[10:17:55] [PM] 🟢 ENTRY REGISTERED NIFTY2672124200CE @ 161.35
+51489:[10:17:55] [ENTRY] 🚀 CE ENTRY NIFTY2672124200CE @ 161.35
+51490:[10:17:55] [ENTRY] 📌 ACTIVE CE NIFTY2672124200CE
+51491:[10:17:55] [EXIT] 🟢 ENTRY SET | ENTRY=161.35 SL=156.35 TARGET=171.35
+51498:[10:17:55] [AI] 🧠 OPTION CHAIN OBSERVER STARTED

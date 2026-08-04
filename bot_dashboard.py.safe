@@ -1,0 +1,393 @@
+from streamlit_lightweight_charts import renderLightweightCharts
+import streamlit as st
+import pandas as pd
+import time
+import os
+import json
+
+CSV = "option_bot/logs/combined_2026-05-13.csv"
+TRADES = "option_bot/logs/trades.jsonl"
+POSITION_FILE = "option_bot/data/position.json"
+
+st.set_page_config(
+    layout="wide",
+    page_title="BOT X-RAY DASHBOARD PRO"
+)
+
+st.title("🚀 BOT X-RAY DASHBOARD PRO")
+st.markdown("### 📊 TradingView Style Live Dashboard")
+st.markdown("---")
+
+# =====================================
+# LOAD CSV
+# =====================================
+
+if not os.path.exists(CSV):
+
+    st.error("❌ CSV NOT FOUND")
+    st.stop()
+
+df = pd.read_csv(CSV)
+
+if df.empty:
+
+    st.warning("⚠️ EMPTY CSV")
+    st.stop()
+
+required = [
+    "time",
+    "open",
+    "high",
+    "low",
+    "close"
+]
+
+for col in required:
+
+    if col not in df.columns:
+
+        st.error(f"❌ Missing {col}")
+        st.stop()
+
+# =====================================
+# CLEAN DATA
+# =====================================
+
+df = df.dropna(subset=required)
+
+df["time"] = pd.to_datetime(df["time"])
+
+df = df.sort_values("time")
+
+df = df.tail(500)
+
+# =====================================
+# TIMEFRAME
+# =====================================
+
+timeframe = st.selectbox(
+
+    "⏱ Timeframe",
+
+    [
+        "1min",
+        "5min",
+        "15min"
+    ]
+)
+
+df.set_index("time", inplace=True)
+
+if timeframe == "1min":
+
+    tf_df = df.copy()
+
+elif timeframe == "5min":
+
+    tf_df = df.resample("5min").agg({
+
+        "open": "first",
+        "high": "max",
+        "low": "min",
+        "close": "last"
+
+    }).dropna()
+
+else:
+
+    tf_df = df.resample("15min").agg({
+
+        "open": "first",
+        "high": "max",
+        "low": "min",
+        "close": "last"
+
+    }).dropna()
+
+tf_df = tf_df.reset_index()
+
+# =====================================
+# CHART DATA
+# =====================================
+
+candles = []
+
+for _, row in tf_df.iterrows():
+
+    try:
+
+        candles.append({
+
+            "time": int(
+                row["time"].timestamp()
+            ),
+
+            "open": round(
+                float(row["open"]), 2
+            ),
+
+            "high": round(
+                float(row["high"]), 2
+            ),
+
+            "low": round(
+                float(row["low"]), 2
+            ),
+
+            "close": round(
+                float(row["close"]), 2
+            )
+
+        })
+
+    except:
+        pass
+
+# =====================================
+# CHART OPTIONS
+# =====================================
+
+chartOptions = {
+
+    "layout": {
+
+        "background": {
+
+            "type": "solid",
+
+            "color": "#0b1220"
+
+        },
+
+        "textColor": "#d1d4dc"
+
+    },
+
+    "grid": {
+
+        "vertLines": {
+
+            "color": "#1f2937"
+
+        },
+
+        "horzLines": {
+
+            "color": "#1f2937"
+
+        }
+
+    },
+
+    "crosshair": {
+
+        "mode": 1
+
+    },
+
+    "rightPriceScale": {
+
+        "borderColor": "#485c7b",
+
+        "autoScale": True
+
+    },
+
+    "timeScale": {
+
+        "borderColor": "#485c7b",
+
+        "timeVisible": True,
+
+        "secondsVisible": False
+
+    }
+
+}
+
+seriesCandlestickChart = [{
+
+    "type": "Candlestick",
+
+    "data": candles,
+
+    "options": {
+
+        "upColor": "#26a69a",
+
+        "downColor": "#ef5350",
+
+        "borderVisible": False,
+
+        "wickUpColor": "#26a69a",
+
+        "wickDownColor": "#ef5350"
+
+    }
+
+}]
+
+# =====================================
+# LOAD TRADES
+# =====================================
+
+def load_trades():
+
+    data = []
+
+    if os.path.exists(TRADES):
+
+        with open(TRADES) as f:
+
+            for line in f:
+
+                try:
+
+                    data.append(json.loads(line))
+
+                except:
+                    pass
+
+    return data
+
+trades = load_trades()
+
+total_pnl = sum(
+
+    t.get("premium_pnl", 0)
+
+    for t in trades
+)
+
+wins = len([
+
+    t for t in trades
+
+    if t.get("premium_pnl", 0) > 0
+
+])
+
+loss = len([
+
+    t for t in trades
+
+    if t.get("premium_pnl", 0) <= 0
+
+])
+
+# =====================================
+# LOAD POSITION
+# =====================================
+
+def load_position():
+
+    if not os.path.exists(POSITION_FILE):
+
+        return None
+
+    try:
+
+        with open(POSITION_FILE) as f:
+
+            return json.load(f)
+
+    except:
+
+        return None
+
+position = load_position()
+
+# =====================================
+# LAYOUT
+# =====================================
+
+col1, col2 = st.columns([4, 1])
+
+# =====================================
+# CHART
+# =====================================
+
+with col1:
+
+    renderLightweightCharts(
+
+        [{
+
+            "chart": chartOptions,
+
+            "series": seriesCandlestickChart
+
+        }],
+
+        "700px"
+
+    )
+
+# =====================================
+# RIGHT PANEL
+# =====================================
+
+with col2:
+
+    st.subheader("📊 BOT STATUS")
+
+    latest_price = (
+
+        candles[-1]["close"]
+
+        if candles else 0
+    )
+
+    st.metric(
+        "📈 LTP",
+        latest_price
+    )
+
+    st.metric(
+        "💰 Total PNL",
+        round(total_pnl, 2)
+    )
+
+    st.metric(
+        "✅ Wins",
+        wins
+    )
+
+    st.metric(
+        "❌ Loss",
+        loss
+    )
+
+    st.markdown("---")
+
+    st.subheader("🔥 LIVE POSITION")
+
+    if position:
+
+        st.json(position)
+
+    else:
+
+        st.info("No Active Position")
+
+    st.markdown("---")
+
+    st.subheader("📜 Recent Trades")
+
+    if trades:
+
+        for t in trades[-5:][::-1]:
+
+            st.json(t)
+
+    else:
+
+        st.info("No trades yet")
+
+# =====================================
+# AUTO REFRESH
+# =====================================
+
+time.sleep(3)
+
+st.rerun()

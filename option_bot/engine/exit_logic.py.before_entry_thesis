@@ -1,0 +1,1050 @@
+import traceback
+# ================================
+# 💰 EXIT LOGIC (REAL PREMIUM)
+# ================================
+
+from option_bot.ai_ml.sl_observer import (
+    SLObserver
+)
+
+from option_bot.ai_ml.option_chain_observer import (
+    OptionChainObserver
+)
+
+from option_bot.execution.executor_factory import (
+    get_executor
+)
+
+import threading
+from option_bot.runtime import shared_state
+
+from option_bot.engine.hybrid_exit_judge import HybridExitJudge
+from option_bot.engine.chief_decision import ChiefDecision
+
+
+class ExitLogic:
+
+    def __init__(self, log):
+
+        self.log = log
+
+        self.active_trade = None
+
+        self.executor = get_executor()
+
+        # 👀 READ ONLY SL OBSERVER
+        self.observer = SLObserver()
+
+        # 🧠 OPTION CHAIN AI
+        self.chain_observer = (
+            OptionChainObserver()
+        )
+
+        # 🩺 Hybrid Exit Judge
+        self.hybrid_judge = HybridExitJudge(self.log)
+        self.chief = ChiefDecision(self.log)
+
+    # ==========================
+    # ENTRY
+    # ==========================
+
+    def on_entry(self, trade):
+
+        premium = trade["premium"]
+
+        self.active_trade = {
+
+            "direction":
+            trade["direction"],
+
+            "symbol":
+            trade["symbol"],
+
+            "trade_id":
+            trade["trade_id"],
+
+            "entry_price":
+            premium,
+
+            "confidence":
+            trade.get(
+                "confidence",
+                0
+            ),
+
+            "market_mode":
+            trade.get(
+                "market_mode",
+                "UNKNOWN"
+            ),
+
+            # ==========================
+            # MODE BASED SL / TARGET
+            # ==========================
+
+            "mode":
+            trade.get(
+                "market_mode",
+                "BALANCED"
+            ),
+
+            "sl":
+            premium - (
+                9 if trade.get("market_mode") == "TRENDING"
+                else 10 if trade.get("market_mode") == "EXPLOSIVE"
+                else 5 if trade.get("market_mode") == "BALANCED"
+                else 4 if trade.get("market_mode") in ["SIDEWAYS","CHOP"]
+                else 6
+            ),
+
+            "target":
+            premium + (
+                18 if trade.get("market_mode") == "TRENDING"
+                else 22 if trade.get("market_mode") == "EXPLOSIVE"
+                else 10 if trade.get("market_mode") == "BALANCED"
+                else 8 if trade.get("market_mode") in ["SIDEWAYS","CHOP"]
+                else 12
+            ),
+
+            "trail_started":
+            False,
+
+            "sl_hits":
+            0
+        }
+
+        shared_state.active_symbol = trade["symbol"]
+        shared_state.active_direction = trade["direction"]
+
+        self.log(
+            "ENTRY",
+            f"📌 ACTIVE {shared_state.active_direction} {shared_state.active_symbol}"
+        )
+
+        self.log(
+            "EXIT",
+            f"🟢 ENTRY SET | "
+            f"ENTRY={premium} "
+            f"SL={self.active_trade['sl']} "
+            f"TARGET={self.active_trade['target']}"
+        )
+
+        # ==========================
+        # 🧠 AI OPTION CHAIN
+        # ==========================
+
+        try:
+
+            thread = threading.Thread(
+                target=(
+                    self.chain_observer
+                    .observe_trade
+                ),
+
+                kwargs={
+
+                    "trade_id":
+                    trade["trade_id"],
+
+                    "symbol":
+                    trade["symbol"],
+
+                    "brain_conf":
+                    trade.get(
+                        "confidence",
+                        0
+                    ),
+
+                    "market_mode":
+                    trade.get(
+                        "market_mode",
+                        "UNKNOWN"
+                    ),
+
+
+                      "spot":
+                      trade.get("spot"),
+
+                      "expiry":
+                      trade.get("expiry"),
+
+                    "minutes":
+                    1
+                },
+
+                daemon=True
+            )
+
+            thread.start()
+
+            self.log(
+                "AI",
+                "🧠 OPTION CHAIN "
+                "OBSERVER STARTED"
+            )
+
+        except Exception as e:
+
+            self.log(
+                "AI",
+                f"❌ CHAIN ERROR "
+                f"{e}"
+            )
+
+    # ==========================
+    # LIVE PRICE
+    # ==========================
+
+    def on_price(self, price):
+
+        if not self.active_trade:
+            return None
+
+        trade = self.active_trade
+
+        # SAFE DEFAULTS (avoid latest_* referenced before assignment)
+        latest_flow = 0
+        latest_trend = "RANGE"
+        latest_zone = "MID"
+        latest_market_mode = "ROTATIONAL"
+        latest_confidence = 0
+
+        direction = (
+            trade["direction"]
+        )
+
+        symbol = (
+            trade["symbol"]
+        )
+
+        # ==========================
+        # LIVE PREMIUM FETCH
+        # ==========================
+
+        try:
+
+            replay_price = trade.get("replay_price")
+
+            if replay_price is not None:
+
+                live_premium = replay_price
+
+                self.log(
+                    "REPLAY",
+                    f"🎬 REPLAY PREMIUM {symbol} = {live_premium}"
+                )
+
+            else:
+
+                cache = getattr(shared_state, "live_option_cache", {})
+
+                live_premium = None
+
+                if cache:
+                    live_premium = cache.get(f"NFO:{symbol}")
+
+                if live_premium is None:
+                    live_premium = (
+                        self.executor
+                        .ltp(symbol)
+                    )
+
+        except Exception as e:
+
+            self.log(
+                "EXIT",
+                f"❌ PREMIUM "
+                f"FETCH ERROR {e}"
+            )
+
+            return None
+
+        self.log(
+            "EXIT",
+            f"📈 LIVE PREMIUM "
+            f"{symbol} = "
+            f"{live_premium}"
+        )
+
+        # ==========================
+        # 👀 SL OBSERVER
+        # ==========================
+
+        self.observer.observe_candle(
+            live_premium
+        )
+
+        # ==========================
+        # PREMIUM HISTORY TRACKING
+        # ==========================
+        if "premium_history" not in trade:
+            trade["premium_history"] = []
+
+        trade["premium_history"].append(
+            live_premium
+        )
+
+        # keep memory safe
+        trade["premium_history"] = (
+            trade["premium_history"][-10:]
+        )
+
+        # ==========================
+        # 🧪 MOMENTUM HEALTH OBSERVER
+        # ==========================
+        try:
+
+            ph = trade.get(
+                "premium_history",
+                []
+            )
+
+            score = 50
+
+            # premium expansion
+            profit_now = (
+                live_premium
+                -
+                trade["entry_price"]
+            )
+
+            if profit_now > 15:
+                score += 20
+            elif profit_now > 8:
+                score += 10
+            elif profit_now < -8:
+                score -= 20
+
+            # premium speed
+            if len(ph) >= 3:
+                recent_move = (
+                    ph[-1]
+                    -
+                    ph[-3]
+                )
+
+                if recent_move > 5:
+                    score += 15
+                elif recent_move < -5:
+                    score -= 15
+
+            status = (
+                "MONSTER_ALIVE"
+                if score >= 75
+                else "HEALTHY"
+                if score >= 55
+                else "WEAK"
+            )
+
+            self.log(
+                "MOMENTUM",
+                f"[MOMENTUM] "
+                f"HEALTH={score} | "
+                f"STATUS={status}"
+            )
+
+        except Exception as ex:
+            self.log(
+                "MOMENTUM",
+                f"❌ MOMENTUM FAIL {ex}"
+            )
+
+        # ==========================
+        # 🎯 TARGET HIT
+        # ==========================
+
+        mode = trade.get(
+            "mode",
+            ""
+        )
+
+        conf = trade.get(
+            "confidence",
+            0
+        )
+
+        profit = (
+            live_premium
+            -
+            trade["entry_price"]
+        )
+
+        monster_trade = (
+            mode in (
+                "TRENDING",
+                "EXPLOSIVE"
+            )
+            and conf >= 90
+            and profit >= 15
+        )
+
+        if (
+            live_premium
+            >=
+            trade["target"]
+        ):
+
+            if monster_trade:
+
+                self.log(
+                    "EXIT",
+                    f"🚀 MONSTER TRADE HOLD "
+                    f"| MODE={mode} "
+                    f"| CONF={conf}"
+                )
+
+                trade["sl"] = max(
+                    trade["sl"],
+                    live_premium - 8
+                )
+
+                return None
+
+            pnl = (
+                live_premium
+                -
+                trade["entry_price"]
+            )
+
+            self.log(
+                "EXIT",
+                f"💰 TARGET HIT | "
+                f"ENTRY="
+                f"{trade['entry_price']} "
+                f"EXIT="
+                f"{live_premium} "
+                f"PNL=+{pnl:.2f}"
+            )
+
+
+            self.active_trade = None
+
+            return {
+
+                "pnl":
+                pnl,
+
+                "exit_price":
+                live_premium
+            }
+
+        # ==========================
+        # 🛡 WINNER PROTECTION
+        # ==========================
+
+        profit = (
+            live_premium
+            -
+            trade["entry_price"]
+        )
+
+        if profit >= 20:
+            trade["sl"] = max(
+                trade["sl"],
+                trade["entry_price"] + 10
+            )
+
+        elif profit >= 15:
+            trade["sl"] = max(
+                trade["sl"],
+                trade["entry_price"] + 5
+            )
+
+        elif profit >= 10:
+            trade["sl"] = max(
+                trade["sl"],
+                trade["entry_price"]
+            )
+
+        # ==========================
+        # 🔒 TRAILING (BEFORE SL)
+        # ==========================
+
+        if not (
+            trade["trail_started"]
+        ):
+
+            trail_start = (
+                8 if trade.get("mode") == "TRENDING"
+                else 10 if trade.get("mode") == "EXPLOSIVE"
+                else 6 if trade.get("mode") == "BALANCED"
+                else 4
+            )
+
+            if (
+                live_premium
+                >=
+                trade["entry_price"]
+                + trail_start
+            ):
+
+                trade["sl"] = (
+                    trade[
+                        "entry_price"
+                    ]
+                )
+
+                trade[
+                    "trail_started"
+                ] = True
+
+                self.log(
+                    "EXIT",
+                    "🔒 TRAIL "
+                    "START "
+                    "(NO LOSS)"
+                )
+
+        # ==========================
+        # 🧪 FIRST 3-MIN FAIL EXIT
+        # ==========================
+
+        ENABLE_FIRST3_FAIL_EXIT = True
+
+        if ENABLE_FIRST3_FAIL_EXIT:
+
+            try:
+
+                premiums = trade.get(
+                    "premium_history",
+                    []
+                )
+
+                mode = trade.get(
+                    "mode",
+                    ""
+                )
+
+                conf = trade.get(
+                    "confidence",
+                    0
+                )
+
+                if (
+                    mode in (
+                        "TRENDING",
+                        "EXPLOSIVE"
+                    )
+                    and conf >= 90
+                    and len(premiums) >= 3
+                ):
+
+                    first3_high = max(
+                        premiums[:3]
+                    )
+
+                    failed_expand = (
+                        first3_high
+                        <=
+                        trade["entry_price"]
+                    )
+
+                    if failed_expand:
+
+                        self.log(
+                            "EXIT",
+                            f"🧪 FIRST_3MIN_FAIL_EXIT "
+                            f"| ENTRY="
+                            f"{trade['entry_price']} "
+                            f"| HIGH="
+                            f"{first3_high}"
+                        )
+
+                        return {
+                            "exit_price":
+                            live_premium
+                        }
+
+            except Exception as ex:
+
+                self.log(
+                    "EXIT",
+                    f"❌ FIRST3 ERROR {ex}"
+                )
+
+        # ==========================
+        # ❌ STOP LOSS
+        # ==========================
+
+        if (
+            live_premium
+            <=
+            trade["sl"]
+        ):
+
+            # ==========================
+            # 🚨 HARD EMERGENCY SL
+            # ==========================
+            emergency_sl = (
+                trade["entry_price"]
+                - 10
+            )
+
+            if (
+                live_premium
+                <= emergency_sl
+            ):
+
+                pnl = (
+                    live_premium
+                    -
+                    trade["entry_price"]
+                )
+
+                self.log(
+                    "EXIT",
+                    f"🚨 EMERGENCY SL "
+                    f"HIT @ "
+                    f"{live_premium}"
+                )
+
+                self.active_trade = None
+
+                return {
+                    "pnl": pnl,
+                    "exit_price": live_premium
+                }
+
+            else:
+
+                # ==========================
+                # 2 CONFIRMATION
+                # ==========================
+                trade["sl_hits"] += 1
+
+                try:
+
+                    latest_flow = getattr(
+                        shared_state,
+                        "latest_flow",
+                        0
+                    )
+
+                    latest_trend = getattr(
+                        shared_state,
+                        "latest_trend",
+                        "RANGE"
+                    )
+
+                    latest_zone = getattr(
+                        shared_state,
+                        "latest_zone",
+                        "MID"
+                    )
+
+                    latest_market_mode = getattr(
+                        shared_state,
+                        "latest_market_mode",
+                        "ROTATIONAL"
+                    )
+
+                    latest_confidence = getattr(
+                        shared_state,
+                        "latest_confidence",
+                        0
+                    )
+
+                    self.log(
+                        "FORENSIC_STATE_READ",
+                        f"FLOW={latest_flow:.2f} | "
+                        f"TREND={latest_trend} | "
+                        f"ZONE={latest_zone} | "
+                        f"MODE={latest_market_mode} | "
+                        f"CONF={latest_confidence}"
+                    )
+
+                except Exception as ex:
+                    self.log("EXIT", traceback.format_exc())
+                    latest_flow = 0
+                    latest_trend = "RANGE"
+                    latest_zone = "MID"
+                    latest_market_mode = "ROTATIONAL"
+                    latest_confidence = 0
+
+                flow_weak = (
+                    latest_flow <= 0
+                    if direction == "CE"
+                    else latest_flow >= 0
+                )
+
+                self.log(
+                    "EXIT",
+                    f"⚠️ SL TOUCH "
+                    f"{trade['sl_hits']}/2 "
+                    f"| FLOW="
+                    f"{latest_flow}"
+                )
+
+                # ==========================
+                # 🚀 MONSTER SHAKEOUT PROTECTION
+                # ==========================
+                try:
+
+                    profit = (
+                        live_premium
+                        -
+                        trade["entry_price"]
+                    )
+
+                    monster_trade = (
+                        trade.get("mode")
+                        in (
+                            "TRENDING",
+                            "EXPLOSIVE"
+                        )
+                        and
+                        trade.get(
+                            "confidence",
+                            0
+                        ) >= 90
+                        and
+                        profit > 0
+                        and
+                        trade["sl_hits"] == 1
+                    )
+
+                    if monster_trade:
+
+                        self.log(
+                            "EXIT",
+                            f"🚀 MONSTER SHAKEOUT SAVE "
+                            f"| MODE="
+                            f"{trade.get('mode')} "
+                            f"| PROFIT="
+                            f"{profit:.2f}"
+                        )
+
+                        trade["sl_hits"] = 0
+
+                        return None
+
+                except Exception as ex:
+
+                    self.log(
+                        "EXIT",
+                        f"❌ MONSTER SHAKEOUT FAIL "
+                        f"{ex}"
+                    )
+
+                # ==========================
+                # 🚨 THESIS DEAD EXIT
+                # ==========================
+                thesis_dead = (
+                    (
+                        direction == "CE"
+                        and latest_flow <= -8
+                        and latest_trend != "UP"
+                    )
+                    or
+                    (
+                        direction == "PE"
+                        and latest_flow >= 8
+                        and latest_trend != "DOWN"
+                    )
+                )
+
+                if thesis_dead:
+                    self.log(
+                        "EXIT",
+                        f"🚨 THESIS DEAD EXIT "
+                        f"| FLOW={latest_flow}"
+                    )
+                    trade["sl_hits"] = 2
+
+                
+                # ==========================
+                # 🟢 ADAPTIVE SOFT HOLD
+                # ==========================
+                soft_hold = (
+                    trade["sl_hits"] == 1
+                    and (
+                        (
+                            direction == "CE"
+                            and latest_flow > 0
+                            and latest_trend == "UP"
+                        )
+                        or
+                        (
+                            direction == "PE"
+                            and latest_flow < 0
+                            and latest_trend == "DOWN"
+                        )
+                    )
+                )
+
+                if soft_hold:
+                    self.log(
+                        "EXIT",
+                        f"🟢 SOFT HOLD | FLOW={latest_flow} | WAIT NEXT CANDLE"
+                    )
+                    return None
+
+                allow_flow_reset = False
+
+
+                # ==========================
+                # FLOW + STRUCTURE + TREND
+                # ==========================
+                try:
+                    direction_ok = (
+                        (direction == "CE" and latest_flow > 0)
+                        or
+                        (direction == "PE" and latest_flow < 0)
+                    )
+
+                    trend_ok = (
+                        (direction == "CE" and latest_trend == "UP")
+                        or
+                        (direction == "PE" and latest_trend == "DOWN")
+                    )
+
+                    structure_ok = True
+
+                    if "premium_history" in trade:
+                        ph = trade["premium_history"]
+
+                        if len(ph) >= 3:
+
+                            # last 3 premium candles
+                            p1 = ph[-3]
+                            p2 = ph[-2]
+                            p3 = ph[-1]
+
+                            if (
+                                direction == "CE"
+                                and
+                                p3 < p2 < p1
+                            ):
+                                structure_ok = False
+
+                            if (
+                                direction == "PE"
+                                and
+                                p3 > p2 > p1
+                            ):
+                                structure_ok = False
+
+                    mode_ok = (
+                        latest_market_mode in (
+                            "TRENDING",
+                            "EXPLOSIVE",
+                            "BALANCED"
+                        )
+                    )
+
+                    confidence_ok = (
+                        latest_confidence >= 70
+                    )
+
+                    allow_flow_reset = (
+                        direction_ok
+                        and
+                        trend_ok
+                        and
+                        structure_ok
+                        and
+                        mode_ok
+                        and
+                        confidence_ok
+                    )
+
+                except Exception:
+                    allow_flow_reset = False
+
+        # DISABLED_RESET_FORENSIC                 if not flow_weak and allow_flow_reset:
+        # DISABLED_RESET_FORENSIC 
+        # DISABLED_RESET_FORENSIC                     self.log(
+        # DISABLED_RESET_FORENSIC                         "EXIT",
+        # DISABLED_RESET_FORENSIC                         "🟢 FLOW+STRUCTURE "
+        # DISABLED_RESET_FORENSIC                         "RESET SL COUNT"
+        # DISABLED_RESET_FORENSIC                     )
+        # DISABLED_RESET_FORENSIC 
+        # DISABLED_RESET_FORENSIC                     trade["sl_hits"] = 0
+        # DISABLED_RESET_FORENSIC                     return None
+
+                # ==========================
+                # SOFT SL FORENSIC TAG ONLY
+                # ==========================
+                try:
+
+                    soft_sl_eligible = (
+                        allow_flow_reset
+                        and
+                        not thesis_dead
+                        and
+                        trade["sl_hits"] >= 1
+                    )
+
+                    if soft_sl_eligible:
+                        self.log(
+                            "EXIT",
+                            "🧠 SOFT_SL_ELIGIBLE = YES"
+                        )
+                    else:
+                        self.log(
+                            "EXIT",
+                            "🧠 HARD_EXIT_ONLY"
+                        )
+
+                except Exception:
+                    pass
+
+                # ==========================
+                # 🩺 DOCTOR EXIT JUDGE
+                # ==========================
+                doctor_allow_exit = (
+                    trade["sl_hits"] >= 2
+                )
+
+
+                try:
+                    hybrid_decision = self.hybrid_judge.decide(
+                        trade=trade,
+                        latest_flow=latest_flow,
+                        latest_trend=latest_trend,
+                        latest_market_mode=latest_market_mode,
+                        latest_confidence=latest_confidence,
+                        structure_ok=structure_ok,
+                        thesis_dead=thesis_dead,
+                        soft_sl_eligible=soft_sl_eligible,
+                    )
+
+                    self.log(
+                        "HYBRID",
+                        f"🩺 DECISION={hybrid_decision}"
+                    )
+
+                    if hybrid_decision == "HOLD":
+                        doctor_allow_exit = False
+
+                except Exception as ex:
+                    self.log(
+                        "HYBRID",
+                        f"❌ HYBRID ERROR {ex}"
+                    )
+
+                if (
+                    soft_sl_eligible
+                    and trade["sl_hits"] == 1
+                ):
+                    doctor_allow_exit = False
+
+                    self.log(
+                        "DOCTOR",
+                        "🩺 DOCTOR: HOLD (SOFT SL)"
+                    )
+
+                try:
+                    chief = self.chief.decide(
+                        brain=None,
+                        hybrid="EXIT" if doctor_allow_exit else "HOLD",
+                        momentum=None,
+                        flow=None,
+                        confidence=latest_confidence,
+                    )
+
+                    self.log(
+                        "FORENSIC_EXIT",
+                        f"DIR={direction} | "
+                        f"FLOW={latest_flow:.2f} | "
+                        f"TREND={latest_trend} | "
+                        f"MODE={latest_market_mode} | "
+                        f"CONF={latest_confidence} | "
+                        f"STRUCTURE={structure_ok} | "
+                        f"THESIS_DEAD={thesis_dead} | "
+                        f"DOCTOR={'EXIT' if doctor_allow_exit else 'HOLD'}"
+                    )
+
+                    self.log(
+                        "CHIEF",
+                        f"👀 SHADOW={chief}"
+                    )
+
+                except Exception as ex:
+                    self.log(
+                        "CHIEF",
+                        f"❌ CHIEF ERROR {ex}"
+                    )
+
+                if not doctor_allow_exit:
+                    return None
+
+            pnl = (
+                live_premium
+                -
+                trade["entry_price"]
+            )
+
+            self.log(
+                "EXIT",
+                f"❌ SL HIT | "
+                f"ENTRY="
+                f"{trade['entry_price']} "
+                f"EXIT="
+                f"{live_premium} "
+                f"PNL={pnl:.2f}"
+            )
+
+            self.observer.register_sl(
+                direction=direction,
+
+                sl_price=
+                trade["sl"],
+
+                current_price=
+                live_premium,
+
+                confidence=
+                trade.get("confidence"),
+
+                market_mode=
+                trade.get("mode"),
+
+                entry_price=
+                trade.get("entry_price"),
+
+                sl_hits=
+                trade.get("sl_hits"),
+
+                trade_id=
+                trade.get("trade_id"),
+
+                symbol=
+                trade.get("symbol"),
+
+                latest_flow=
+                latest_flow,
+
+                latest_trend=
+                latest_trend,
+
+                latest_zone=
+                latest_zone,
+
+                latest_market_mode=
+                latest_market_mode,
+
+                latest_confidence=
+                latest_confidence,
+
+                premium_history=
+                trade.get("premium_history", [])
+            )
+
+            self.active_trade = None
+
+            return {
+
+                "pnl":
+                pnl,
+
+                "exit_price":
+                live_premium
+            }
+
+        else:
+
+            # recovered
+            trade["sl_hits"] = 0
+
+        return None

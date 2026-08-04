@@ -1,0 +1,63 @@
+class HybridExitJudge:
+
+    def __init__(self, log):
+        self.log = log
+
+    def decide(
+        self,
+        trade,
+        latest_flow,
+        latest_trend,
+        latest_market_mode,
+        latest_confidence,
+        structure_ok,
+        thesis_dead,
+        soft_sl_eligible,
+    ):
+
+        # Emergency exit
+        if thesis_dead:
+            self.log(
+                "HYBRID",
+                "🚨 HYBRID : THESIS DEAD -> EXIT"
+            )
+            return "EXIT"
+
+        score = 0
+
+        if structure_ok:
+            score += 2
+
+        if trade["direction"] == "CE":
+            if latest_flow > 0:
+                score += 2
+            if latest_trend == "UP":
+                score += 2
+        else:
+            if latest_flow < 0:
+                score += 2
+            if latest_trend == "DOWN":
+                score += 2
+
+        if latest_market_mode in (
+            "TRENDING",
+            "EXPLOSIVE",
+            "BALANCED",
+        ):
+            score += 2
+
+        if latest_confidence >= 70:
+            score += 2
+
+        if soft_sl_eligible:
+            score += 3
+
+        self.log(
+            "HYBRID",
+            f"🩺 HYBRID SCORE = {score}"
+        )
+
+        if score >= 8:
+            return "HOLD"
+
+        return "EXIT"

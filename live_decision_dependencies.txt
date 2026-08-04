@@ -1,0 +1,243 @@
+option_bot/brain/brain_controller.py:2:import option_bot.runtime.shared_state as shared_state
+option_bot/brain/brain_controller.py:3:from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
+option_bot/brain/brain_controller.py:8:class BrainController:
+option_bot/brain/brain_controller.py:14:        self.flow_history = []
+option_bot/brain/brain_controller.py:20:        self.option_chain = OptionChainConfirmation()
+option_bot/brain/brain_controller.py:23:    def on_candle(self, candle, flow):
+option_bot/brain/brain_controller.py:27:            f"ENTER cooldown={self.cooldown} close_hist={len(self.close_history)} flow_hist={len(self.flow_history)} flow={flow}"
+option_bot/brain/brain_controller.py:53:        self.flow_history.append(flow)
+option_bot/brain/brain_controller.py:55:        if len(self.flow_history) > 5:
+option_bot/brain/brain_controller.py:56:            self.flow_history.pop(0)
+option_bot/brain/brain_controller.py:58:        if len(self.flow_history) < 5:
+option_bot/brain/brain_controller.py:61:        avg_flow = sum(self.flow_history) / len(self.flow_history)
+option_bot/brain/brain_controller.py:77:        if up_count >= 3 and avg_flow > 0:
+option_bot/brain/brain_controller.py:78:           trend = "UP"
+option_bot/brain/brain_controller.py:80:        elif down_count >= 3 and avg_flow < 0:
+option_bot/brain/brain_controller.py:81:             trend = "DOWN"
+option_bot/brain/brain_controller.py:84:             trend = "RANGE"
+option_bot/brain/brain_controller.py:92:            zone = "HIGH"
+option_bot/brain/brain_controller.py:95:            zone = "LOW"
+option_bot/brain/brain_controller.py:98:            zone = "MID"
+option_bot/brain/brain_controller.py:118:        market_mode = "ROTATIONAL"
+option_bot/brain/brain_controller.py:122:            if trend in ("UP", "DOWN"):
+option_bot/brain/brain_controller.py:124:                if abs(avg_flow) >= 6.0:
+option_bot/brain/brain_controller.py:125:                    market_mode = "EXPLOSIVE"
+option_bot/brain/brain_controller.py:127:                elif abs(avg_flow) >= 3.0:
+option_bot/brain/brain_controller.py:128:                    market_mode = "TRENDING"
+option_bot/brain/brain_controller.py:131:                    market_mode = "TRAP_HEAVY"
+option_bot/brain/brain_controller.py:135:            market_mode = "SIDEWAYS"
+option_bot/brain/brain_controller.py:139:            if trend == "RANGE":
+option_bot/brain/brain_controller.py:140:                market_mode = "CHOP"
+option_bot/brain/brain_controller.py:143:                market_mode = "BALANCED"
+option_bot/brain/brain_controller.py:152:        if trend in ("UP", "DOWN"):
+option_bot/brain/brain_controller.py:156:        if abs(avg_flow) >= 3.0:
+option_bot/brain/brain_controller.py:159:        if abs(avg_flow) >= 6.0:
+option_bot/brain/brain_controller.py:170:        if market_mode == "EXPLOSIVE":
+option_bot/brain/brain_controller.py:173:        elif market_mode == "TRENDING":
+option_bot/brain/brain_controller.py:187:            f"mode={market_mode} "
+option_bot/brain/brain_controller.py:188:            f"zone={zone} "
+option_bot/brain/brain_controller.py:189:            f"trend={trend} "
+option_bot/brain/brain_controller.py:190:            f"flow={flow:.2f} "
+option_bot/brain/brain_controller.py:191:            f"avg={avg_flow:.2f} "
+option_bot/brain/brain_controller.py:206:        shared_state.latest_flow = flow
+option_bot/brain/brain_controller.py:207:        shared_state.latest_trend = trend
+option_bot/brain/brain_controller.py:208:        shared_state.latest_zone = zone
+option_bot/brain/brain_controller.py:209:        shared_state.latest_market_mode = market_mode
+option_bot/brain/brain_controller.py:210:        shared_state.latest_confidence = confidence
+option_bot/brain/brain_controller.py:218:        if market_mode in ("SIDEWAYS", "CHOP", "TRAP_HEAVY"):
+option_bot/brain/brain_controller.py:222:                f"🚫 SKIP MARKET MODE = {market_mode}"
+option_bot/brain/brain_controller.py:232:            market_mode == "BALANCED"
+option_bot/brain/brain_controller.py:233:            and trend == "UP"
+option_bot/brain/brain_controller.py:234:            and zone == "HIGH"
+option_bot/brain/brain_controller.py:235:            and flow >= 14
+option_bot/brain/brain_controller.py:240:                f"🚫 SKIP BALANCED HIGH-UP TRAP | FLOW={flow:.2f}"
+option_bot/brain/brain_controller.py:251:            trend == "UP"
+option_bot/brain/brain_controller.py:252:            and zone == "HIGH"
+option_bot/brain/brain_controller.py:253:            and flow > 5
+option_bot/brain/brain_controller.py:254:            and avg_flow > 1.5
+option_bot/brain/brain_controller.py:261:            trend == "DOWN"
+option_bot/brain/brain_controller.py:262:            and zone == "LOW"
+option_bot/brain/brain_controller.py:263:            and flow < -5
+option_bot/brain/brain_controller.py:264:            and avg_flow < -1.5
+option_bot/brain/brain_controller.py:275:            trend == "RANGE"
+option_bot/brain/brain_controller.py:276:            and zone == "LOW"
+option_bot/brain/brain_controller.py:277:            and flow > 5
+option_bot/brain/brain_controller.py:284:            trend == "RANGE"
+option_bot/brain/brain_controller.py:285:            and zone == "HIGH"
+option_bot/brain/brain_controller.py:286:            and flow < -5
+option_bot/brain/brain_controller.py:293:            f"SIGNAL={signal} trend={trend} zone={zone} flow={flow:.2f} avg={avg_flow:.2f}"
+option_bot/brain/brain_controller.py:321:                "trend": trend,
+option_bot/brain/brain_controller.py:322:                "zone": zone,
+option_bot/brain/brain_controller.py:323:                "flow": flow,
+option_bot/brain/brain_controller.py:324:                "mode": market_mode,
+option_bot/brain/brain_controller.py:333:            trend_count = 0
+option_bot/brain/brain_controller.py:337:                if trend == "UP" and m["trend"] == "UP":
+option_bot/brain/brain_controller.py:338:                    trend_count += 1
+option_bot/brain/brain_controller.py:340:                elif trend == "DOWN" and m["trend"] == "DOWN":
+option_bot/brain/brain_controller.py:341:                    trend_count += 1
+option_bot/brain/brain_controller.py:346:            if trend_count >= 8:
+option_bot/brain/brain_controller.py:353:                trend_count >= 7
+option_bot/brain/brain_controller.py:354:                and zone == "HIGH"
+option_bot/brain/brain_controller.py:356:                and flow > 5
+option_bot/brain/brain_controller.py:361:                trend_count >= 7
+option_bot/brain/brain_controller.py:362:                and zone == "LOW"
+option_bot/brain/brain_controller.py:364:                and flow < -5
+option_bot/brain/brain_controller.py:385:                    f"trend_count={trend_count}"
+option_bot/brain/brain_controller.py:412:            if market_mode == "TRAP_HEAVY":
+option_bot/brain/brain_controller.py:415:            if len(self.flow_history) >= 4:
+option_bot/brain/brain_controller.py:416:                recent_flow = self.flow_history[-5:]
+option_bot/brain/brain_controller.py:419:                for i in range(1, len(recent_flow)):
+option_bot/brain/brain_controller.py:420:                    prev = recent_flow[i - 1]
+option_bot/brain/brain_controller.py:421:                    curr = recent_flow[i]
+option_bot/brain/brain_controller.py:429:            if trend == "RANGE" and volatility == "HIGH":
+option_bot/brain/brain_controller.py:441:                    f"mode={market_mode} "
+option_bot/brain/brain_controller.py:443:                    f"flow={flow:.2f}"
+option_bot/brain/brain_controller.py:449:            strong_trend = (
+option_bot/brain/brain_controller.py:451:                and market_mode in ("TRENDING", "EXPLOSIVE")
+option_bot/brain/brain_controller.py:452:                and abs(flow) >= 15
+option_bot/brain/brain_controller.py:458:                and not strong_trend
+option_bot/brain/brain_controller.py:475:                and market_mode == "EXPLOSIVE"
+option_bot/brain/brain_controller.py:476:                and zone == "HIGH"
+option_bot/brain/brain_controller.py:479:                if avg_flow < 8:
+option_bot/brain/brain_controller.py:494:                        f"flow={flow:.2f} "
+option_bot/brain/brain_controller.py:495:                        f"avg={avg_flow:.2f}"
+option_bot/brain/brain_controller.py:516:                f"GATE_CHECK mode={market_mode} conf={confidence} signal={signal} vol={volatility}"
+option_bot/brain/brain_controller.py:522:            if market_mode == "BALANCED" and confidence < 80:
+option_bot/brain/brain_controller.py:537:                f"mode={market_mode} | "
+option_bot/brain/brain_controller.py:538:                f"{zone} {trend} | "
+option_bot/brain/brain_controller.py:540:                f"flow={flow:.2f} avg={avg_flow:.2f}"
+option_bot/brain/brain_controller.py:546:                "market_mode": market_mode,
+option_bot/brain/brain_controller.py:548:                "flow": flow,
+option_bot/brain/brain_controller.py:549:                "avg_flow": avg_flow
+option_bot/brain/brain_controller.py:554:            f"NO_SIGNAL trend={trend} zone={zone} flow={flow:.2f} avg={avg_flow:.2f} mode={market_mode} vol={volatility} conf={confidence}"
+option_bot/main.py:1:import time
+option_bot/main.py:2:import re
+option_bot/main.py:3:from datetime import datetime
+option_bot/main.py:4:from datetime import time as dt_time
+option_bot/main.py:11:from option_bot.brain.brain_controller import BrainController
+option_bot/main.py:12:from option_bot.engine.labour_engine import LabourEngine
+option_bot/main.py:13:from option_bot.risk.global_position_manager import GlobalPositionManager
+option_bot/main.py:14:from option_bot.engine.exit_logic import ExitLogic
+option_bot/main.py:15:from option_bot.risk.pro_risk_manager import ProRiskManager
+option_bot/main.py:16:from option_bot.logs.trade_logger import log_trade
+option_bot/main.py:17:from option_bot.ai_ml.option_chain_observer import OptionChainObserver
+option_bot/main.py:38:def forensic_rsi(price, period=14):
+option_bot/main.py:78:        zone = "MID"
+option_bot/main.py:81:            zone = "OVERBOUGHT"
+option_bot/main.py:83:            zone = "OVERSOLD"
+option_bot/main.py:85:            zone = "HIGHWAY"
+option_bot/main.py:90:            "zone": zone
+option_bot/main.py:107:brain = BrainController(log)
+option_bot/main.py:108:observer = OptionChainObserver()
+option_bot/main.py:152:                o, h, l, c, flow = match.groups()
+option_bot/main.py:159:                    "flow": float(flow)
+option_bot/main.py:227:    flow = row["flow"]
+option_bot/main.py:238:        flow
+option_bot/main.py:275:        f"FLOW:{flow}"
+option_bot/main.py:283:        decision = brain.on_candle(candle, flow)
+option_bot/main.py:284:        log("TRACE", f"AFTER on_candle decision={decision}")
+option_bot/main.py:286:        if decision:
+option_bot/main.py:289:                f"DECISION={decision['direction']} "
+option_bot/main.py:290:                f"CONF={decision['confidence']} "
+option_bot/main.py:291:                f"MODE={decision['market_mode']}"
+option_bot/main.py:302:        if decision and risk_manager.can_trade():
+option_bot/main.py:310:                expiry = decision.get("expiry")
+option_bot/main.py:358:                    and decision
+option_bot/main.py:375:                        decision.get(
+option_bot/main.py:381:                        decision.get(
+option_bot/main.py:388:                        decision.get(
+option_bot/main.py:389:                            "market_mode",
+option_bot/main.py:399:                        rsi_data = forensic_rsi(
+option_bot/main.py:487:                                    f"ZONE={rsi_data['zone']} | "
+option_bot/main.py:550:                decision["confidence"] = new_conf
+option_bot/main.py:554:            engine.on_signal(decision)
+option_bot/main.py:558:                exit_logic.on_entry(decision)
+option_bot/engine/exit_logic.py:5:from option_bot.ai_ml.sl_observer import (
+option_bot/engine/exit_logic.py:6:    SLObserver
+option_bot/engine/exit_logic.py:9:from option_bot.ai_ml.option_chain_observer import (
+option_bot/engine/exit_logic.py:10:    OptionChainObserver
+option_bot/engine/exit_logic.py:13:from option_bot.execution.executor_factory import (
+option_bot/engine/exit_logic.py:17:import threading
+option_bot/engine/exit_logic.py:18:from option_bot.runtime import shared_state
+option_bot/engine/exit_logic.py:20:from option_bot.engine.hybrid_exit_judge import HybridExitJudge
+option_bot/engine/exit_logic.py:21:from option_bot.engine.chief_decision import ChiefDecision
+option_bot/engine/exit_logic.py:35:        self.observer = SLObserver()
+option_bot/engine/exit_logic.py:38:        self.chain_observer = (
+option_bot/engine/exit_logic.py:39:            OptionChainObserver()
+option_bot/engine/exit_logic.py:74:            "market_mode":
+option_bot/engine/exit_logic.py:76:                "market_mode",
+option_bot/engine/exit_logic.py:86:                "market_mode",
+option_bot/engine/exit_logic.py:92:                9 if trade.get("market_mode") == "TRENDING"
+option_bot/engine/exit_logic.py:93:                else 10 if trade.get("market_mode") == "EXPLOSIVE"
+option_bot/engine/exit_logic.py:94:                else 5 if trade.get("market_mode") == "BALANCED"
+option_bot/engine/exit_logic.py:95:                else 4 if trade.get("market_mode") in ["SIDEWAYS","CHOP"]
+option_bot/engine/exit_logic.py:101:                18 if trade.get("market_mode") == "TRENDING"
+option_bot/engine/exit_logic.py:102:                else 22 if trade.get("market_mode") == "EXPLOSIVE"
+option_bot/engine/exit_logic.py:103:                else 10 if trade.get("market_mode") == "BALANCED"
+option_bot/engine/exit_logic.py:104:                else 8 if trade.get("market_mode") in ["SIDEWAYS","CHOP"]
+option_bot/engine/exit_logic.py:115:        shared_state.active_symbol = trade["symbol"]
+option_bot/engine/exit_logic.py:116:        shared_state.active_direction = trade["direction"]
+option_bot/engine/exit_logic.py:120:            f"📌 ACTIVE {shared_state.active_direction} {shared_state.active_symbol}"
+option_bot/engine/exit_logic.py:139:                    self.chain_observer
+option_bot/engine/exit_logic.py:140:                    .observe_trade
+option_bot/engine/exit_logic.py:157:                    "market_mode":
+option_bot/engine/exit_logic.py:159:                        "market_mode",
+option_bot/engine/exit_logic.py:237:        self.observer.observe_candle(
+option_bot/engine/exit_logic.py:566:                    import option_bot.runtime.shared_state as shared_state
+option_bot/engine/exit_logic.py:568:                    latest_flow = getattr(
+option_bot/engine/exit_logic.py:569:                        shared_state,
+option_bot/engine/exit_logic.py:570:                        "latest_flow",
+option_bot/engine/exit_logic.py:574:                    latest_trend = getattr(
+option_bot/engine/exit_logic.py:575:                        shared_state,
+option_bot/engine/exit_logic.py:576:                        "latest_trend",
+option_bot/engine/exit_logic.py:580:                    latest_zone = getattr(
+option_bot/engine/exit_logic.py:581:                        shared_state,
+option_bot/engine/exit_logic.py:582:                        "latest_zone",
+option_bot/engine/exit_logic.py:586:                    latest_market_mode = getattr(
+option_bot/engine/exit_logic.py:587:                        shared_state,
+option_bot/engine/exit_logic.py:588:                        "latest_market_mode",
+option_bot/engine/exit_logic.py:593:                        shared_state,
+option_bot/engine/exit_logic.py:599:                    latest_flow = 0
+option_bot/engine/exit_logic.py:601:                flow_weak = (
+option_bot/engine/exit_logic.py:602:                    latest_flow <= 0
+option_bot/engine/exit_logic.py:604:                    else latest_flow >= 0
+option_bot/engine/exit_logic.py:612:                    f"{latest_flow}"
+option_bot/engine/exit_logic.py:672:                        and latest_flow <= -8
+option_bot/engine/exit_logic.py:673:                        and latest_trend != "UP"
+option_bot/engine/exit_logic.py:678:                        and latest_flow >= 8
+option_bot/engine/exit_logic.py:679:                        and latest_trend != "DOWN"
+option_bot/engine/exit_logic.py:687:                        f"| FLOW={latest_flow}"
+option_bot/engine/exit_logic.py:700:                            and latest_flow > 0
+option_bot/engine/exit_logic.py:701:                            and latest_trend == "UP"
+option_bot/engine/exit_logic.py:706:                            and latest_flow < 0
+option_bot/engine/exit_logic.py:707:                            and latest_trend == "DOWN"
+option_bot/engine/exit_logic.py:715:                        f"🟢 SOFT HOLD | FLOW={latest_flow} | WAIT NEXT CANDLE"
+option_bot/engine/exit_logic.py:719:                allow_flow_reset = False
+option_bot/engine/exit_logic.py:727:                        (direction == "CE" and latest_flow > 0)
+option_bot/engine/exit_logic.py:729:                        (direction == "PE" and latest_flow < 0)
+option_bot/engine/exit_logic.py:732:                    trend_ok = (
+option_bot/engine/exit_logic.py:733:                        (direction == "CE" and latest_trend == "UP")
+option_bot/engine/exit_logic.py:735:                        (direction == "PE" and latest_trend == "DOWN")
+option_bot/engine/exit_logic.py:765:                        latest_market_mode in (
+option_bot/engine/exit_logic.py:776:                    allow_flow_reset = (
+option_bot/engine/exit_logic.py:779:                        trend_ok
+option_bot/engine/exit_logic.py:789:                    allow_flow_reset = False
+option_bot/engine/exit_logic.py:791:        # DISABLED_RESET_FORENSIC                 if not flow_weak and allow_flow_reset:
+option_bot/engine/exit_logic.py:808:                        allow_flow_reset
+option_bot/engine/exit_logic.py:838:                    hybrid_decision = self.hybrid_judge.decide(
+option_bot/engine/exit_logic.py:840:                        latest_flow=latest_flow,
+option_bot/engine/exit_logic.py:841:                        latest_trend=latest_trend,
+option_bot/engine/exit_logic.py:842:                        latest_market_mode=latest_market_mode,
+option_bot/engine/exit_logic.py:851:                        f"🩺 DECISION={hybrid_decision}"
+option_bot/engine/exit_logic.py:854:                    if hybrid_decision == "HOLD":
+option_bot/engine/exit_logic.py:879:                        flow=None,
+option_bot/engine/exit_logic.py:913:            self.observer.register_sl(
+option_bot/engine/exit_logic.py:925:                market_mode=
+option_bot/engine/exit_logic.py:940:                latest_flow=
+option_bot/engine/exit_logic.py:941:                latest_flow,
+option_bot/engine/exit_logic.py:943:                latest_trend=
+option_bot/engine/exit_logic.py:944:                latest_trend,
+option_bot/engine/exit_logic.py:946:                latest_zone=
+option_bot/engine/exit_logic.py:947:                latest_zone,
+option_bot/engine/exit_logic.py:949:                latest_market_mode=
+option_bot/engine/exit_logic.py:950:                latest_market_mode,

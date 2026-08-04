@@ -1,0 +1,225 @@
+option_bot
+├── __init__.py
+├── __pycache__
+│   ├── __init__.cpython-312.pyc
+│   ├── main.cpython-312.pyc
+│   └── token_manager.cpython-312.pyc
+├── brain
+│   ├── __pycache__
+│   │   └── brain_controller.cpython-312.pyc
+│   └── brain_controller.py
+├── brain_lab
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── brain_controller.cpython-312.pyc
+│   ├── auto_brain.py
+│   ├── brain_controller.py
+│   ├── brain_executor_link.py
+│   ├── confidence_engine.py
+│   ├── exp_brain.py
+│   ├── failed_move.py
+│   ├── main_brain.py
+│   ├── master_mode.py
+│   ├── otm_switch.py
+│   ├── power_candle.py
+│   ├── premium_pressure.py
+│   ├── price_action.py
+│   ├── price_action_1m.py
+│   ├── simple_brain.py
+│   ├── stable_brain.py
+│   ├── tick_price_action.py
+│   └── trap_detector.py
+├── config
+│   ├── __init__.py
+│   ├── daily_limits.py
+│   ├── lot_sizes.py
+│   ├── mode.py
+│   ├── mode.pyp
+│   ├── risk_limits.py
+│   ├── rr.py
+│   └── trade_rules.py
+├── config.py
+├── data
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   └── __init__.cpython-312.pyc
+│   ├── backtest
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── candle_loader.cpython-312.pyc
+│   │   ├── candle_loader.py
+│   │   ├── fetch_nifty_1m.py
+│   │   ├── fetch_nifty_5days_kite.py
+│   │   └── nifty_1m
+│   │       ├── __init__.py
+│   │       ├── nifty_1m_1month.csv
+│   │       ├── nifty_1m_5days.csv
+│   │       ├── nifty_1m_5days_NEW.csv
+│   │       └── nifty_1m_6months.csv
+│   ├── candle_fetcher.py
+│   ├── historical_loader.py
+│   ├── live
+│   │   ├── __init__.py
+│   │   └── nifty_1m_2026-01-27.csv
+│   ├── tick_stream.py
+│   └── today
+│       └── __init__.py
+├── engine
+│   ├── __pycache__
+│   │   ├── exit_logic.cpython-312.pyc
+│   │   └── labour_engine.cpython-312.pyc
+│   ├── exit_logic.py
+│   └── labour_engine.py
+├── engine_lab
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── labour_engine.cpython-312.pyc
+│   ├── _verify_afternoon_engine.py
+│   ├── afternoon_continuation_engine.py
+│   ├── afternoon_energy_engine.py
+│   ├── big_player_trap_engine.py
+│   ├── engine_switcher.py
+│   ├── forced_attempt_engine.py
+│   ├── labour_engine.py
+│   ├── morning_gold_engine.py
+│   └── wait_engine.py
+├── execution
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── executor_factory.cpython-312.pyc
+│   │   ├── live_executor.cpython-312.pyc
+│   │   └── paper_executor.cpython-312.pyc
+│   ├── executor_factory.py
+│   ├── live_executor.py
+│   ├── order_executor.py
+│   ├── paper_executor.py
+│   ├── paper_failed_move_945.py
+│   ├── paper_failed_move_945_live.py
+│   ├── position_sync.py
+│   └── reconcile.py
+├── generate_token.py
+├── live_candle_monitor.py
+├── live_combined_logger.py
+├── live_combined_logger.py.save
+├── live_feed.py
+├── live_monitor.py
+├── logs
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── execution_logger.cpython-312.pyc
+│   │   └── trade_logger.cpython-312.pyc
+│   ├── candle.log
+│   ├── candle.zip
+│   ├── candles_2026-04-29.csv
+│   ├── candles_today.csv
+│   ├── combined_2026-05-05.csv
+│   ├── execution_logger.py
+│   ├── final.log
+│   ├── full_log.zip
+│   ├── logger.log
+│   ├── merge.log
+│   ├── mirror_learning.csv
+│   ├── paper_live.log
+│   ├── test_flow_exit.log
+│   ├── tick.log
+│   ├── trade_log.json
+│   ├── trade_log.jsonl
+│   ├── trade_logger.py
+│   ├── trades.csv
+│   └── trades.jsonl
+├── main.py
+├── main.py.save
+├── main.py.save.1
+├── mala_jaap.py
+├── option_bot.log
+├── risk
+│   ├── __pycache__
+│   │   ├── global_position_manager.cpython-312.pyc
+│   │   └── pro_risk_manager.cpython-312.pyc
+│   ├── global_position_manager.py
+│   └── pro_risk_manager.py
+├── risk_lab
+│   ├── _OLD_auto_profit_exit.py
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── global_position_manager.cpython-312.pyc
+│   ├── auto_sl.py
+│   ├── confidence_guard.py
+│   ├── cooldown.py
+│   ├── daily_guard.py
+│   ├── daily_loss_lock.py
+│   ├── daily_trade_count.json
+│   ├── daily_trade_counter.py
+│   ├── final_safe_mode.py
+│   ├── global_position_manager.py
+│   ├── india_auto_sl.py
+│   ├── kill_switch.py
+│   ├── loss_shield.py
+│   ├── loss_streak_guard.py
+│   ├── opening_safe_mode.py
+│   ├── pnl_tracker.py
+│   ├── position_sizer.py
+│   ├── position_state.py
+│   ├── power_confirm.py
+│   ├── power_entry_guard.py
+│   ├── power_guard.py
+│   ├── power_safe_mode.py
+│   ├── profit_lock.py
+│   ├── real_pnl.py
+│   ├── time_exit.py
+│   ├── trailing_sl.py
+│   └── weak_valid_guard.py
+├── runtime
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── shared_state.cpython-312.pyc
+│   │   └── trade_limiter.cpython-312.pyc
+│   ├── confidence_engine.py
+│   ├── heartbeat.py
+│   ├── market_bias.py
+│   ├── paper_watch_failed_move.py
+│   ├── phase_detector.py
+│   ├── shared_state.py
+│   ├── trade_limiter.py
+│   └── wave_detector.py
+├── selection
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── option_selector.cpython-312.pyc
+│   └── option_selector.py
+├── token_manager.py
+└── utils
+    ├── __init__.py
+    ├── __pycache__
+    │   ├── __init__.cpython-312.pyc
+    │   ├── market_time.cpython-312.pyc
+    │   ├── mode.cpython-312.pyc
+    │   ├── spot_price.cpython-312.pyc
+    │   └── trade_logger.cpython-312.pyc
+    ├── candle_fetch.py
+    ├── candle_loader_runtime.py
+    ├── footprint_logger.py
+    ├── instrument_map.py
+    ├── jai_jagannath.py
+    ├── live_ticks.py
+    ├── market_guard.py
+    ├── market_time.py
+    ├── minute_aggregator.py
+    ├── mode.py
+    ├── option_price.py
+    ├── position_memory.py
+    ├── premium_proxy.py
+    ├── reconnect.py
+    ├── spot_price.py
+    ├── strike_selector.py
+    └── trade_logger.py
+
+32 directories, 191 files

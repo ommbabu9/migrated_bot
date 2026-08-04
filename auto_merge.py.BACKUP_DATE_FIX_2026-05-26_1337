@@ -1,0 +1,50 @@
+import time
+
+input_file = "option_bot/logs/combined_2026-05-25.csv"
+output_file = "merged.txt"
+
+seen = set()
+
+while True:
+    try:
+        with open(input_file, "r") as f:
+            lines = f.readlines()
+
+        with open(output_file, "a") as out:
+            for line in lines:
+
+                line = line.strip()
+
+                if not line:
+                    continue
+
+                if line in seen:
+                    continue
+
+                parts = line.split(",")
+
+                if len(parts) != 6:
+                    continue
+
+                tm, o, h, l, c, flow = parts
+
+                formatted = (
+                    f"[{tm}] [CANDLE] "
+                    f"O:{float(o):.2f} "
+                    f"H:{float(h):.2f} "
+                    f"L:{float(l):.2f} "
+                    f"C:{float(c):.2f} "
+                    f"[FLOW] {float(flow)}\n"
+                )
+
+                out.write(formatted)
+                out.flush()
+
+                seen.add(line)
+
+        print("✅ merged updated")
+
+    except Exception as e:
+        print("ERROR:", e)
+
+    time.sleep(5)

@@ -1,0 +1,300 @@
+[14:35:26] [SYSTEM] ⏳ STARTUP WARMUP
+[14:36:26] [DATA] O:24123.9 H:24128.55 L:24120.05 C:24126.9 FLOW:3.0
+[14:36:26] [TRACE] BEFORE on_candle
+[14:36:26] [DOCTOR] ENTER cooldown=0 close_hist=0 flow_hist=0 flow=3.0
+[14:36:26] [TRACE] AFTER on_candle decision=None
+[14:37:26] [DATA] O:24126.9 H:24127.05 L:24102.95 C:24115.35 FLOW:-11.55
+[14:37:26] [TRACE] BEFORE on_candle
+[14:37:26] [DOCTOR] ENTER cooldown=0 close_hist=1 flow_hist=0 flow=-11.55
+[14:37:26] [TRACE] AFTER on_candle decision=None
+[14:38:27] [DATA] O:24115.35 H:24116.75 L:24108.85 C:24112.95 FLOW:-2.4
+[14:38:27] [TRACE] BEFORE on_candle
+[14:38:27] [DOCTOR] ENTER cooldown=0 close_hist=2 flow_hist=0 flow=-2.4
+[14:38:27] [TRACE] AFTER on_candle decision=None
+[14:39:28] [DATA] O:24112.95 H:24113.85 L:24103.95 C:24109.05 FLOW:-3.9
+[14:39:28] [TRACE] BEFORE on_candle
+[14:39:28] [DOCTOR] ENTER cooldown=0 close_hist=3 flow_hist=0 flow=-3.9
+[14:39:28] [TRACE] AFTER on_candle decision=None
+[14:40:28] [DATA] O:24109.05 H:24111.9 L:24095.45 C:24101.05 FLOW:-8.0
+[14:40:28] [TRACE] BEFORE on_candle
+[14:40:28] [DOCTOR] ENTER cooldown=0 close_hist=4 flow_hist=0 flow=-8.0
+[14:40:28] [TRACE] AFTER on_candle decision=None
+[14:41:29] [DATA] O:24101.05 H:24111.95 L:24097.1 C:24102.45 FLOW:1.4
+[14:41:29] [TRACE] BEFORE on_candle
+[14:41:29] [DOCTOR] ENTER cooldown=0 close_hist=5 flow_hist=1 flow=1.4
+[14:41:29] [TRACE] AFTER on_candle decision=None
+[14:42:30] [DATA] O:24102.45 H:24106.15 L:24093.0 C:24093.0 FLOW:-9.45
+[14:42:30] [TRACE] BEFORE on_candle
+[14:42:30] [DOCTOR] ENTER cooldown=0 close_hist=6 flow_hist=2 flow=-9.45
+[14:42:30] [TRACE] AFTER on_candle decision=None
+[14:43:30] [DATA] O:24093.0 H:24094.65 L:24074.4 C:24079.55 FLOW:-13.45
+[14:43:30] [TRACE] BEFORE on_candle
+[14:43:30] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=3 flow=-13.45
+[14:43:30] [TRACE] AFTER on_candle decision=None
+[14:44:32] [DATA] O:24079.55 H:24079.55 L:24070.15 C:24073.2 FLOW:-6.35
+[14:44:32] [TRACE] BEFORE on_candle
+[14:44:32] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=4 flow=-6.35
+[14:44:32] [DEBUG] conf=80% mode=BALANCED zone=LOW trend=DOWN flow=-6.35 avg=-7.17 vol=NORMAL
+[14:44:32] [DOCTOR] SIGNAL=PE trend=DOWN zone=LOW flow=-6.35 avg=-7.17
+[14:44:32] [BRAIN] 🎯 SIGNAL PE | mode=BALANCED | LOW DOWN | conf=80% | flow=-6.35 avg=-7.17
+[14:44:32] [TRACE] AFTER on_candle decision={'direction': 'PE', 'price': 24073.2, 'market_mode': 'BALANCED', 'confidence': 80, 'flow': -6.35, 'avg_flow': -7.169999999999999}
+[14:44:32] [DOCTOR] DECISION=PE CONF=80 MODE=BALANCED
+🎯 SELECTED → NFO:NIFTY26JUN24050PE | LTP=92.45
+[14:44:39] [ENGINE] 🎯 NIFTY26JUN24050PE | PREMIUM=92.45
+📝 PAPER ORDER → BUY NIFTY26JUN24050PE x65
+[14:44:39] [PM] 🟢 ENTRY REGISTERED NIFTY26JUN24050PE @ 92.45
+[14:44:39] [ENTRY] 🚀 PE ENTRY NIFTY26JUN24050PE @ 92.45
+[14:44:39] [ENTRY] 📌 ACTIVE PE NIFTY26JUN24050PE
+[14:44:39] [EXIT] 🟢 ENTRY SET | ENTRY=92.45 SL=87.45 TARGET=102.45
+🧠 AUTO EXPIRY = 26JUN[14:44:39] [AI] 🧠 OPTION CHAIN OBSERVER STARTED
+
+
+========== AI OBSERVER ==========
+TRADE: NIFTY26JUN24050PE
+OBSERVE: 15 MIN
+========================
+
+📈 LIVE SPOT=24071.45
+⏱ Minute 1/15
+✅ SNAPSHOT SAVED | SPOT=24071.45 | CENTER=24050
+nohup: ignoring input
+🔁 RUN MODE: PAPER
+✅ Zerodha token VERIFIED (LTP OK)
+🚀 LIVE BOT STARTED
+[14:45:32] [SYSTEM] ⏳ STARTUP WARMUP
+[14:46:32] [SYSTEM] ⏳ STARTUP WARMUP
+[14:47:32] [DATA] O:24077.6 H:24085.05 L:24074.9 C:24080.05 FLOW:2.45
+[14:47:32] [TRACE] BEFORE on_candle
+[14:47:32] [DOCTOR] ENTER cooldown=0 close_hist=0 flow_hist=0 flow=2.45
+[14:47:32] [TRACE] AFTER on_candle decision=None
+[14:48:32] [DATA] O:24080.05 H:24092.55 L:24077.9 C:24082.3 FLOW:2.25
+[14:48:32] [TRACE] BEFORE on_candle
+[14:48:32] [DOCTOR] ENTER cooldown=0 close_hist=1 flow_hist=0 flow=2.25
+[14:48:32] [TRACE] AFTER on_candle decision=None
+nohup: ignoring input
+🔁 RUN MODE: PAPER
+✅ Zerodha token VERIFIED (LTP OK)
+🚀 LIVE BOT STARTED
+[14:49:32] [SYSTEM] ⏳ STARTUP WARMUP
+[14:50:33] [SYSTEM] ⏳ STARTUP WARMUP
+[14:51:33] [DATA] O:24079.1 H:24086.25 L:24078.3 C:24080.5 FLOW:1.4
+[14:51:33] [TRACE] BEFORE on_candle
+[14:51:33] [DOCTOR] ENTER cooldown=0 close_hist=0 flow_hist=0 flow=1.4
+[14:51:33] [TRACE] AFTER on_candle decision=None
+[14:52:33] [DATA] O:24080.5 H:24088.0 L:24078.35 C:24086.4 FLOW:5.9
+[14:52:33] [TRACE] BEFORE on_candle
+[14:52:33] [DOCTOR] ENTER cooldown=0 close_hist=1 flow_hist=0 flow=5.9
+[14:52:33] [TRACE] AFTER on_candle decision=None
+[14:53:33] [DATA] O:24086.4 H:24096.6 L:24086.4 C:24095.2 FLOW:8.8
+[14:53:33] [TRACE] BEFORE on_candle
+[14:53:33] [DOCTOR] ENTER cooldown=0 close_hist=2 flow_hist=0 flow=8.8
+[14:53:33] [TRACE] AFTER on_candle decision=None
+[14:54:34] [DATA] O:24095.2 H:24117.5 L:24092.4 C:24107.25 FLOW:12.05
+[14:54:34] [TRACE] BEFORE on_candle
+[14:54:34] [DOCTOR] ENTER cooldown=0 close_hist=3 flow_hist=0 flow=12.05
+[14:54:34] [TRACE] AFTER on_candle decision=None
+[14:55:34] [DATA] O:24107.25 H:24111.15 L:24101.4 C:24106.8 FLOW:-0.45
+[14:55:34] [TRACE] BEFORE on_candle
+[14:55:34] [DOCTOR] ENTER cooldown=0 close_hist=4 flow_hist=0 flow=-0.45
+[14:55:34] [TRACE] AFTER on_candle decision=None
+[14:56:34] [DATA] O:24106.8 H:24107.6 L:24098.35 C:24101.15 FLOW:-5.65
+[14:56:34] [TRACE] BEFORE on_candle
+[14:56:34] [DOCTOR] ENTER cooldown=0 close_hist=5 flow_hist=1 flow=-5.65
+[14:56:34] [TRACE] AFTER on_candle decision=None
+[14:57:34] [DATA] O:24101.15 H:24101.25 L:24095.3 C:24096.25 FLOW:-4.9
+[14:57:34] [TRACE] BEFORE on_candle
+[14:57:34] [DOCTOR] ENTER cooldown=0 close_hist=6 flow_hist=2 flow=-4.9
+[14:57:34] [TRACE] AFTER on_candle decision=None
+[14:58:35] [DATA] O:24096.25 H:24099.8 L:24094.2 C:24094.55 FLOW:-1.7
+[14:58:35] [TRACE] BEFORE on_candle
+[14:58:35] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=3 flow=-1.7
+[14:58:35] [TRACE] AFTER on_candle decision=None
+[14:59:35] [DATA] O:24094.55 H:24098.4 L:24080.45 C:24089.55 FLOW:-5.0
+[14:59:35] [TRACE] BEFORE on_candle
+[14:59:35] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=4 flow=-5.0
+[14:59:35] [DEBUG] conf=70% mode=BALANCED zone=LOW trend=DOWN flow=-5.00 avg=-3.54 vol=NORMAL
+[14:59:35] [DOCTOR] SIGNAL=None trend=DOWN zone=LOW flow=-5.00 avg=-3.54
+[14:59:35] [DOCTOR] NO_SIGNAL trend=DOWN zone=LOW flow=-5.00 avg=-3.54 mode=BALANCED vol=NORMAL conf=70
+[14:59:35] [TRACE] AFTER on_candle decision=None
+[15:00:35] [DATA] O:24089.55 H:24090.75 L:24055.3 C:24064.6 FLOW:-24.95
+[15:00:35] [TRACE] BEFORE on_candle
+[15:00:35] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-24.95
+[15:00:35] [DEBUG] conf=100% mode=EXPLOSIVE zone=LOW trend=DOWN flow=-24.95 avg=-8.44 vol=HIGH
+[15:00:35] [DOCTOR] SIGNAL=PE trend=DOWN zone=LOW flow=-24.95 avg=-8.44
+[15:00:35] [FORENSIC] GATE_CHECK mode=EXPLOSIVE conf=100 signal=PE vol=HIGH
+[15:00:35] [BRAIN] 🎯 SIGNAL PE | mode=EXPLOSIVE | LOW DOWN | conf=100% | flow=-24.95 avg=-8.44
+[15:00:35] [TRACE] AFTER on_candle decision={'direction': 'PE', 'price': 24064.6, 'market_mode': 'EXPLOSIVE', 'confidence': 100, 'flow': -24.95, 'avg_flow': -8.440000000000001}
+[15:00:35] [DOCTOR] DECISION=PE CONF=100 MODE=EXPLOSIVE
+🎯 SELECTED → NFO:NIFTY26JUN24050PE | LTP=92.35
+[15:00:43] [ENGINE] 🎯 NIFTY26JUN24050PE | PREMIUM=92.35
+📝 PAPER ORDER → BUY NIFTY26JUN24050PE x65
+[15:00:43] [PM] 🟢 ENTRY REGISTERED NIFTY26JUN24050PE @ 92.35
+[15:00:43] [ENTRY] 🚀 PE ENTRY NIFTY26JUN24050PE @ 92.35
+[15:00:43] [ENTRY] 📌 ACTIVE PE NIFTY26JUN24050PE
+[15:00:43] [EXIT] 🟢 ENTRY SET | ENTRY=92.35 SL=82.35 TARGET=114.35
+🧠 AUTO EXPIRY = 26JUN
+
+========== AI OBSERVER ==========
+TRADE: NIFTY26JUN24050PE
+OBSERVE: 15 MIN
+========================
+
+[15:00:43] [AI] 🧠 OPTION CHAIN OBSERVER STARTED
+📈 LIVE SPOT=24059.15
+⏱ Minute 1/15
+✅ SNAPSHOT SAVED | SPOT=24059.15 | CENTER=24050
+[15:01:36] [DATA] O:24064.6 H:24072.2 L:24056.05 C:24069.9 FLOW:5.3
+[15:01:36] [TRACE] BEFORE on_candle
+[15:01:36] [DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=5.3
+[15:01:36] [TRACE] AFTER on_candle decision=None
+[15:01:36] [EXIT] 📈 LIVE PREMIUM NIFTY26JUN24050PE = 86.45
+[15:01:36] [MOMENTUM] [MOMENTUM] HEALTH=50 | STATUS=WEAK
+[15:01:36] [DOCTOR] LAST_SIGNAL RESET
+📈 LIVE SPOT=24066.9
+⏱ Minute 2/15
+✅ SNAPSHOT SAVED | SPOT=24066.9 | CENTER=24050
+[15:02:37] [DATA] O:24069.9 H:24070.15 L:24042.5 C:24049.55 FLOW:-20.35
+[15:02:37] [TRACE] BEFORE on_candle
+[15:02:37] [DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=-20.35
+[15:02:37] [TRACE] AFTER on_candle decision=None
+[15:02:37] [EXIT] 📈 LIVE PREMIUM NIFTY26JUN24050PE = 93
+[15:02:37] [MOMENTUM] [MOMENTUM] HEALTH=50 | STATUS=WEAK
+[15:02:37] [DOCTOR] LAST_SIGNAL RESET
+📈 LIVE SPOT=24051.85
+⏱ Minute 3/15
+✅ SNAPSHOT SAVED | SPOT=24051.85 | CENTER=24050
+[15:03:37] [DATA] O:24049.55 H:24069.65 L:24047.4 C:24059.75 FLOW:10.2
+[15:03:37] [TRACE] BEFORE on_candle
+[15:03:37] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=10.2
+[15:03:37] [DEBUG] conf=90% mode=TRENDING zone=LOW trend=DOWN flow=10.20 avg=-5.27 vol=HIGH
+[15:03:37] [DOCTOR] SIGNAL=None trend=DOWN zone=LOW flow=10.20 avg=-5.27
+[15:03:37] [DOCTOR] NO_SIGNAL trend=DOWN zone=LOW flow=10.20 avg=-5.27 mode=TRENDING vol=HIGH conf=90
+[15:03:37] [TRACE] AFTER on_candle decision=None
+[15:03:37] [EXIT] 📈 LIVE PREMIUM NIFTY26JUN24050PE = 91.65
+[15:03:37] [MOMENTUM] [MOMENTUM] HEALTH=65 | STATUS=HEALTHY
+[15:03:37] [DOCTOR] LAST_SIGNAL RESET
+📈 LIVE SPOT=24057.5
+⏱ Minute 4/15
+✅ SNAPSHOT SAVED | SPOT=24057.5 | CENTER=24050
+[15:04:37] [DATA] O:24059.75 H:24059.75 L:24052.5 C:24057.55 FLOW:-2.2
+[15:04:37] [TRACE] BEFORE on_candle
+[15:04:37] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-2.2
+[15:04:37] [DEBUG] conf=70% mode=BALANCED zone=LOW trend=DOWN flow=-2.20 avg=-4.73 vol=NORMAL
+[15:04:37] [DOCTOR] SIGNAL=None trend=DOWN zone=LOW flow=-2.20 avg=-4.73
+[15:04:37] [DOCTOR] NO_SIGNAL trend=DOWN zone=LOW flow=-2.20 avg=-4.73 mode=BALANCED vol=NORMAL conf=70
+[15:04:37] [TRACE] AFTER on_candle decision=None
+[15:04:37] [EXIT] 📈 LIVE PREMIUM NIFTY26JUN24050PE = 89.55
+[15:04:37] [MOMENTUM] [MOMENTUM] HEALTH=50 | STATUS=WEAK
+[15:04:37] [DOCTOR] LAST_SIGNAL RESET
+📈 LIVE SPOT=24059.55
+⏱ Minute 5/15
+✅ SNAPSHOT SAVED | SPOT=24059.55 | CENTER=24050
+[15:05:38] [DATA] O:24057.55 H:24063.0 L:24043.1 C:24049.35 FLOW:-8.2
+[15:05:38] [TRACE] BEFORE on_candle
+[15:05:38] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-8.2
+[15:05:38] [DEBUG] conf=100% mode=EXPLOSIVE zone=LOW trend=DOWN flow=-8.20 avg=-6.03 vol=HIGH
+[15:05:38] [DOCTOR] SIGNAL=PE trend=DOWN zone=LOW flow=-8.20 avg=-6.03
+[15:05:38] [FORENSIC] GATE_CHECK mode=EXPLOSIVE conf=100 signal=PE vol=HIGH
+[15:05:38] [BRAIN] 🎯 SIGNAL PE | mode=EXPLOSIVE | LOW DOWN | conf=100% | flow=-8.20 avg=-6.03
+[15:05:38] [TRACE] AFTER on_candle decision={'direction': 'PE', 'price': 24049.35, 'market_mode': 'EXPLOSIVE', 'confidence': 100, 'flow': -8.2, 'avg_flow': -6.029999999999999}
+[15:05:38] [DOCTOR] DECISION=PE CONF=100 MODE=EXPLOSIVE
+[15:05:38] [DOCTOR] [DOCTOR_STAMP] DATE=2026-06-25 | TIME=15:05:38 | MODE=EXPLOSIVE | DIR=PE | CONF=100% | ACTIVE=PE
+[15:05:38] [ENGINE] 🚫 ENTRY BLOCKED | POSITION_EXISTS
+[15:05:38] [EXIT] 📈 LIVE PREMIUM NIFTY26JUN24050PE = 90.15
+[15:05:38] [MOMENTUM] [MOMENTUM] HEALTH=50 | STATUS=WEAK
+[15:05:38] [DOCTOR] LAST_SIGNAL RESET
+📈 LIVE SPOT=24058.45
+⏱ Minute 6/15
+✅ SNAPSHOT SAVED | SPOT=24058.45 | CENTER=24050
+[15:06:39] [DATA] O:24049.35 H:24071.85 L:24049.35 C:24071.85 FLOW:22.5
+[15:06:39] [TRACE] BEFORE on_candle
+[15:06:39] [DOCTOR] ENTER cooldown=2 close_hist=7 flow_hist=5 flow=22.5
+[15:06:39] [TRACE] AFTER on_candle decision=None
+[15:06:39] [EXIT] 📈 LIVE PREMIUM NIFTY26JUN24050PE = 81.4
+[15:06:39] [MOMENTUM] [MOMENTUM] HEALTH=15 | STATUS=WEAK
+[15:06:39] [EXIT] 🚨 EMERGENCY SL HIT @ 81.4
+[15:06:39] [EXIT] ❌ SL HIT | ENTRY=92.35 EXIT=81.4 PNL=-10.95
+[AI OBSERVER] 👀 START PE | SL=82.35 | FLOW=-8.2
+[15:06:39] [ENGINE] ➡️ EXIT TRADE
+🧾 PAPER EXIT → NIFTY26JUN24050PE | REASON=EXIT_LOGIC
+[15:06:39] [PM] 🔒 POSITION CLOSED NIFTY26JUN24050PE
+[15:06:39] [DOCTOR] LAST_SIGNAL RESET
+📈 LIVE SPOT=24072.8
+⏱ Minute 7/15
+✅ SNAPSHOT SAVED | SPOT=24072.8 | CENTER=24050
+[15:07:39] [DATA] O:24071.85 H:24077.25 L:24068.85 C:24068.85 FLOW:-3.0
+[15:07:39] [TRACE] BEFORE on_candle
+[15:07:39] [DOCTOR] ENTER cooldown=1 close_hist=7 flow_hist=5 flow=-3.0
+[15:07:39] [TRACE] AFTER on_candle decision=None
+📈 LIVE SPOT=24068.7
+⏱ Minute 8/15
+✅ SNAPSHOT SAVED | SPOT=24068.7 | CENTER=24050
+[15:08:40] [DATA] O:24068.85 H:24075.6 L:24067.7 C:24073.8 FLOW:4.95
+[15:08:40] [TRACE] BEFORE on_candle
+[15:08:40] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=4.95
+[15:08:40] [DEBUG] conf=70% mode=BALANCED zone=MID trend=DOWN flow=4.95 avg=-4.04 vol=NORMAL
+[15:08:40] [DOCTOR] SIGNAL=None trend=DOWN zone=MID flow=4.95 avg=-4.04
+[15:08:40] [DOCTOR] NO_SIGNAL trend=DOWN zone=MID flow=4.95 avg=-4.04 mode=BALANCED vol=NORMAL conf=70
+[15:08:40] [TRACE] AFTER on_candle decision=None
+📈 LIVE SPOT=24072.1
+⏱ Minute 9/15
+✅ SNAPSHOT SAVED | SPOT=24072.1 | CENTER=24050
+[15:09:41] [DATA] O:24073.8 H:24073.8 L:24057.65 C:24057.65 FLOW:-16.15
+[15:09:41] [TRACE] BEFORE on_candle
+[15:09:41] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-16.15
+[15:09:41] [DEBUG] conf=50% mode=BALANCED zone=MID trend=DOWN flow=-16.15 avg=-2.28 vol=NORMAL
+[15:09:41] [DOCTOR] SIGNAL=None trend=DOWN zone=MID flow=-16.15 avg=-2.28
+[15:09:41] [DOCTOR] NO_SIGNAL trend=DOWN zone=MID flow=-16.15 avg=-2.28 mode=BALANCED vol=NORMAL conf=50
+[15:09:41] [TRACE] AFTER on_candle decision=None
+📈 LIVE SPOT=24056
+⏱ Minute 10/15
+✅ SNAPSHOT SAVED | SPOT=24056 | CENTER=24050
+[15:10:42] [DATA] O:24057.65 H:24070.15 L:24054.25 C:24067.45 FLOW:9.8
+[15:10:42] [TRACE] BEFORE on_candle
+[15:10:42] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=9.8
+[15:10:42] [DEBUG] conf=50% mode=BALANCED zone=HIGH trend=DOWN flow=9.80 avg=-2.36 vol=NORMAL
+[15:10:42] [DOCTOR] SIGNAL=None trend=DOWN zone=HIGH flow=9.80 avg=-2.36
+[15:10:42] [DOCTOR] NO_SIGNAL trend=DOWN zone=HIGH flow=9.80 avg=-2.36 mode=BALANCED vol=NORMAL conf=50
+[15:10:42] [TRACE] AFTER on_candle decision=None
+📈 LIVE SPOT=24068.85
+⏱ Minute 11/15
+✅ SNAPSHOT SAVED | SPOT=24068.85 | CENTER=24050
+[15:11:43] [DATA] O:24067.45 H:24073.6 L:24067.45 C:24069.5 FLOW:2.05
+[15:11:43] [TRACE] BEFORE on_candle
+[15:11:43] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=2.05
+[15:11:43] [DEBUG] conf=40% mode=SIDEWAYS zone=HIGH trend=DOWN flow=2.05 avg=-1.51 vol=LOW
+[15:11:43] [TRACE] AFTER on_candle decision=None
+📈 LIVE SPOT=24069.85
+⏱ Minute 12/15
+✅ SNAPSHOT SAVED | SPOT=24069.85 | CENTER=24050
+[15:12:42] [DATA] O:24069.5 H:24071.2 L:24055.3 C:24057.55 FLOW:-11.95
+[15:12:42] [TRACE] BEFORE on_candle
+[15:12:42] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-11.95
+[15:12:42] [DEBUG] conf=50% mode=BALANCED zone=MID trend=DOWN flow=-11.95 avg=-2.26 vol=NORMAL
+[15:12:42] [DOCTOR] SIGNAL=None trend=DOWN zone=MID flow=-11.95 avg=-2.26
+[15:12:42] [DOCTOR] NO_SIGNAL trend=DOWN zone=MID flow=-11.95 avg=-2.26 mode=BALANCED vol=NORMAL conf=50
+[15:12:42] [TRACE] AFTER on_candle decision=None
+📈 LIVE SPOT=24057.55
+⏱ Minute 13/15
+✅ SNAPSHOT SAVED | SPOT=24057.55 | CENTER=24050
+[15:13:42] [DATA] O:24057.55 H:24059.75 L:24052.5 C:24059.75 FLOW:2.2
+[15:13:42] [TRACE] BEFORE on_candle
+[15:13:42] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=2.2
+[15:13:42] [DEBUG] conf=30% mode=CHOP zone=MID trend=RANGE flow=2.20 avg=-2.81 vol=NORMAL
+[15:13:42] [FILTER] 🚫 SKIP MARKET MODE = CHOP
+[15:13:42] [TRACE] AFTER on_candle decision=None
+📈 LIVE SPOT=24059.6
+⏱ Minute 14/15
+✅ SNAPSHOT SAVED | SPOT=24059.6 | CENTER=24050
+📈 LIVE SPOT=24055.4
+⏱ Minute 15/15
+✅ SNAPSHOT SAVED | SPOT=24055.4 | CENTER=24050
+
+✅ OBSERVATION COMPLETE
+[15:14:44] [DATA] O:24059.75 H:24063.15 L:24055.1 C:24056.2 FLOW:-3.55
+[15:14:44] [TRACE] BEFORE on_candle
+[15:14:44] [DOCTOR] ENTER cooldown=0 close_hist=7 flow_hist=5 flow=-3.55
+[15:14:44] [DEBUG] conf=50% mode=BALANCED zone=LOW trend=DOWN flow=-3.55 avg=-0.29 vol=NORMAL
+[15:14:44] [DOCTOR] SIGNAL=None trend=DOWN zone=LOW flow=-3.55 avg=-0.29
+[15:14:44] [DOCTOR] NO_SIGNAL trend=DOWN zone=LOW flow=-3.55 avg=-0.29 mode=BALANCED vol=NORMAL conf=50
+[15:14:44] [TRACE] AFTER on_candle decision=None

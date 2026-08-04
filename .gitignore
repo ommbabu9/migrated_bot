@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+whisper_env/
+
+# Logs
+*.log
+*.out
+logs/
+replay_logs/
+
+# Archives
+*.zip
+*.tar.gz
+*.gz
+
+# Images
+*.png
+
+# Secrets
+secrets/
+.env
+*.key
+*.pem
+token*.json
+
+# Backups
+*.bak
+*.backup*
+backup*/
+emergency_backup_*/
+
+# OS
+.DS_Store
+
+# Reports / forensic
+*forensic*
+*replay*
+*audit*
+*report*
+*merged*
+*dump*
+*analysis*
+*timeline*
+*trade*.txt
+today_*
+BOT_*
+*_proof.py
+*_context*
+*_files.txt
+*_map.txt
+*_tree.txt
+*_imports.txt
+*_python*.txt
+*.csv
+*.diff
+
+# Temporary junk
+0
+0:
+1.5
+5
+100:
+=
+last_low
+c[open],
+candle[open]:
+entry_candle[high]:
+OPEN_RANGE_HIGH:
+OPEN_RANGE_LOW:
+self.range_high:

@@ -1,0 +1,20 @@
+option_bot/archive/2026-05-09/sl_observer.py:24:    def register_sl(
+option_bot/archive/2026-05-09/sl_observer.py:55:    def observe_candle(self, close_price):
+option_bot/main.py:38:def forensic_rsi(price, period=14):
+option_bot/main.py:283:        decision = brain.on_candle(candle, flow)
+option_bot/main.py:399:                        rsi_data = forensic_rsi(
+option_bot/main.py:554:            engine.on_signal(decision)
+option_bot/main.py:558:                exit_logic.on_entry(decision)
+option_bot/main.py:573:            exit_signal = exit_logic.on_price(price)
+option_bot/engine/exit_logic.py:140:                    .observe_trade
+option_bot/engine/exit_logic.py:237:        self.observer.observe_candle(
+option_bot/engine/exit_logic.py:838:                    hybrid_decision = self.hybrid_judge.decide(
+option_bot/engine/exit_logic.py:875:                    chief = self.chief.decide(
+option_bot/engine/exit_logic.py:913:            self.observer.register_sl(
+option_bot/backups/phase2_20260628_084526/option_chain_observer.py:257:    def observe_trade(
+option_bot/backups/phase2_20260628_084526/option_chain_observer.py:349:    observer.observe_trade(
+option_bot/replay/replay_engine.py:42:            decision = brain.on_candle(candle, flow)
+option_bot/ai_ml/option_chain_observer.py:257:    def observe_trade(
+option_bot/ai_ml/option_chain_observer.py:349:    observer.observe_trade(
+option_bot/ai_ml/sl_observer.py:26:    def register_sl(
+option_bot/ai_ml/sl_observer.py:102:    def observe_candle(self, close_price):

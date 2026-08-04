@@ -1,0 +1,88 @@
+========== CHOCH EDGE — NEXT LOSS CHECK ==========
+
+PATCH DATE: 2026-07-22
+
+PATCH:
+brain/brain_controller.py
+
+BACKUP:
+brain/brain_controller.py.bak_choch_oc_path_20260722_013354
+
+NEW EDGE PATH:
+DOWN TREND
+-> BULLISH CHOCH
+-> RETEST BELOW
+-> RECOVER ABOVE
+-> FLOW >= 1
+-> CE
+-> OC HARD BLOCK OVERRIDE
+
+SPECIAL LOG PROOF:
+[CHOCH_EDGE] OC BLOCK OVERRIDE
+RESEARCH_EDGE=ACCEPT
+
+IMPORTANT:
+Normal CE/PE trades still have normal OC HARD BLOCK.
+
+FORENSIC RESULT:
+11 Bullish CHOCH cases found.
+6 accepted edge cases.
+
+Accepted cases:
+2, 5, 6, 8, 10, 11
+
+Session grouping:
+SESSION_START=138256
+Accepted cases = 2,5
+Count = 2
+
+SESSION_START=193797
+Accepted cases = 6,8,10,11
+Count = 4
+
+Approx observed frequency:
+2-4 accepted CHOCH edges per relevant session.
+Average of these two sessions = 3.
+
+========== TOMORROW LOSS RULE ==========
+
+IF ANY LOSS OCCURS:
+
+FIRST DO NOT CHANGE LOGIC.
+
+FIRST IDENTIFY WHETHER LOSS TRADE WAS:
+
+A) CHOCH EDGE TRADE
+   Look for:
+   CHOCH_EDGE
+   OC BLOCK OVERRIDE
+   RESEARCH_EDGE=ACCEPT
+
+OR
+
+B) NORMAL BOT TRADE
+   No CHOCH EDGE override involved.
+
+If NORMAL trade lost:
+DO NOT blame CHOCH edge patch.
+
+If CHOCH EDGE trade lost:
+Then inspect:
+1. CHOCH
+2. Retest
+3. Recovery
+4. FLOW at acceptance
+5. OC score/state
+6. Entry time
+7. Entry price
+8. Maximum favorable move
+9. Maximum adverse move
+10. Exit reason
+11. What NIFTY did after entry
+
+RULE:
+PROVE TRADE PATH FROM LOG FIRST.
+NO ASSUMPTION.
+NO LOGIC CHANGE BEFORE FORENSIC CHECK.
+
+==================================================

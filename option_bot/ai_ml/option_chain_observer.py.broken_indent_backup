@@ -1,0 +1,243 @@
+import csv
+import time
+from datetime import datetime
+
+from option_bot.token_manager import get_kite
+
+
+class OptionChainObserver:
+
+    def __init__(self):
+        self.kite = get_kite()
+
+    def round_to_50(self, spot):
+        return round(float(spot) / 50) * 50
+
+    def build_strikes(self, center, depth=5):
+        strikes = []
+
+        for i in range(-depth, depth + 1):
+            strikes.append(center + (i * 50))
+
+        return strikes
+
+    def build_symbols(self, strikes, expiry):
+        symbols = []
+
+        for strike in strikes:
+            symbols.append(f"NFO:NIFTY{expiry}{strike}CE")
+            symbols.append(f"NFO:NIFTY{expiry}{strike}PE")
+
+        return symbols
+def get_live_spot(self):
+
+        try:
+            quote = self.kite.ltp(
+                ["NSE:NIFTY 50"]
+            )
+
+            spot = quote[
+                "NSE:NIFTY 50"
+            ]["last_price"]
+
+            print(
+                f"📈 LIVE SPOT="
+                f"{spot}"
+            )
+
+            return spot
+
+        except Exception as e:
+
+            print(
+                f"❌ SPOT ERROR: "
+                f"{e}"
+            )
+
+            return None
+
+    def fetch_chain(self, spot, expiry):
+
+        center = self.round_to_50(spot)
+        strikes = self.build_strikes(center)
+
+        symbols = self.build_symbols(
+            strikes=strikes,
+            expiry=expiry
+        )
+
+        try:
+            data = self.kite.ltp(symbols)
+
+        except Exception as e:
+            print(f"❌ LTP ERROR: {e}")
+            return None
+
+        rows = []
+
+        for strike in strikes:
+
+            ce_symbol = (
+                f"NFO:NIFTY{expiry}{strike}CE"
+            )
+
+            pe_symbol = (
+                f"NFO:NIFTY{expiry}{strike}PE"
+            )
+
+            ce_price = data.get(
+                ce_symbol,
+                {}
+            ).get("last_price", 0)
+
+            pe_price = data.get(
+                pe_symbol,
+                {}
+            ).get("last_price", 0)
+
+            rows.append({
+                "strike": strike,
+                "ce": ce_price,
+                "pe": pe_price
+            })
+
+        return {
+            "spot": spot,
+            "center": center,
+            "rows": rows
+        }
+
+    def save_snapshot(
+        self,
+        trade_id,
+        symbol,
+        brain_conf,
+        market_mode,
+        spot,
+        expiry
+    ):
+
+        result = self.fetch_chain(
+            spot=spot,
+            expiry=expiry
+        )
+
+        if not result:
+            return
+
+        file_path = (
+            "option_bot/logs/"
+            "option_chain_memory.csv"
+        )
+
+        try:
+            with open(file_path, "r"):
+                file_exists = True
+        except:
+            file_exists = False
+
+        with open(
+            file_path,
+            "a",
+            newline=""
+        ) as f:
+
+            writer = csv.writer(f)
+
+            if not file_exists:
+                writer.writerow([
+                    "time",
+                    "trade_id",
+                    "symbol",
+                    "brain_conf",
+                    "market_mode",
+                    "spot",
+                    "center_strike",
+                    "strike",
+                    "ce_price",
+                    "pe_price"
+                ])
+
+            for row in result["rows"]:
+
+                writer.writerow([
+                    datetime.now().strftime(
+                        "%Y-%m-%d %H:%M:%S"
+                    ),
+                    trade_id,
+                    symbol,
+                    brain_conf,
+                    market_mode,
+                    result["spot"],
+                    result["center"],
+                    row["strike"],
+                    row["ce"],
+                    row["pe"]
+                ])
+
+        print(
+            f"✅ SNAPSHOT SAVED | "
+            f"SPOT={spot} | "
+            f"CENTER={result['center']}"
+        )
+
+    def observe_trade(
+        self,
+        trade_id,
+        symbol,
+        brain_conf,
+        market_mode,
+        spot,
+        expiry,
+        minutes=15
+    ):
+
+        print("")
+        print("========== AI OBSERVER ==========")
+        print(f"TRADE: {symbol}")
+        print(f"OBSERVE: {minutes} MIN")
+        print("================================")
+        print("")
+
+        for minute in range(minutes):
+
+live_spot = (
+                self.get_live_spot()
+            )
+
+            if live_spot:
+                spot = live_spot
+            print(
+                f"⏱ Minute "
+                f"{minute + 1}/{minutes}"
+            )
+
+            self.save_snapshot(
+                trade_id=trade_id,
+                symbol=symbol,
+                brain_conf=brain_conf,
+                market_mode=market_mode,
+                spot=spot,
+                expiry=expiry
+            )
+
+            if minute < minutes - 1:
+                time.sleep(60)
+
+        print("")
+        print("✅ OBSERVATION COMPLETE")
+
+
+if __name__ == "__main__":
+
+    observer = OptionChainObserver()
+
+    observer.observe_trade(
+        trade_id="TEST_001",
+        symbol="NIFTY2651923800PE",
+        brain_conf=70,
+        market_mode="TRENDING",
+        spot=None,
+        expiry="26519",
+        minutes=2
+    )

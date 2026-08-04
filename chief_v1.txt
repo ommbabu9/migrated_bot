@@ -1,0 +1,46 @@
+     1	class ChiefDecision:
+     2	
+     3	    def __init__(self, log):
+     4	        self.log = log
+     5	
+     6	    def decide(
+     7	        self,
+     8	        brain=None,
+     9	        hybrid=None,
+    10	        momentum=None,
+    11	        flow=None,
+    12	        confidence=0,
+    13	    ):
+    14	
+    15	        votes = []
+    16	
+    17	        for x in (brain, hybrid, momentum, flow):
+    18	            if x:
+    19	                votes.append(x)
+    20	
+    21	        hold = votes.count("HOLD")
+    22	        exit_ = votes.count("EXIT")
+    23	        entry = votes.count("ENTRY")
+    24	
+    25	        if exit_ >= 2:
+    26	            final = "EXIT"
+    27	        elif entry >= 2:
+    28	            final = "ENTRY"
+    29	        else:
+    30	            final = "HOLD"
+    31	
+    32	        self.log(
+    33	            "CHIEF",
+    34	            f"🧠 BRAIN={brain} "
+    35	            f"HYBRID={hybrid} "
+    36	            f"MOM={momentum} "
+    37	            f"FLOW={flow} "
+    38	            f"FINAL={final} "
+    39	            f"CONF={confidence}"
+    40	        )
+    41	
+    42	        return final
+    43	
+    44	
+    45	if __name__ == "__main__":
+    46	    print("Chief Decision Ready")

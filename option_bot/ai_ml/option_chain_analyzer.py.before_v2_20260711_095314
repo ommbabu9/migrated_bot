@@ -1,0 +1,68 @@
+class OptionChainAnalyzer:
+
+    def analyze(self, rows):
+
+        ce_total_oi = sum(
+            row.get("ce_oi", 0)
+            for row in rows
+        )
+
+        pe_total_oi = sum(
+            row.get("pe_oi", 0)
+            for row in rows
+        )
+
+        pcr = (
+            round(pe_total_oi / ce_total_oi, 2)
+            if ce_total_oi > 0
+            else 0
+        )
+
+        ce_resistance = max(
+            rows,
+            key=lambda r: r.get("ce_oi", 0)
+        )
+
+        pe_support = max(
+            rows,
+            key=lambda r: r.get("pe_oi", 0)
+        )
+
+        return {
+            "ce_total_oi": ce_total_oi,
+            "pe_total_oi": pe_total_oi,
+            "pcr": pcr,
+            "resistance": ce_resistance["strike"],
+            "support": pe_support["strike"],
+            "max_ce_oi": ce_resistance["ce_oi"],
+            "max_pe_oi": pe_support["pe_oi"],
+            "call_oi": ce_total_oi,
+            "put_oi": pe_total_oi,
+        }
+
+
+if __name__ == "__main__":
+
+    sample = [
+        {
+            "strike": 24000,
+            "ce_oi": 100,
+            "pe_oi": 300
+        },
+        {
+            "strike": 24050,
+            "ce_oi": 500,
+            "pe_oi": 200
+        },
+        {
+            "strike": 24100,
+            "ce_oi": 250,
+            "pe_oi": 700
+        }
+    ]
+
+    from pprint import pprint
+
+    pprint(
+        OptionChainAnalyzer().analyze(sample)
+    )

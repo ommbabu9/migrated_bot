@@ -1,0 +1,393 @@
+option_bot/data/backtest/fetch_nifty_5days_kite.py:26:    exit(1)
+option_bot/engine_lab/_verify_afternoon_engine.py:46:            # ---- ENTRY ----
+option_bot/engine_lab/_verify_afternoon_engine.py:52:                        "entry": spot
+option_bot/engine_lab/_verify_afternoon_engine.py:55:            # ---- EXIT ----
+option_bot/engine_lab/_verify_afternoon_engine.py:57:                pnl = engine.should_exit(
+option_bot/engine_lab/_verify_afternoon_engine.py:59:                    position["entry"],
+option_bot/engine_lab/engine_switcher.py:3:# Entry Time-Controlled | Exit via GlobalPositionManager
+option_bot/engine_lab/morning_gold_engine.py:8:# MORNING GOLD ENGINE — ENTRY ONLY VERSION
+option_bot/engine_lab/morning_gold_engine.py:9:# Exit handled by GlobalPositionManager
+option_bot/engine_lab/morning_gold_engine.py:32:        self.last_entry_time = 0
+option_bot/engine_lab/morning_gold_engine.py:51:        # 🔥 ENTRY COOLDOWN
+option_bot/engine_lab/morning_gold_engine.py:52:        if time.time() - self.last_entry_time < 5:
+option_bot/engine_lab/morning_gold_engine.py:76:        # Attempt entry only inside failure window
+option_bot/engine_lab/morning_gold_engine.py:78:            self._try_entry()
+option_bot/engine_lab/morning_gold_engine.py:81:    def _try_entry(self):
+option_bot/engine_lab/morning_gold_engine.py:189:            "entry": premium,
+option_bot/engine_lab/morning_gold_engine.py:198:            self.log("MORNING", f"🔥 ENTRY | {symbol} @ {premium}")
+option_bot/engine_lab/morning_gold_engine.py:203:    def update_after_exit(self, pnl):
+option_bot/engine_lab/forced_attempt_engine.py:56:            self._check_exit()
+option_bot/engine_lab/forced_attempt_engine.py:58:    # ---------- ENTRY ----------
+option_bot/engine_lab/forced_attempt_engine.py:72:            f"⚠️ FORCED ENTRY | {direction} | {symbol} | Premium={premium}"
+option_bot/engine_lab/forced_attempt_engine.py:84:            "entry": premium,
+option_bot/engine_lab/forced_attempt_engine.py:90:    # ---------- EXIT ----------
+option_bot/engine_lab/forced_attempt_engine.py:91:    def _check_exit(self):
+option_bot/engine_lab/forced_attempt_engine.py:93:        entry  = self.position["entry"]
+option_bot/engine_lab/forced_attempt_engine.py:96:        move = ltp - entry
+option_bot/engine_lab/forced_attempt_engine.py:99:            self.executor.exit(
+option_bot/engine_lab/forced_attempt_engine.py:108:            self.executor.exit(
+option_bot/engine_lab/afternoon_continuation_engine.py:19:ENTRY_START   = dtime(13, 30)
+option_bot/engine_lab/afternoon_continuation_engine.py:20:ENTRY_CUTOFF  = dtime(14, 45)
+option_bot/engine_lab/afternoon_continuation_engine.py:22:FORCE_EXIT    = dtime(15, 15)
+option_bot/engine_lab/afternoon_continuation_engine.py:82:        # ================= ENTRY WINDOW =================
+option_bot/engine_lab/afternoon_continuation_engine.py:83:        if ENTRY_START <= t <= ENTRY_CUTOFF:
+option_bot/engine_lab/afternoon_continuation_engine.py:84:            self._try_entry(candle)
+option_bot/engine_lab/afternoon_continuation_engine.py:87:        if t > ENTRY_CUTOFF:
+option_bot/engine_lab/afternoon_continuation_engine.py:91:    def _try_entry(self, candle):
+option_bot/engine_lab/afternoon_continuation_engine.py:145:            "entry": premium,
+option_bot/engine_lab/afternoon_continuation_engine.py:155:                f"🚀 BREAKOUT ENTRY | {symbol} @ {premium}"
+option_bot/engine_lab/labour_engine.py:17:        self.last_entry_time = 0
+option_bot/engine_lab/labour_engine.py:35:        if time.time() - self.last_entry_time < COOLDOWN:
+option_bot/engine_lab/labour_engine.py:83:                "entry": premium,
+option_bot/engine_lab/labour_engine.py:93:                self.last_entry_time = time.time()
+option_bot/engine_lab/labour_engine.py:95:                self.log("LABOUR", f"🚀 ENTRY {symbol} @ {premium}")
+option_bot/engine_lab/labour_engine.py:97:                # 🔥 TRADE ENTRY LOG (ANALYZER PURPOSE)
+option_bot/engine_lab/labour_engine.py:98:                self.log("TRADE", f"ENTRY | flow={shared_state.latest_flow} | symbol={symbol}")
+option_bot/engine_lab/labour_engine.py:101:            self.log("LABOUR", f"❌ ENTRY FAIL {e}")
+option_bot/engine_lab/labour_engine.py:103:    def update_after_exit(self, pnl):
+option_bot/engine_lab/afternoon_energy_engine.py:13:ENTRY_START = dtime(13, 30)
+option_bot/engine_lab/afternoon_energy_engine.py:14:ENTRY_END   = dtime(14, 45)
+option_bot/engine_lab/afternoon_energy_engine.py:71:        # ENTRY WINDOW
+option_bot/engine_lab/afternoon_energy_engine.py:72:        if ENTRY_START <= t <= ENTRY_END:
+option_bot/engine_lab/afternoon_energy_engine.py:75:        if t > ENTRY_END:
+option_bot/engine_lab/afternoon_energy_engine.py:110:        # RECLAIM ENTRY
+option_bot/engine_lab/afternoon_energy_engine.py:132:        entry_price = candle["close"]
+option_bot/engine_lab/afternoon_energy_engine.py:133:        sl_points = abs(entry_price - sl_price)
+option_bot/engine_lab/afternoon_energy_engine.py:167:            "entry": premium,
+option_bot/engine_lab/afternoon_energy_engine.py:177:                f"🔥 ENTRY | {symbol} @ {premium} | SL={round(sl_points,2)} | T={round(target_points,2)}"
+option_bot/engine_lab/big_player_trap_engine.py:15:ENTRY_START = dtime(10, 0)
+option_bot/engine_lab/big_player_trap_engine.py:16:ENTRY_END   = dtime(10, 45)
+option_bot/engine_lab/big_player_trap_engine.py:27:        self.last_entry_time = 0
+option_bot/engine_lab/big_player_trap_engine.py:56:        # ENTRY COOLDOWN
+option_bot/engine_lab/big_player_trap_engine.py:57:        if time.time() - self.last_entry_time < 5:
+option_bot/engine_lab/big_player_trap_engine.py:85:        # ENTRY LOGIC
+option_bot/engine_lab/big_player_trap_engine.py:86:        if ENTRY_START <= t <= ENTRY_END:
+option_bot/engine_lab/big_player_trap_engine.py:89:        if t > ENTRY_END:
+option_bot/engine_lab/big_player_trap_engine.py:124:        # ENTRY
+option_bot/engine_lab/big_player_trap_engine.py:144:        entry_price = candle["close"]
+option_bot/engine_lab/big_player_trap_engine.py:145:        sl_points = abs(entry_price - sl_price)
+option_bot/engine_lab/big_player_trap_engine.py:169:            "entry": premium,
+option_bot/engine_lab/big_player_trap_engine.py:178:            self.log("BIG", f"🔥 ENTRY {symbol} @ {premium}")
+option_bot/engine_lab/big_player_trap_engine.py:180:            self.last_entry_time = time.time()
+option_bot/engine_lab/big_player_trap_engine.py:182:    def update_after_exit(self, pnl):
+option_bot/token_manager.py:25:        sys.exit(1)
+option_bot/token_manager.py:32:        sys.exit(1)
+option_bot/token_manager.py:51:        sys.exit(1)
+option_bot/runtime/paper_watch_failed_move.py:109:                log("⏳ Breakout holding — no failure yet")
+option_bot/runtime/paper_watch_failed_move.py:117:# ENTRY
+option_bot/execution/paper_failed_move_945.py:66:        print(f"ENTRY : {last}")
+option_bot/execution/paper_failed_move_945.py:71:        print(f"ENTRY : {last}")
+option_bot/execution/paper_failed_move_945_live.py:21:        print("⏹️ EXIT — SESSION CLOSED")
+option_bot/execution/position_sync.py:82:    # 🧹 Bot thinks position exists but broker doesn't (manual exit)
+option_bot/execution/live_executor.py:14:        self._entry_data = {}
+option_bot/execution/live_executor.py:41:            self._entry_data[order_id] = {
+option_bot/execution/live_executor.py:63:    # ---------------- EXIT ----------------
+option_bot/execution/live_executor.py:64:    def exit(self, trade_id, symbol, side, qty, exit_price, reason):
+option_bot/execution/live_executor.py:67:            exit_side = "SELL" if side == "BUY" else "BUY"
+option_bot/execution/live_executor.py:71:                if exit_side == "BUY"
+option_bot/execution/live_executor.py:83:                price=exit_price
+option_bot/execution/live_executor.py:86:            entry = self._entry_data.get(trade_id)
+option_bot/execution/live_executor.py:88:            if entry:
+option_bot/execution/live_executor.py:89:                pnl = (exit_price or 0) - (entry["price"] or 0)
+option_bot/execution/live_executor.py:94:                    price=exit_price,
+option_bot/execution/live_executor.py:103:                    "type": entry["type"]
+option_bot/execution/live_executor.py:106:                self._entry_data.pop(trade_id, None)
+option_bot/execution/live_executor.py:108:            print(f"🧹 EXIT LIVE: {symbol} | {reason}")
+option_bot/execution/live_executor.py:111:            print("❌ EXIT FAILED:", e)
+option_bot/execution/paper_executor.py:13:        # store entry prices + type in memory
+option_bot/execution/paper_executor.py:14:        self._entry_data = {}
+option_bot/execution/paper_executor.py:17:    # ENTRY
+option_bot/execution/paper_executor.py:26:        # store entry price + type
+option_bot/execution/paper_executor.py:27:        self._entry_data[trade_id] = {
+option_bot/execution/paper_executor.py:49:            "entry_price": price,
+option_bot/execution/paper_executor.py:54:    # EXIT
+option_bot/execution/paper_executor.py:56:    def exit(
+option_bot/execution/paper_executor.py:62:        exit_price=None,
+option_bot/execution/paper_executor.py:64:        reason="PAPER_EXIT"
+option_bot/execution/paper_executor.py:67:        # 🔒 DUPLICATE EXIT GUARD
+option_bot/execution/paper_executor.py:68:        if trade_id not in self._entry_data:
+option_bot/execution/paper_executor.py:70:                f"⚠️ DUPLICATE EXIT BLOCKED → "
+option_bot/execution/paper_executor.py:78:        if exit_price is None and price is not None:
+option_bot/execution/paper_executor.py:79:            exit_price = price
+option_bot/execution/paper_executor.py:81:        exit_order_id = f"PAPER-EXIT-{trade_id[:8]}"
+option_bot/execution/paper_executor.py:83:        # get stored entry data
+option_bot/execution/paper_executor.py:84:        entry_data = self._entry_data.get(trade_id)
+option_bot/execution/paper_executor.py:86:        entry_price = entry_data["price"]
+option_bot/execution/paper_executor.py:87:        trade_type = entry_data.get("type", "UNKNOWN")
+option_bot/execution/paper_executor.py:90:        if exit_price is not None:
+option_bot/execution/paper_executor.py:91:            pnl = exit_price - entry_price
+option_bot/execution/paper_executor.py:95:        print(f"🧾 PAPER EXIT → {symbol} | REASON={reason}")
+option_bot/execution/paper_executor.py:99:            order_id=exit_order_id,
+option_bot/execution/paper_executor.py:100:            price=exit_price,
+option_bot/execution/paper_executor.py:114:        del self._entry_data[trade_id]
+option_bot/execution/paper_executor.py:118:            "exit_order_id": exit_order_id,
+option_bot/execution/paper_executor.py:119:            "exit_price": exit_price,
+option_bot/brain_lab/exp_brain.py:58:    # CONFIRM ENTRY
+option_bot/brain_lab/price_action.py:17:    attack = rng > 20   # attack threshold
+option_bot/brain_lab/main_brain.py:58:    # STEP 2 → confirmation entry
+option_bot/brain_lab/main_brain.py:62:        print("[DEBUG] PE ENTRY")
+option_bot/brain_lab/main_brain.py:67:        print("[DEBUG] CE ENTRY")
+option_bot/brain_lab/simple_brain.py:15:    # 🔥 MEDIUM ENTRY
+option_bot/brain_lab/premium_pressure.py:18:    # Strong dominance threshold
+option_bot/brain_lab/stable_brain.py:56:    # STEP 2 → confirmation entry
+option_bot/logs/execution_logger.py:31:        "entry_price": price,
+option_bot/logs/execution_logger.py:41:        "exit_price": price,
+option_bot/logs/execution_logger.py:42:        "exit_reason": reason,
+option_bot/config/trade_rules.py:5:FAST_ENTRY_CANDLES = 2   # power candle ke baad kitne candles tak entry allowed
+option_bot/main.py:14:from option_bot.engine.exit_logic import ExitLogic
+option_bot/main.py:114:exit_logic = ExitLogic(log)
+option_bot/main.py:193:    # 3:15 PM → force exit
+option_bot/main.py:203:                "🔒 3:15 PM FORCE EXIT"
+option_bot/main.py:299:    # ENTRY
+option_bot/main.py:319:            # Real expiry day → no new entry after 11 AM
+option_bot/main.py:330:            # 🚫 NO NEW ENTRY AFTER 3:10 PM
+option_bot/main.py:340:                    "🚫 NO NEW ENTRY AFTER 3:10 PM"
+option_bot/main.py:353:                    exit_logic.active_trade
+option_bot/main.py:529:                            f"🚨 THESIS REVERSAL EXIT | "
+option_bot/main.py:537:                            exit_logic.active_trade
+option_bot/main.py:539:                            exit_logic.active_trade[
+option_bot/main.py:558:                exit_logic.on_entry(decision)
+option_bot/main.py:565:        log("ENTRY", f"❌ ERROR {e}")
+option_bot/main.py:568:    # EXIT
+option_bot/main.py:573:            exit_signal = exit_logic.on_price(price)
+option_bot/main.py:575:            if exit_signal:
+option_bot/main.py:577:                log("ENGINE", "➡️ EXIT TRADE")
+option_bot/main.py:588:                        executor.exit(
+option_bot/main.py:593:                            exit_price=exit_signal["exit_price"],
+option_bot/main.py:594:                            reason="EXIT_LOGIC"
+option_bot/main.py:600:                            f"❌ EXECUTOR EXIT ERROR {ex}"
+option_bot/main.py:608:        log("EXIT", f"❌ ERROR {e}")
+option_bot/risk/global_position_manager.py:14:    # REGISTER ENTRY
+option_bot/risk/global_position_manager.py:27:            or position.get("entry_price")
+option_bot/risk/global_position_manager.py:28:            or position.get("entry")
+option_bot/risk/global_position_manager.py:43:        self.position["entry_price"] = price
+option_bot/risk/global_position_manager.py:49:            f"🟢 ENTRY REGISTERED {symbol} @ {price}"
+option_bot/engine/exit_logic.py:2:# 💰 EXIT LOGIC (REAL PREMIUM)
+option_bot/engine/exit_logic.py:20:from option_bot.engine.hybrid_exit_judge import HybridExitJudge
+option_bot/engine/exit_logic.py:24:class ExitLogic:
+option_bot/engine/exit_logic.py:42:        # 🩺 Hybrid Exit Judge
+option_bot/engine/exit_logic.py:43:        self.hybrid_judge = HybridExitJudge(self.log)
+option_bot/engine/exit_logic.py:47:    # ENTRY
+option_bot/engine/exit_logic.py:50:    def on_entry(self, trade):
+option_bot/engine/exit_logic.py:65:            "entry_price":
+option_bot/engine/exit_logic.py:119:            "ENTRY",
+option_bot/engine/exit_logic.py:124:            "EXIT",
+option_bot/engine/exit_logic.py:125:            f"🟢 ENTRY SET | "
+option_bot/engine/exit_logic.py:126:            f"ENTRY={premium} "
+option_bot/engine/exit_logic.py:219:                "EXIT",
+option_bot/engine/exit_logic.py:227:            "EXIT",
+option_bot/engine/exit_logic.py:272:                trade["entry_price"]
+option_bot/engine/exit_logic.py:333:            trade["entry_price"]
+option_bot/engine/exit_logic.py:354:                    "EXIT",
+option_bot/engine/exit_logic.py:355:                    f"🚀 MONSTER TRADE HOLD "
+option_bot/engine/exit_logic.py:370:                trade["entry_price"]
+option_bot/engine/exit_logic.py:374:                "EXIT",
+option_bot/engine/exit_logic.py:376:                f"ENTRY="
+option_bot/engine/exit_logic.py:377:                f"{trade['entry_price']} "
+option_bot/engine/exit_logic.py:378:                f"EXIT="
+option_bot/engine/exit_logic.py:391:                "exit_price":
+option_bot/engine/exit_logic.py:402:            trade["entry_price"]
+option_bot/engine/exit_logic.py:408:                trade["entry_price"] + 10
+option_bot/engine/exit_logic.py:414:                trade["entry_price"] + 5
+option_bot/engine/exit_logic.py:420:                trade["entry_price"]
+option_bot/engine/exit_logic.py:441:                trade["entry_price"]
+option_bot/engine/exit_logic.py:447:                        "entry_price"
+option_bot/engine/exit_logic.py:456:                    "EXIT",
+option_bot/engine/exit_logic.py:463:        # 🧪 FIRST 3-MIN FAIL EXIT
+option_bot/engine/exit_logic.py:466:        ENABLE_FIRST3_FAIL_EXIT = True
+option_bot/engine/exit_logic.py:468:        if ENABLE_FIRST3_FAIL_EXIT:
+option_bot/engine/exit_logic.py:503:                        trade["entry_price"]
+option_bot/engine/exit_logic.py:509:                            "EXIT",
+option_bot/engine/exit_logic.py:510:                            f"🧪 FIRST_3MIN_FAIL_EXIT "
+option_bot/engine/exit_logic.py:511:                            f"| ENTRY="
+option_bot/engine/exit_logic.py:512:                            f"{trade['entry_price']} "
+option_bot/engine/exit_logic.py:518:                            "exit_price":
+option_bot/engine/exit_logic.py:525:                    "EXIT",
+option_bot/engine/exit_logic.py:543:                trade["entry_price"]
+option_bot/engine/exit_logic.py:552:                    "EXIT",
+option_bot/engine/exit_logic.py:608:                    "EXIT",
+option_bot/engine/exit_logic.py:623:                        trade["entry_price"]
+option_bot/engine/exit_logic.py:646:                            "EXIT",
+option_bot/engine/exit_logic.py:661:                        "EXIT",
+option_bot/engine/exit_logic.py:667:                # 🚨 THESIS DEAD EXIT
+option_bot/engine/exit_logic.py:685:                        "EXIT",
+option_bot/engine/exit_logic.py:686:                        f"🚨 THESIS DEAD EXIT "
+option_bot/engine/exit_logic.py:693:                # 🟢 ADAPTIVE SOFT HOLD
+option_bot/engine/exit_logic.py:695:                soft_hold = (
+option_bot/engine/exit_logic.py:712:                if soft_hold:
+option_bot/engine/exit_logic.py:714:                        "EXIT",
+option_bot/engine/exit_logic.py:715:                        f"🟢 SOFT HOLD | FLOW={latest_flow} | WAIT NEXT CANDLE"
+option_bot/engine/exit_logic.py:794:        # DISABLED_RESET_FORENSIC                         "EXIT",
+option_bot/engine/exit_logic.py:817:                            "EXIT",
+option_bot/engine/exit_logic.py:822:                            "EXIT",
+option_bot/engine/exit_logic.py:823:                            "🧠 HARD_EXIT_ONLY"
+option_bot/engine/exit_logic.py:830:                # 🩺 DOCTOR EXIT JUDGE
+option_bot/engine/exit_logic.py:832:                doctor_allow_exit = (
+option_bot/engine/exit_logic.py:854:                    if hybrid_decision == "HOLD":
+option_bot/engine/exit_logic.py:855:                        doctor_allow_exit = False
+option_bot/engine/exit_logic.py:867:                    doctor_allow_exit = False
+option_bot/engine/exit_logic.py:871:                        "🩺 DOCTOR: HOLD (SOFT SL)"
+option_bot/engine/exit_logic.py:877:                        hybrid="EXIT" if doctor_allow_exit else "HOLD",
+option_bot/engine/exit_logic.py:894:                if not doctor_allow_exit:
+option_bot/engine/exit_logic.py:900:                trade["entry_price"]
+option_bot/engine/exit_logic.py:904:                "EXIT",
+option_bot/engine/exit_logic.py:906:                f"ENTRY="
+option_bot/engine/exit_logic.py:907:                f"{trade['entry_price']} "
+option_bot/engine/exit_logic.py:908:                f"EXIT="
+option_bot/engine/exit_logic.py:928:                entry_price=
+option_bot/engine/exit_logic.py:929:                trade.get("entry_price"),
+option_bot/engine/exit_logic.py:966:                "exit_price":
+option_bot/engine/hybrid_exit_judge.py:1:class HybridExitJudge:
+option_bot/engine/hybrid_exit_judge.py:18:        # Emergency exit
+option_bot/engine/hybrid_exit_judge.py:22:                "🚨 HYBRID : THESIS DEAD -> EXIT"
+option_bot/engine/hybrid_exit_judge.py:24:            return "EXIT"
+option_bot/engine/hybrid_exit_judge.py:61:            return "HOLD"
+option_bot/engine/hybrid_exit_judge.py:63:        return "EXIT"
+option_bot/engine/labour_engine.py:13:        self.last_entry_time = 0
+option_bot/engine/labour_engine.py:26:                "🚫 ENTRY BLOCKED | NO_SIGNAL"
+option_bot/engine/labour_engine.py:36:                "🚫 ENTRY BLOCKED | POSITION_EXISTS"
+option_bot/engine/labour_engine.py:48:                    "🚫 ENTRY BLOCKED | RISK_LIMIT"
+option_bot/engine/labour_engine.py:57:            (time.time() - self.last_entry_time)
+option_bot/engine/labour_engine.py:63:                f"🚫 ENTRY BLOCKED | "
+option_bot/engine/labour_engine.py:115:            # TO EXIT LOGIC
+option_bot/engine/labour_engine.py:123:                self.last_entry_time = time.time()
+option_bot/engine/labour_engine.py:129:                    "ENTRY",
+option_bot/engine/labour_engine.py:130:                    f"🚀 {direction} ENTRY {symbol} @ {premium}"
+option_bot/engine/labour_engine.py:135:                    "🚫 ENTRY BLOCKED | "
+option_bot/engine/labour_engine.py:141:            self.log("ENGINE", f"❌ ENTRY ERROR {e}")
+option_bot/engine/chief_decision.py:21:        hold = votes.count("HOLD")
+option_bot/engine/chief_decision.py:22:        exit_ = votes.count("EXIT")
+option_bot/engine/chief_decision.py:23:        entry = votes.count("ENTRY")
+option_bot/engine/chief_decision.py:25:        if exit_ >= 2:
+option_bot/engine/chief_decision.py:26:            final = "EXIT"
+option_bot/engine/chief_decision.py:27:        elif entry >= 2:
+option_bot/engine/chief_decision.py:28:            final = "ENTRY"
+option_bot/engine/chief_decision.py:30:            final = "HOLD"
+option_bot/brain/brain_controller.py:447:            # AI ENTRY SAFETY FILTER
+option_bot/exit_engine/hybrid_exit_engine.py:3:class HybridExitEngine:
+option_bot/exit_engine/hybrid_exit_engine.py:5:    Doctor Exit Engine v2
+option_bot/exit_engine/hybrid_exit_engine.py:19:        entry_price,
+option_bot/exit_engine/hybrid_exit_engine.py:32:        pnl = current_price - entry_price
+option_bot/exit_engine/hybrid_exit_engine.py:34:            pnl = current_price - entry_price
+option_bot/exit_engine/hybrid_exit_engine.py:36:        mfe = self.max_price - entry_price
+option_bot/exit_engine/hybrid_exit_engine.py:37:        mae = self.min_price - entry_price
+option_bot/exit_engine/hybrid_exit_engine.py:40:            "exit": False,
+option_bot/exit_engine/hybrid_exit_engine.py:48:            decision["exit"] = True
+option_bot/exit_engine/hybrid_exit_engine.py:54:            decision["exit"] = True
+option_bot/exit_engine/hybrid_exit_engine.py:60:            decision["exit"] = True
+option_bot/exit_engine/hybrid_exit_engine.py:68:    print("Hybrid Exit Engine Ready")
+option_bot/tools/replay_stage5.py:34:            "entry_time": o["time"],
+option_bot/tools/replay_stage5.py:35:            "exit_time": c["time"],
+option_bot/tools/replay_stage5.py:36:            "entry_price": float(o["entry_price"]),
+option_bot/tools/replay_stage5.py:37:            "exit_price": float(c["exit_price"]),
+option_bot/tools/replay_stage5.py:49:        f"{t['entry_time']} -> {t['exit_time']} | "
+option_bot/tools/replay_stage5.py:51:        f"Entry={t['entry_price']} Exit={t['exit_price']} "
+option_bot/tools/replay_stage9.py:37:        "entry_time": o["time"],
+option_bot/tools/replay_stage9.py:38:        "exit_time": c["time"],
+option_bot/tools/replay_stage9.py:39:        "entry": float(o["entry_price"]),
+option_bot/tools/replay_stage9.py:40:        "exit": float(c["exit_price"]),
+option_bot/tools/replay_stage9.py:44:completed.sort(key=lambda x: x["entry_time"])
+option_bot/tools/replay_stage9.py:47:print("STAGE 9 - HYBRID EXIT DATASET")
+option_bot/tools/replay_stage8.py:54:    entry_time = o["time"][11:16]
+option_bot/tools/replay_stage8.py:55:    exit_time  = c["time"][11:16]
+option_bot/tools/replay_stage8.py:57:    s = time_index[entry_time]
+option_bot/tools/replay_stage8.py:58:    e = time_index[exit_time]
+option_bot/tools/replay_stage8.py:68:    print(f"  {entry_time} -> {exit_time}")
+option_bot/tools/replay_stage3.py:35:            "entry": o["time"],
+option_bot/tools/replay_stage3.py:36:            "exit": c["time"],
+option_bot/tools/replay_stage3.py:37:            "entry_price": float(o["entry_price"]),
+option_bot/tools/replay_stage3.py:38:            "exit_price": float(c["exit_price"]),
+option_bot/tools/replay_stage3.py:67:        f"  ENTRY : {t['entry']}\n"
+option_bot/tools/replay_stage3.py:68:        f"  EXIT  : {t['exit']}\n"
+option_bot/tools/replay_stage3.py:72:print("\nREADY FOR HYBRID EXIT SIMULATION")
+option_bot/tools/hybrid_replay.py:58:            t["entry_price"]
+option_bot/tools/replay_stage10.py:6:entry = None
+option_bot/tools/replay_stage10.py:12:        m = re.search(r'ENTRY REGISTERED (\S+) @ ([\d.]+)', line)
+option_bot/tools/replay_stage10.py:15:            entry = float(m.group(2))
+option_bot/tools/replay_stage10.py:28:                mfe = max(prices) - entry
+option_bot/tools/replay_stage10.py:29:                mae = min(prices) - entry
+option_bot/tools/replay_stage10.py:40:            entry = None
+option_bot/tools/replay_stage4.py:6:print("STAGE 4 - HYBRID EXIT ANALYSIS")
+option_bot/tools/replay_stage7.py:63:        f"  Entry {et} -> candle #{ei}\n"
+option_bot/tools/replay_stage7.py:64:        f"  Exit  {xt} -> candle #{xi}\n"
+option_bot/tools/replay_stage2.py:60:        f"ENTRY={o['entry_price']} "
+option_bot/tools/replay_stage2.py:61:        f"EXIT={c['exit_price']} "
+option_bot/tools/replay_stage2.py:65:print("\nREADY FOR HYBRID EXIT ENGINE")
+option_bot/ai_ml/ai_engine.py:158:                exit_price = float(row.get("exit_price", 0))
+option_bot/ai_ml/ai_engine.py:160:                if exit_price <= 0:
+option_bot/ai_ml/ai_engine.py:212:        # EXIT QUALITY ANALYSIS
+option_bot/ai_ml/ai_engine.py:224:                exit_price = float(row.get("exit_price", 0))
+option_bot/ai_ml/ai_engine.py:227:                if exit_price <= 0:
+option_bot/ai_ml/trade_analyzer.py:58:                print(f"EXIT : {reason}")
+option_bot/ai_ml/sl_observer.py:33:        entry_price=None,
+option_bot/ai_ml/sl_observer.py:59:            "entry_price": entry_price,
+option_bot/ai_ml/sl_observer.py:209:                    "EXIT LOOKS CORRECT"
+option_bot/ai_ml/sl_observer.py:227:                    "EXIT LOOKS CORRECT"
+option_bot/ai_ml/sl_observer.py:276:            "entry_price":
+option_bot/ai_ml/sl_observer.py:277:                self.active_sl["entry_price"],
+option_bot/risk_lab/power_guard.py:5:def power_exit_decision(
+option_bot/risk_lab/power_guard.py:14:        (exit_now: bool, exit_reason: str | None)
+option_bot/risk_lab/power_guard.py:36:    # ✅ HOLD POWER (NO EXIT)
+option_bot/risk_lab/profit_lock.py:5:        self.entry_price = None
+option_bot/risk_lab/profit_lock.py:9:    def on_entry(self, entry_price):
+option_bot/risk_lab/profit_lock.py:10:        self.entry_price = entry_price
+option_bot/risk_lab/profit_lock.py:12:        self.locked_price = entry_price
+option_bot/risk_lab/profit_lock.py:13:        self.log("LOCK", f"Entry set @ {entry_price}")
+option_bot/risk_lab/profit_lock.py:17:        if self.entry_price is None:
+option_bot/risk_lab/profit_lock.py:20:        profit = current_price - self.entry_price
+option_bot/risk_lab/profit_lock.py:28:            self.locked_price = self.entry_price
+option_bot/risk_lab/profit_lock.py:32:            self.locked_price = self.entry_price + (self.max_profit * 0.5)
+option_bot/risk_lab/profit_lock.py:34:        # 🔴 EXIT condition
+option_bot/risk_lab/profit_lock.py:36:            self.log("EXIT", f"Profit lock hit @ {current_price}")
+option_bot/risk_lab/profit_lock.py:37:            return "EXIT"
+option_bot/risk_lab/profit_lock.py:42:        self.entry_price = None
+option_bot/risk_lab/india_auto_sl.py:1:def should_exit_india_style(
+option_bot/risk_lab/india_auto_sl.py:3:    entry_candle,
+option_bot/risk_lab/india_auto_sl.py:10:        if current_candle["low"] < entry_candle["low"]:
+option_bot/risk_lab/india_auto_sl.py:14:        if current_candle["high"] > entry_candle["high"]:
+option_bot/risk_lab/india_auto_sl.py:26:        return True, "TIME_EXIT"
+option_bot/risk_lab/power_entry_guard.py:1:# option_bot/risk/power_entry_guard.py
+option_bot/risk_lab/power_entry_guard.py:2:# STEP-2 FINAL FIX : POWER ENTRY FILTER (PRE + ENTRY CANDLE)
+option_bot/risk_lab/power_entry_guard.py:3:# blocks POWER ignition BEFORE entry
+option_bot/risk_lab/power_entry_guard.py:7:def block_power_entry(window):
+option_bot/risk_lab/power_entry_guard.py:9:    True  -> BLOCK ENTRY
+option_bot/risk_lab/power_entry_guard.py:10:    False -> ALLOW ENTRY
+option_bot/risk_lab/power_entry_guard.py:71:    # ❌ RULE 5: ENTRY CANDLE ITSELF IS POWER
+option_bot/risk_lab/power_entry_guard.py:74:    entry_range = abs(last["high"] - last["low"])
+option_bot/risk_lab/power_entry_guard.py:75:    entry_body = abs(last["close"] - last["open"])
+option_bot/risk_lab/power_entry_guard.py:78:    if entry_range >= 55:
+option_bot/risk_lab/power_entry_guard.py:82:    if entry_range > 40 and entry_body < entry_range * 0.25:
+option_bot/risk_lab/auto_sl.py:3:# EXIT IS LOGGING-BOUND
+option_bot/risk_lab/auto_sl.py:68:# AUTO SL HANDLER (EXIT + COOLDOWN)
+option_bot/risk_lab/auto_sl.py:72:    Executes SL using executor.exit()
+option_bot/risk_lab/auto_sl.py:83:    print("🛑 AUTO SL HIT — EXITING POSITION")
+option_bot/risk_lab/auto_sl.py:85:    # 🔒 EXIT VIA EXECUTOR (LIVE / PAPER SAFE)
+option_bot/risk_lab/auto_sl.py:86:    executor.exit(
+option_bot/risk_lab/time_exit.py:6:def should_exit():
+option_bot/risk_lab/global_position_manager.py:32:        self.last_entry_time = time.time()
+option_bot/risk_lab/global_position_manager.py:34:        self.log("PM", f"🟢 ENTRY {position['engine']}")
+option_bot/risk_lab/global_position_manager.py:46:        move = ltp - self.position["entry"]
+option_bot/risk_lab/global_position_manager.py:50:            self._exit(ltp, "SL_HARD")
+option_bot/risk_lab/global_position_manager.py:58:        if time.time() - self.last_entry_time < 8:
+option_bot/risk_lab/global_position_manager.py:61:        if time.time() - self.last_entry_time > 300:
+option_bot/risk_lab/global_position_manager.py:62:            self._exit(ltp, "TIME_EXIT")
+option_bot/risk_lab/global_position_manager.py:66:            self._exit(ltp, "FLOW_REVERSAL")
+option_bot/risk_lab/global_position_manager.py:70:            self._exit(ltp, "FLOW_REVERSAL")
+option_bot/risk_lab/global_position_manager.py:80:            self._exit(ltp, "BIG_TARGET")
+option_bot/risk_lab/global_position_manager.py:93:            self._exit(ltp, "TRAIL")
+option_bot/risk_lab/global_position_manager.py:96:    def _exit(self, price, reason):
+option_bot/risk_lab/global_position_manager.py:100:        self.executor.exit(
+option_bot/risk_lab/global_position_manager.py:105:            exit_price=price,
+option_bot/risk_lab/global_position_manager.py:109:        pnl = price - pos["entry"]
+option_bot/risk_lab/global_position_manager.py:114:        self.log("EXIT", f"{pos['engine']} {reason} PNL={round(pnl,2)}")
+option_bot/risk_lab/global_position_manager.py:118:            f"EXIT | pnl={round(pnl,2)} | flow={shared_state.latest_flow} | reason={reason}"
+option_bot/risk_lab/global_position_manager.py:125:            "entry": pos["entry"],
+option_bot/risk_lab/global_position_manager.py:126:            "exit": price,
+option_bot/risk_lab/power_safe_mode.py:2:# POWER SAFE MODE — DISCIPLINED TREND HOLD
+option_bot/risk_lab/_OLD_auto_profit_exit.py:1:# option_bot/risk/auto_profit_exit.py
+option_bot/risk_lab/_OLD_auto_profit_exit.py:3:# INDIA STYLE AUTO PROFIT EXIT
+option_bot/risk_lab/_OLD_auto_profit_exit.py:9:def should_auto_profit_exit(candles, ce_premiums, pe_premiums):
+option_bot/risk_lab/position_state.py:33:def set_runtime_position(trade_id, symbol, side, qty, entry_price=None):
+option_bot/risk_lab/position_state.py:42:        "entry_price": entry_price,
+option_bot/risk_lab/position_state.py:69:    Call after manual or auto exit
+option_bot/risk_lab/confidence_guard.py:21:    Returns True if confidence is too low for entry

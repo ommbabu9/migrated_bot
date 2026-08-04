@@ -1,0 +1,318 @@
+option_bot/risk_lab/power_entry_guard.py:2:# STEP-2 FINAL FIX : POWER ENTRY FILTER (PRE + ENTRY CANDLE)
+option_bot/risk_lab/power_entry_guard.py:19:    ranges = []
+option_bot/risk_lab/power_entry_guard.py:27:        ranges.append(r)
+option_bot/risk_lab/power_entry_guard.py:37:    avg_range = sum(ranges) / 5
+option_bot/risk_lab/power_entry_guard.py:43:    if avg_range >= 55:
+option_bot/risk_lab/power_entry_guard.py:49:    if ranges[0] < 20 and ranges[1] < 20 and ranges[2] < 20:
+option_bot/risk_lab/power_entry_guard.py:50:        if ranges[-1] > ranges[2] * 1.8:
+option_bot/risk_lab/power_entry_guard.py:56:    if avg_range > 40 and avg_body < avg_range * 0.3:
+option_bot/risk_lab/power_entry_guard.py:60:    # ❌ RULE 4: DIRECTIONLESS CHOP
+option_bot/risk_lab/power_entry_guard.py:63:    for i in range(1, len(directions)):
+option_bot/risk_lab/power_entry_guard.py:74:    entry_range = abs(last["high"] - last["low"])
+option_bot/risk_lab/power_entry_guard.py:78:    if entry_range >= 55:
+option_bot/risk_lab/power_entry_guard.py:82:    if entry_range > 40 and entry_body < entry_range * 0.25:
+option_bot/risk_lab/daily_loss_lock.py:6:from option_bot.utils.market_time import is_market_open
+option_bot/risk_lab/daily_loss_lock.py:33:    # 🔒 Market closed → NEVER call broker
+option_bot/risk_lab/daily_loss_lock.py:34:    if not is_market_open():
+option_bot/risk_lab/global_position_manager.py:66:            self._exit(ltp, "FLOW_REVERSAL")
+option_bot/risk_lab/global_position_manager.py:70:            self._exit(ltp, "FLOW_REVERSAL")
+option_bot/risk_lab/cooldown.py:1:# option_bot/risk/cooldown.py
+option_bot/risk_lab/cooldown.py:2:# Cooldown after SL — No revenge trade (India style)
+option_bot/risk_lab/cooldown.py:6:# ⏸ cooldown duration (minutes)
+option_bot/risk_lab/cooldown.py:7:COOLDOWN_MINUTES = 15
+option_bot/risk_lab/cooldown.py:12:def start_cooldown():
+option_bot/risk_lab/cooldown.py:15:    print(f"⏸ COOLDOWN STARTED for {COOLDOWN_MINUTES} min")
+option_bot/risk_lab/cooldown.py:18:def is_in_cooldown():
+option_bot/risk_lab/cooldown.py:22:    if datetime.now() < _last_sl_time + timedelta(minutes=COOLDOWN_MINUTES):
+option_bot/risk_lab/cooldown.py:23:        remaining = (_last_sl_time + timedelta(minutes=COOLDOWN_MINUTES)) - datetime.now()
+option_bot/risk_lab/cooldown.py:24:        print(f"⏸ COOLDOWN ACTIVE — {remaining.seconds//60} min left")
+option_bot/risk_lab/power_confirm.py:9:    - Range expanding
+option_bot/risk_lab/power_confirm.py:30:    # range expansion
+option_bot/risk_lab/loss_shield.py:9:        self.cooldown = 0
+option_bot/risk_lab/loss_shield.py:16:            self.cooldown = 2
+option_bot/risk_lab/loss_shield.py:20:            self.cooldown = 0
+option_bot/risk_lab/loss_shield.py:26:        # ❌ cooldown active
+option_bot/risk_lab/loss_shield.py:27:        if self.cooldown > 0:
+option_bot/risk_lab/loss_shield.py:28:            self.cooldown -= 1
+option_bot/risk_lab/loss_shield.py:29:            self.log("SHIELD", f"⏳ Cooldown {self.cooldown}")
+option_bot/risk_lab/confidence_guard.py:7:    ranges = [abs(c["high"] - c["low"]) for c in window]
+option_bot/risk_lab/confidence_guard.py:9:    body_ratio = sum(bodies) / (sum(ranges) + 1e-6)
+option_bot/risk_lab/_OLD_auto_profit_exit.py:52:    # CONDITION 3 — Sideways Trap
+option_bot/risk_lab/_OLD_auto_profit_exit.py:54:    recent_range = max(c["high"] for c in candles[-3:]) - min(c["low"] for c in candles[-3:])
+option_bot/risk_lab/_OLD_auto_profit_exit.py:55:    if recent_range < 6:   # NIFTY dead zone
+option_bot/risk_lab/weak_valid_guard.py:2:# WEAK VALID GUARD — FILTER CHOP & FAKE MOVES
+option_bot/risk_lab/weak_valid_guard.py:23:    # ---------- 1️⃣ RANGE CHECK ----------
+option_bot/risk_lab/weak_valid_guard.py:24:    total_range = max(highs) - min(lows)
+option_bot/risk_lab/weak_valid_guard.py:25:    if total_range < 25:
+option_bot/risk_lab/weak_valid_guard.py:26:        return True   # too narrow → chop / no expansion
+option_bot/risk_lab/weak_valid_guard.py:30:    body_ratio = net_move / (total_range + 1e-6)
+option_bot/risk_lab/weak_valid_guard.py:36:    up_moves = sum(1 for i in range(1, len(closes)) if closes[i] > closes[i-1])
+option_bot/risk_lab/weak_valid_guard.py:37:    down_moves = sum(1 for i in range(1, len(closes)) if closes[i] < closes[i-1])
+option_bot/risk_lab/weak_valid_guard.py:39:    # market must show pressure in at least one direction
+option_bot/risk_lab/weak_valid_guard.py:43:    # ---------- 4️⃣ OVERLAP / CHOP ZONE ----------
+option_bot/risk_lab/weak_valid_guard.py:45:    for i in range(1, len(candles)):
+option_bot/risk_lab/weak_valid_guard.py:50:        return True   # overlapping candles → chop zone
+option_bot/risk_lab/weak_valid_guard.py:52:    # ---------- 5️⃣ FAKE BREAKOUT GUARD ----------
+option_bot/risk_lab/weak_valid_guard.py:54:    last_range = highs[-1] - lows[-1]
+option_bot/risk_lab/weak_valid_guard.py:57:    if last_range > 20 and last_body < last_range * 0.3:
+option_bot/risk_lab/weak_valid_guard.py:58:        return True   # rejection candle → fake move
+option_bot/risk_lab/power_safe_mode.py:2:# POWER SAFE MODE — DISCIPLINED TREND HOLD
+option_bot/risk_lab/power_safe_mode.py:22:    # Avg recent body (noise filter)
+option_bot/risk_lab/auto_sl.py:2:# INDIA STYLE AUTO SL — STRUCTURE + PREMIUM + CHOP + COOLDOWN
+option_bot/risk_lab/auto_sl.py:12:from option_bot.risk.cooldown import start_cooldown
+option_bot/risk_lab/auto_sl.py:56:    # 3️⃣ INDIA CHOP ZONE
+option_bot/risk_lab/auto_sl.py:63:    # 🔒 Minimum 2 confirmations
+option_bot/risk_lab/auto_sl.py:68:# AUTO SL HANDLER (EXIT + COOLDOWN)
+option_bot/risk_lab/auto_sl.py:97:    # ⏸ COOLDOWN START
+option_bot/risk_lab/auto_sl.py:98:    start_cooldown()
+option_bot/live_feed.py:2:# 🚀 FINAL LIVE FEED (STABLE + FILTERED)
+option_bot/live_feed.py:35:    # ---------------- PRICE FILTER ----------------
+option_bot/live_feed.py:45:            # 🔥 FILTER SAME PRICE
+option_bot/ai_ml/trade_analyzer.py:41:            print("❌ NO TRADES FOUND")
+option_bot/ai_ml/sl_observer.py:118:                result = "FAKE_SHAKEOUT"
+option_bot/ai_ml/sl_observer.py:126:                result = "REAL_REVERSAL"
+option_bot/ai_ml/sl_observer.py:136:                result = "FAKE_SHAKEOUT"
+option_bot/ai_ml/sl_observer.py:144:                result = "REAL_REVERSAL"
+option_bot/engine/labour_engine.py:32:        # COOLDOWN
+option_bot/engine/exit_logic.py:127:        # ❌ STOP LOSS WITH CONFIRMATION
+option_bot/archive/2026-05-09/sl_observer.py:86:                result = "FAKE_SHAKEOUT"
+option_bot/archive/2026-05-09/sl_observer.py:90:                result = "REAL_REVERSAL"
+option_bot/archive/2026-05-09/sl_observer.py:100:                result = "FAKE_SHAKEOUT"
+option_bot/archive/2026-05-09/sl_observer.py:104:                result = "REAL_REVERSAL"
+option_bot/live_combined_logger.py:75:                print("⏸ Waiting for market open...")
+option_bot/brain/brain_controller.py:3:# TREND + RANGE + FLOW ADAPTIVE
+option_bot/brain/brain_controller.py:15:        self.cooldown = 0
+option_bot/brain/brain_controller.py:23:        # COOLDOWN
+option_bot/brain/brain_controller.py:25:        if self.cooldown > 0:
+option_bot/brain/brain_controller.py:26:            self.cooldown -= 1
+option_bot/brain/brain_controller.py:54:        # TREND DETECTION
+option_bot/brain/brain_controller.py:59:        for i in range(1, len(self.close_history)):
+option_bot/brain/brain_controller.py:68:            trend = "UP"
+option_bot/brain/brain_controller.py:71:            trend = "DOWN"
+option_bot/brain/brain_controller.py:74:            trend = "RANGE"
+option_bot/brain/brain_controller.py:92:        # VOLATILITY
+option_bot/brain/brain_controller.py:94:        candle_range = candle["high"] - candle["low"]
+option_bot/brain/brain_controller.py:96:        if candle_range >= 18:
+option_bot/brain/brain_controller.py:97:            volatility = "HIGH"
+option_bot/brain/brain_controller.py:99:        elif candle_range <= 6:
+option_bot/brain/brain_controller.py:100:            volatility = "LOW"
+option_bot/brain/brain_controller.py:103:            volatility = "NORMAL"
+option_bot/brain/brain_controller.py:111:            f"trend={trend} "
+option_bot/brain/brain_controller.py:114:            f"vol={volatility}"
+option_bot/brain/brain_controller.py:118:        # BLOCK DEAD MARKET
+option_bot/brain/brain_controller.py:120:        if volatility == "LOW":
+option_bot/brain/brain_controller.py:126:        # 🚀 TREND CONTINUATION LOGIC
+option_bot/brain/brain_controller.py:131:            trend == "UP"
+option_bot/brain/brain_controller.py:141:            trend == "DOWN"
+option_bot/brain/brain_controller.py:150:        # 🔄 RANGE REVERSAL LOGIC
+option_bot/brain/brain_controller.py:153:        # LOW REVERSAL BUY
+option_bot/brain/brain_controller.py:155:            trend == "RANGE"
+option_bot/brain/brain_controller.py:162:        # HIGH REVERSAL SELL
+option_bot/brain/brain_controller.py:164:            trend == "RANGE"
+option_bot/brain/brain_controller.py:183:            self.cooldown = 2
+option_bot/brain/brain_controller.py:188:                f"{zone} {trend} | "
+option_bot/brain_lab/failed_move.py:8:    range_ = candle["high"] - candle["low"]
+option_bot/brain_lab/failed_move.py:10:    if range_ == 0:
+option_bot/brain_lab/failed_move.py:13:    strength = abs(body) / range_
+option_bot/brain_lab/brain_controller.py:8:        self.cooldown = 60  # 1 trade per minute max
+option_bot/brain_lab/brain_controller.py:15:        range_ = candle["high"] - candle["low"]
+option_bot/brain_lab/brain_controller.py:17:        if range_ == 0:
+option_bot/brain_lab/brain_controller.py:20:        strength = abs(body) / range_
+option_bot/brain_lab/brain_controller.py:25:        # cooldown
+option_bot/brain_lab/brain_controller.py:26:        if now - self.last_trade_time < self.cooldown:
+option_bot/brain_lab/master_mode.py:9:            return "NO_TRADE"
+option_bot/brain_lab/master_mode.py:18:        if mode == "NO_TRADE":
+option_bot/brain_lab/master_mode.py:29:        if mode == "NO_TRADE":
+option_bot/brain_lab/exp_brain.py:13:    range_ = candle["high"] - candle["low"]
+option_bot/brain_lab/exp_brain.py:14:    if range_ == 0:
+option_bot/brain_lab/exp_brain.py:16:    return body / range_
+option_bot/brain_lab/exp_brain.py:31:    # 🔥 AI FILTER (LIGHT)
+option_bot/brain_lab/exp_brain.py:35:    # 🔥 avoid dead flow
+option_bot/brain_lab/exp_brain.py:41:    # 🔥 spike filter
+option_bot/brain_lab/tick_price_action.py:25:            "state": "FAKE_MOVE",
+option_bot/brain_lab/premium_pressure.py:15:    ce_trend = ce_prices[-1] - ce_prices[0]
+option_bot/brain_lab/premium_pressure.py:16:    pe_trend = pe_prices[-1] - pe_prices[0]
+option_bot/brain_lab/premium_pressure.py:19:    if ce_trend > abs(pe_trend) * 1.2 and ce_trend > 0:
+option_bot/brain_lab/premium_pressure.py:22:    if pe_trend > abs(ce_trend) * 1.2 and pe_trend > 0:
+option_bot/brain_lab/simple_brain.py:8:    # 🔥 STRONG TREND
+option_bot/brain_lab/main_brain.py:13:    range_ = candle["high"] - candle["low"]
+option_bot/brain_lab/main_brain.py:14:    if range_ == 0:
+option_bot/brain_lab/main_brain.py:16:    return body / range_
+option_bot/brain_lab/main_brain.py:39:    # 🔥 relaxed spike filter
+option_bot/brain_lab/main_brain.py:58:    # STEP 2 → confirmation entry
+option_bot/brain_lab/stable_brain.py:14:    range_ = candle["high"] - candle["low"]
+option_bot/brain_lab/stable_brain.py:15:    if range_ == 0:
+option_bot/brain_lab/stable_brain.py:17:    return body / range_
+option_bot/brain_lab/stable_brain.py:37:    # 🔥 SPIKE FILTER
+option_bot/brain_lab/stable_brain.py:45:    # UP FAIL → wait confirmation
+option_bot/brain_lab/stable_brain.py:50:    # DOWN FAIL → wait confirmation
+option_bot/brain_lab/stable_brain.py:56:    # STEP 2 → confirmation entry
+option_bot/brain_lab/auto_brain.py:20:    range_ = candle["high"] - candle["low"]
+option_bot/brain_lab/auto_brain.py:21:    if range_ == 0:
+option_bot/brain_lab/auto_brain.py:23:    return body / range_
+option_bot/brain_lab/confidence_engine.py:18:    if pa_state in ("TREND", "BREAKOUT"):
+option_bot/brain_lab/brain_executor_link.py:14:        print("⚠️ NO TRADE")
+option_bot/brain_lab/price_action.py:7:            "range": 0
+option_bot/brain_lab/price_action.py:25:        "range": rng
+option_bot/main.py:14:# MARKET TIME CHECK
+option_bot/main.py:16:def is_market_open():
+option_bot/main.py:20:    market_start = dt_time(9, 15)
+option_bot/main.py:21:    market_end = dt_time(15, 30)
+option_bot/main.py:23:    return market_start <= now <= market_end
+option_bot/main.py:108:    # MARKET CLOSED SAFETY
+option_bot/main.py:110:    if not is_market_open():
+option_bot/main.py:111:        log("SYSTEM", "⏸ MARKET CLOSED")
+option_bot/main.py:136:    # INVALID FLAT CANDLE FILTER
+option_bot/main.py:144:        log("FILTER", "❌ FLAT INVALID CANDLE")
+option_bot/main.py:148:    # INVALID PRICE FILTER
+option_bot/main.py:151:        log("FILTER", f"❌ INVALID PRICE {price}")
+option_bot/engine_lab/labour_engine.py:9:COOLDOWN = 40        # wait before next trade
+option_bot/engine_lab/labour_engine.py:34:        # ❌ cooldown
+option_bot/engine_lab/labour_engine.py:35:        if time.time() - self.last_entry_time < COOLDOWN:
+option_bot/engine_lab/afternoon_energy_engine.py:10:RANGE_START = dtime(13, 0)
+option_bot/engine_lab/afternoon_energy_engine.py:11:RANGE_END   = dtime(13, 30)
+option_bot/engine_lab/afternoon_energy_engine.py:34:        self.range_high = None
+option_bot/engine_lab/afternoon_energy_engine.py:35:        self.range_low = None
+option_bot/engine_lab/afternoon_energy_engine.py:36:        self.range_locked = False
+option_bot/engine_lab/afternoon_energy_engine.py:56:        # RANGE BUILD
+option_bot/engine_lab/afternoon_energy_engine.py:57:        if RANGE_START <= t <= RANGE_END:
+option_bot/engine_lab/afternoon_energy_engine.py:58:            highs = [c["high"] for c in self.candles if RANGE_START <= c["time"].time() <= RANGE_END]
+option_bot/engine_lab/afternoon_energy_engine.py:59:            lows  = [c["low"] for c in self.candles if RANGE_START <= c["time"].time() <= RANGE_END]
+option_bot/engine_lab/afternoon_energy_engine.py:62:                self.range_high = max(highs)
+option_bot/engine_lab/afternoon_energy_engine.py:63:                self.range_low  = min(lows)
+option_bot/engine_lab/afternoon_energy_engine.py:65:        # RANGE LOCK
+option_bot/engine_lab/afternoon_energy_engine.py:66:        if t > RANGE_END and not self.range_locked:
+option_bot/engine_lab/afternoon_energy_engine.py:67:            if self.range_high is not None and self.range_low is not None:
+option_bot/engine_lab/afternoon_energy_engine.py:68:                self.range_locked = True
+option_bot/engine_lab/afternoon_energy_engine.py:69:                self.log("AFTERNOON", f"🔒 Range Locked | H:{self.range_high} L:{self.range_low}")
+option_bot/engine_lab/afternoon_energy_engine.py:81:        if not self.range_locked:
+option_bot/engine_lab/afternoon_energy_engine.py:98:        if high > self.range_high:
+option_bot/engine_lab/afternoon_energy_engine.py:100:            self.sweep_level = self.range_high
+option_bot/engine_lab/afternoon_energy_engine.py:104:        elif low < self.range_low:
+option_bot/engine_lab/afternoon_energy_engine.py:106:            self.sweep_level = self.range_low
+option_bot/engine_lab/afternoon_energy_engine.py:135:        # RISK FILTER
+option_bot/engine_lab/afternoon_energy_engine.py:137:            self.log("AFTERNOON", f"⛔ SL too big ({round(sl_points,2)}) — Skip")
+option_bot/engine_lab/wait_engine.py:3:# 11:00–13:30 | NO TRADES | OPTIONAL HEARTBEAT
+option_bot/engine_lab/wait_engine.py:32:        # Optional: log once per hour (to avoid spam)
+option_bot/engine_lab/big_player_trap_engine.py:12:RANGE_START = dtime(9, 30)
+option_bot/engine_lab/big_player_trap_engine.py:13:RANGE_END   = dtime(10, 0)
+option_bot/engine_lab/big_player_trap_engine.py:35:        self.range_high = None
+option_bot/engine_lab/big_player_trap_engine.py:36:        self.range_low = None
+option_bot/engine_lab/big_player_trap_engine.py:37:        self.range_locked = False
+option_bot/engine_lab/big_player_trap_engine.py:52:        # NOISE FILTER
+option_bot/engine_lab/big_player_trap_engine.py:56:        # ENTRY COOLDOWN
+option_bot/engine_lab/big_player_trap_engine.py:70:        # BUILD RANGE
+option_bot/engine_lab/big_player_trap_engine.py:71:        if RANGE_START <= t <= RANGE_END:
+option_bot/engine_lab/big_player_trap_engine.py:72:            highs = [c["high"] for c in self.candles if RANGE_START <= c["time"].time() <= RANGE_END]
+option_bot/engine_lab/big_player_trap_engine.py:73:            lows  = [c["low"] for c in self.candles if RANGE_START <= c["time"].time() <= RANGE_END]
+option_bot/engine_lab/big_player_trap_engine.py:76:                self.range_high = max(highs)
+option_bot/engine_lab/big_player_trap_engine.py:77:                self.range_low  = min(lows)
+option_bot/engine_lab/big_player_trap_engine.py:79:        # LOCK RANGE
+option_bot/engine_lab/big_player_trap_engine.py:80:        if t > RANGE_END and not self.range_locked:
+option_bot/engine_lab/big_player_trap_engine.py:81:            if self.range_high and self.range_low:
+option_bot/engine_lab/big_player_trap_engine.py:82:                self.range_locked = True
+option_bot/engine_lab/big_player_trap_engine.py:83:                self.log("BIG", f"🔒 Range Locked | H:{self.range_high} L:{self.range_low}")
+option_bot/engine_lab/big_player_trap_engine.py:94:        if not self.range_locked:
+option_bot/engine_lab/big_player_trap_engine.py:111:        if high > self.range_high and self.sweep_side is None:
+option_bot/engine_lab/big_player_trap_engine.py:113:            self.sweep_level = self.range_high
+option_bot/engine_lab/big_player_trap_engine.py:118:        elif low < self.range_low and self.sweep_side is None:
+option_bot/engine_lab/big_player_trap_engine.py:120:            self.sweep_level = self.range_low
+option_bot/engine_lab/big_player_trap_engine.py:133:        allowed, reason, market_state, confidence = soul_check(self.candles)
+option_bot/engine_lab/morning_gold_engine.py:3:from option_bot.runtime.market_bias import get_market_state
+option_bot/engine_lab/morning_gold_engine.py:47:        # 🔥 NOISE FILTER
+option_bot/engine_lab/morning_gold_engine.py:51:        # 🔥 ENTRY COOLDOWN
+option_bot/engine_lab/morning_gold_engine.py:106:        open_range = o_high - o_low
+option_bot/engine_lab/morning_gold_engine.py:109:        sl_points = max(15, int(open_range * 0.35))
+option_bot/engine_lab/morning_gold_engine.py:112:        # Range filter
+option_bot/engine_lab/morning_gold_engine.py:113:        if open_range < 65 or open_range > 130:
+option_bot/engine_lab/morning_gold_engine.py:128:        # Failure confirmation
+option_bot/engine_lab/morning_gold_engine.py:141:            market_state = get_market_state(self.candles)
+option_bot/engine_lab/morning_gold_engine.py:143:            confidence = get_confidence(market_state, wave)
+option_bot/engine_lab/morning_gold_engine.py:146:                "market_state": market_state,
+option_bot/engine_lab/_verify_afternoon_engine.py:37:        # Backtest showed afternoon works when morning = TREND or FAILED_MOVE
+option_bot/engine_lab/afternoon_continuation_engine.py:16:RANGE_START   = dtime(13, 0)
+option_bot/engine_lab/afternoon_continuation_engine.py:17:RANGE_END     = dtime(13, 30)
+option_bot/engine_lab/afternoon_continuation_engine.py:41:        self.range_high = None
+option_bot/engine_lab/afternoon_continuation_engine.py:42:        self.range_low = None
+option_bot/engine_lab/afternoon_continuation_engine.py:43:        self.range_locked = False
+option_bot/engine_lab/afternoon_continuation_engine.py:56:        # ================= RANGE CAPTURE =================
+option_bot/engine_lab/afternoon_continuation_engine.py:57:        if RANGE_START <= t <= RANGE_END:
+option_bot/engine_lab/afternoon_continuation_engine.py:61:                if RANGE_START <= c["time"].time() <= RANGE_END
+option_bot/engine_lab/afternoon_continuation_engine.py:66:                if RANGE_START <= c["time"].time() <= RANGE_END
+option_bot/engine_lab/afternoon_continuation_engine.py:70:                self.range_high = max(highs)
+option_bot/engine_lab/afternoon_continuation_engine.py:71:                self.range_low  = min(lows)
+option_bot/engine_lab/afternoon_continuation_engine.py:73:        # ================= LOCK RANGE =================
+option_bot/engine_lab/afternoon_continuation_engine.py:74:        if t > RANGE_END and not self.range_locked:
+option_bot/engine_lab/afternoon_continuation_engine.py:75:            if self.range_high is not None and self.range_low is not None:
+option_bot/engine_lab/afternoon_continuation_engine.py:76:                self.range_locked = True
+option_bot/engine_lab/afternoon_continuation_engine.py:79:                    f"🔒 Range Locked | H:{self.range_high} L:{self.range_low}"
+option_bot/engine_lab/afternoon_continuation_engine.py:96:        if not self.range_locked:
+option_bot/engine_lab/afternoon_continuation_engine.py:108:        # -------- CLOSE CONFIRMATION BREAKOUT --------
+option_bot/engine_lab/afternoon_continuation_engine.py:109:        if candle["close"] > self.range_high:
+option_bot/engine_lab/afternoon_continuation_engine.py:112:        elif candle["close"] < self.range_low:
+option_bot/utils/market_time.py:1:# utils/market_time.py
+option_bot/utils/market_time.py:8:def is_market_open():
+option_bot/utils/market_time.py:10:    NSE (Cash + NFO) market hours
+option_bot/utils/footprint_logger.py:2:# FULL MARKET FOOTPRINT LOGGER (Research Version)
+option_bot/utils/footprint_logger.py:12:FILE = "/home/ubuntu/gdrive/bot_logs/market_footprint.csv"
+option_bot/utils/market_guard.py:6:def is_market_open():
+option_bot/execution/position_sync.py:14:from option_bot.utils.market_time import is_market_open
+option_bot/execution/position_sync.py:23:    SAFE: Market closed → NO API CALL
+option_bot/execution/position_sync.py:26:    # 🔒 HARD RULE: Market closed = NO broker call
+option_bot/execution/position_sync.py:27:    if not is_market_open():
+option_bot/execution/position_sync.py:34:        print("⚠️ Broker API error — skipping position fetch")
+option_bot/execution/position_sync.py:61:    Will NOT crash if market closed or API down
+option_bot/execution/paper_failed_move_945.py:3:# RANGE 65–130 | RR 10/10
+option_bot/execution/paper_failed_move_945.py:15:MIN_RANGE = 65
+option_bot/execution/paper_failed_move_945.py:16:MAX_RANGE = 130
+option_bot/execution/paper_failed_move_945.py:41:    print(f"RANGE : {round(rng,1)} pts")
+option_bot/execution/paper_failed_move_945.py:43:    if not (MIN_RANGE <= rng <= MAX_RANGE):
+option_bot/execution/paper_failed_move_945.py:44:        print("❌ RANGE FILTER FAILED — NO TRADE")
+option_bot/execution/paper_failed_move_945.py:59:        print("❌ No breakout — NO TRADE")
+option_bot/execution/paper_failed_move_945.py:75:        print("❌ Breakout held — NO TRADE")
+option_bot/execution/live_executor.py:5:from option_bot.utils.market_time import is_market_open
+option_bot/execution/live_executor.py:16:        if not is_market_open():
+option_bot/execution/live_executor.py:17:            print("🔒 Market closed — order blocked")
+option_bot/execution/live_executor.py:34:                order_type=self.kite.ORDER_TYPE_MARKET
+option_bot/execution/live_executor.py:64:                order_type=self.kite.ORDER_TYPE_MARKET
+option_bot/runtime/wave_detector.py:18:    range_size = max(highs) - min(lows)
+option_bot/runtime/wave_detector.py:20:    if abs(move) > 40 and range_size > 60:
+option_bot/runtime/paper_watch_failed_move.py:2:# PAPER WATCH LOOP — FAILED MOVE (NO TRADE)
+option_bot/runtime/paper_watch_failed_move.py:9:from option_bot.utils.market_time import is_market_open
+option_bot/runtime/paper_watch_failed_move.py:29:# TEMP PAPER LTP (FAKE)
+option_bot/runtime/paper_watch_failed_move.py:61:        if not is_market_open():
+option_bot/runtime/paper_watch_failed_move.py:62:            log("⏸ Market closed — sleeping")
+option_bot/runtime/paper_watch_failed_move.py:69:        # 9:15–9:45 → BUILD OPENING RANGE
+option_bot/runtime/paper_watch_failed_move.py:74:                log("📐 Building Opening Range started")
+option_bot/runtime/paper_watch_failed_move.py:100:                    log("🔥 FAILED MOVE CONFIRMED (UP → BACK INSIDE RANGE)")
+option_bot/runtime/paper_watch_failed_move.py:105:                    log("🔥 FAILED MOVE CONFIRMED (DOWN → BACK INSIDE RANGE)")
+option_bot/runtime/heartbeat.py:6:from option_bot.utils.market_time import is_market_open
+option_bot/runtime/heartbeat.py:16:        return "OPENING_RANGE"
+option_bot/runtime/heartbeat.py:34:        f"Market={'OPEN' if is_market_open() else 'CLOSED'} | "
+option_bot/runtime/market_bias.py:1:# option_bot/runtime/market_bias.py
+option_bot/runtime/market_bias.py:3:def get_market_state(candles):
+option_bot/runtime/market_bias.py:5:    Simple market state detection
+option_bot/runtime/market_bias.py:10:        return "SIDEWAYS"
+option_bot/runtime/market_bias.py:15:    range_size = max(highs) - min(lows)
+option_bot/runtime/market_bias.py:18:    if range_size > 80:
+option_bot/runtime/market_bias.py:21:    # 🔥 TRENDING (moderate move)
+option_bot/runtime/market_bias.py:22:    elif range_size > 40:
+option_bot/runtime/market_bias.py:23:        return "TRENDING"
+option_bot/runtime/market_bias.py:25:    # ❌ SIDEWAYS
+option_bot/runtime/market_bias.py:27:        return "SIDEWAYS"
+option_bot/runtime/phase_detector.py:14:    range_size = max(highs) - min(lows)
+option_bot/runtime/phase_detector.py:17:    if range_size < 5:
+option_bot/runtime/phase_detector.py:20:    # ---------------- TREND ----------------
+option_bot/runtime/phase_detector.py:27:        return "TREND_UP"
+option_bot/runtime/phase_detector.py:30:        return "TREND_DOWN"
+option_bot/runtime/phase_detector.py:32:    # ---------------- CHOP ----------------
+option_bot/runtime/phase_detector.py:33:    return "CHOP"
+option_bot/runtime/confidence_engine.py:3:def get_confidence(market_state, wave):
+option_bot/runtime/confidence_engine.py:10:    # Market contribution
+option_bot/runtime/confidence_engine.py:11:    if market_state == "TRENDING":
+option_bot/runtime/confidence_engine.py:13:    elif market_state == "EXPLOSIVE":
+option_bot/selection/option_selector.py:6:from option_bot.utils.market_time import is_market_open
+option_bot/selection/option_selector.py:10:# 🔥 SAFE RANGE (IMPORTANT)
+option_bot/selection/option_selector.py:47:    if not is_market_open():
+option_bot/selection/option_selector.py:48:        raise Exception("⏸ Market closed")
+option_bot/selection/option_selector.py:100:    # 🔥 FILTER
