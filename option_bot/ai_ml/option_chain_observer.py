@@ -210,7 +210,8 @@ class OptionChainObserver:
                 "pe_volume": pe_data.get("volume", 0)
             })
 
-        analysis = self.analyzer.analyze(rows)
+        analysis = self.analyzer.analyze(rows, spot=spot)
+        print("[TACTICAL_DEBUG] LIVE_SPOT={} TACTICAL_SUPPORT={} TACTICAL_RESISTANCE={} DIST_S={} DIST_R={}".format(spot, analysis.get("tactical_support"), analysis.get("tactical_resistance"), analysis.get("dist_to_support"), analysis.get("dist_to_resistance")))
 
         # SAVE FULL OPTION CHAIN SNAPSHOT (1-minute)
         try:

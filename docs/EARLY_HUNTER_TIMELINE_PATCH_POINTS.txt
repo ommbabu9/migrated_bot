@@ -1,0 +1,27 @@
+option_bot/brain/brain_controller.py:536:        # CONF_PIPELINE moved after OC_V4 (Commit-1B.3C)
+option_bot/brain/brain_controller.py:707:                f"🎯 EARLY BOTTOM PROBE -> CE | "
+option_bot/brain/brain_controller.py:722:                f"🎯 EARLY TOP PROBE -> PE | "
+option_bot/brain/brain_controller.py:895:                    f"⚡ EARLY STAMP CREATED | {signal} | "
+option_bot/brain/brain_controller.py:939:                            f"⚡ OC GATE OPEN FOR EARLY | {signal} | "
+option_bot/brain/brain_controller.py:963:                "CONF_PIPELINE",
+option_bot/brain/brain_controller.py:1043:                    f"🧠 STORY WARNING | "
+option_bot/brain/brain_controller.py:1099:                    f"⚠️ DNA WARNING | "
+option_bot/brain/brain_controller.py:1199:                f"GATE_CHECK mode={market_mode} conf={final_confidence} signal={signal} vol={volatility}"
+option_bot/brain/brain_controller.py:1203:            # AI QUALITY GATE
+option_bot/brain/brain_controller.py:1251:                        f"🚫 AI QUALITY GATE | BALANCED raw={confidence}% final={final_confidence}%"
+option_bot/brain/brain_controller.py:1293:                "MARKET_CONTEXT",
+option_bot/brain/brain_controller.py:1306:                "FORENSIC_ENTRY",
+option_bot/brain/brain_controller.py:1322:                f"🎯 SIGNAL {signal} | "
+option_bot/engine/exit_logic.py:584:                f"EXIT="
+option_bot/engine/exit_logic.py:650:                f"EXIT={live_premium} "
+option_bot/engine/exit_logic.py:678:        # ⚖️ EARLY HUNTER BREAK-EVEN
+option_bot/engine/exit_logic.py:697:                    f"⚖️ BREAK-EVEN | SL={trade['sl']:.2f}"
+option_bot/engine/exit_logic.py:701:        # 🍦 CONE TRAILING
+option_bot/engine/exit_logic.py:745:                    f"🏃 RUNNER TRAIL | "
+option_bot/engine/exit_logic.py:781:                    f"🍦 CONE TRAIL | "
+option_bot/engine/exit_logic.py:841:                            f"🧪 FIRST_3MIN_FAIL_EXIT "
+option_bot/engine/exit_logic.py:846:                            f"| EXIT="
+option_bot/engine/exit_logic.py:1237:                # 🚨 THESIS DEAD EXIT
+option_bot/engine/exit_logic.py:1272:                        f"🚨 THESIS DEAD EXIT "
+option_bot/engine/exit_logic.py:1527:                f"EXIT="
+option_bot/risk/global_position_manager.py:49:            f"🟢 ENTRY REGISTERED {symbol} @ {price}"

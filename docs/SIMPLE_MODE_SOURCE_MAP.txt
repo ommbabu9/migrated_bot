@@ -1,0 +1,46 @@
+option_bot/brain/brain_controller.py:663:        early_ce_trigger = (
+option_bot/brain/brain_controller.py:682:        early_pe_trigger = (
+option_bot/brain/brain_controller.py:701:        if early_ce_trigger:
+option_bot/brain/brain_controller.py:702:            signal = "CE"
+option_bot/brain/brain_controller.py:716:        elif early_pe_trigger:
+option_bot/brain/brain_controller.py:717:            signal = "PE"
+option_bot/brain/brain_controller.py:743:            signal = "CE"
+option_bot/brain/brain_controller.py:753:            signal = "PE"
+option_bot/brain/brain_controller.py:766:            signal = "CE"
+option_bot/brain/brain_controller.py:775:            signal = "PE"
+option_bot/brain/brain_controller.py:784:            f"EARLY_CE={early_ce_trigger} | "
+option_bot/brain/brain_controller.py:785:            f"EARLY_PE={early_pe_trigger} | "
+option_bot/brain/brain_controller.py:890:            early_entry_qualified = scout_entry
+option_bot/brain/brain_controller.py:892:            if early_entry_qualified:
+option_bot/brain/brain_controller.py:1055:                and not early_entry_qualified
+option_bot/brain/brain_controller.py:1117:                    early_entry_qualified
+option_bot/brain/brain_controller.py:1139:                    and not early_entry_qualified
+option_bot/brain/brain_controller.py:1186:                and not early_entry_qualified
+option_bot/brain/brain_controller.py:1213:                and not early_entry_qualified
+option_bot/brain/brain_controller.py:1329:            return {
+option_bot/brain/brain_controller.py:1338:                "early_entry": bool(early_entry_qualified),
+option_bot/brain/brain_controller.py:1339:                "entry_origin": (
+option_bot/brain/brain_controller.py:1341:                    if early_entry_qualified
+option_bot/engine/exit_logic.py:83:            "early_entry": bool(
+option_bot/engine/exit_logic.py:84:                trade.get("early_entry", False)
+option_bot/engine/exit_logic.py:87:            "entry_origin": trade.get(
+option_bot/engine/exit_logic.py:88:                "entry_origin",
+option_bot/engine/exit_logic.py:485:        if trade.get("early_entry", False):
+option_bot/engine/exit_logic.py:533:                trade.get("early_entry", False)
+option_bot/engine/exit_logic.py:567:                trade.get("early_entry", False)
+option_bot/engine/exit_logic.py:608:                return {
+option_bot/engine/exit_logic.py:628:            not trade.get("early_entry", False)
+option_bot/engine/exit_logic.py:672:            return {
+option_bot/engine/exit_logic.py:678:        # ⚖️ EARLY HUNTER BREAK-EVEN
+option_bot/engine/exit_logic.py:687:            trade.get("early_entry", False)
+option_bot/engine/exit_logic.py:697:                    f"⚖️ BREAK-EVEN | SL={trade['sl']:.2f}"
+option_bot/engine/exit_logic.py:701:        # 🍦 CONE TRAILING
+option_bot/engine/exit_logic.py:713:            trade.get("early_entry", False)
+option_bot/engine/exit_logic.py:745:                    f"🏃 RUNNER TRAIL | "
+option_bot/engine/exit_logic.py:781:                    f"🍦 CONE TRAIL | "
+option_bot/engine/exit_logic.py:841:                            f"🧪 FIRST_3MIN_FAIL_EXIT "
+option_bot/engine/exit_logic.py:869:                        return {
+option_bot/engine/exit_logic.py:947:                return {
+option_bot/engine/exit_logic.py:1237:                # 🚨 THESIS DEAD EXIT
+option_bot/engine/exit_logic.py:1272:                        f"🚨 THESIS DEAD EXIT "
+option_bot/engine/exit_logic.py:1596:            return {

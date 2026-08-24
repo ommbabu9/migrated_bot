@@ -16,7 +16,7 @@ class PaperExecutor:
     # -------------------------------------------------
     # ENTRY
     # -------------------------------------------------
-    def place(self, symbol, side, qty, price=0.0, tag=None):
+    def place(self, symbol, side, qty, price=0.0, tag=None, trade_time=None):
 
         trade_id = str(uuid.uuid4())
         order_id = f"PAPER-{trade_id[:8]}"
@@ -37,7 +37,7 @@ class PaperExecutor:
             symbol=symbol,
             side=side,
             qty=qty,
-            price=price
+            price=price,
         )
 
         return {

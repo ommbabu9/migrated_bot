@@ -1,0 +1,615 @@
+option_bot/structure/liquidity_memory.py:2:Liquidity Memory V2
+option_bot/structure/liquidity_memory.py:4:Keeps confirmed liquidity sweeps alive for a few candles so the
+option_bot/structure/liquidity_memory.py:8:class LiquidityMemory:
+option_bot/structure/structure_classifier.py:2:Dow Theory Structure Classifier
+option_bot/structure/structure_classifier.py:3:Converts confirmed swings into HH / HL / LH / LL
+option_bot/structure/structure_classifier.py:7:class StructureClassifier:
+option_bot/structure/structure_classifier.py:13:                "structure": "UNKNOWN",
+option_bot/structure/structure_classifier.py:46:        # Trend is provided by StructureBuilder.
+option_bot/structure/structure_classifier.py:57:            "structure": "-".join(labels),
+option_bot/structure/structure_engine.py:1:from option_bot.structure.swing_detector import SwingDetector
+option_bot/structure/structure_engine.py:2:from option_bot.structure.structure_builder import StructureBuilder
+option_bot/structure/structure_engine.py:3:from option_bot.structure.structure_classifier import StructureClassifier
+option_bot/structure/structure_engine.py:4:from option_bot.structure.bos_detector import BOSDetector
+option_bot/structure/structure_engine.py:5:from option_bot.structure.choch_detector import CHOCHDetector
+option_bot/structure/structure_engine.py:6:from option_bot.structure.liquidity_detector import LiquidityDetector
+option_bot/structure/structure_engine.py:7:from option_bot.structure.structure_state import StructureState
+option_bot/structure/structure_engine.py:8:from option_bot.structure.liquidity_memory import LiquidityMemory
+option_bot/structure/structure_engine.py:9:from option_bot.structure.liquidity_map import LiquidityMap
+option_bot/structure/structure_engine.py:10:from option_bot.structure.order_block_engine import OrderBlockEngine
+option_bot/structure/structure_engine.py:11:from option_bot.structure.market_intent_engine import MarketIntentEngine
+option_bot/structure/structure_engine.py:14:class StructureEngine:
+option_bot/structure/structure_engine.py:20:        self.builder = StructureBuilder()
+option_bot/structure/structure_engine.py:21:        self.classifier = StructureClassifier()
+option_bot/structure/structure_engine.py:22:        self.bos = BOSDetector()
+option_bot/structure/structure_engine.py:23:        self.choch = CHOCHDetector()
+option_bot/structure/structure_engine.py:24:        self.liquidity = LiquidityDetector()
+option_bot/structure/structure_engine.py:25:        self.liquidity_memory = LiquidityMemory()
+option_bot/structure/structure_engine.py:26:        self.liquidity_map = LiquidityMap()
+option_bot/structure/structure_engine.py:30:        self.state = StructureState()
+option_bot/structure/structure_engine.py:33:        self.liquidity_memory.update()
+option_bot/structure/structure_engine.py:41:        # Builder is the single source of truth for trend/structure.
+option_bot/structure/structure_engine.py:43:        classified["structure"] = built["structure"]
+option_bot/structure/structure_engine.py:45:        bos = self.bos.detect(
+option_bot/structure/structure_engine.py:52:        choch = self.choch.detect(
+option_bot/structure/structure_engine.py:59:        liquidity = self.liquidity.detect(
+option_bot/structure/structure_engine.py:69:            bos=bos["bos"],
+option_bot/structure/structure_engine.py:70:            bos_direction=bos["direction"],
+option_bot/structure/structure_engine.py:71:            choch=choch["choch"],
+option_bot/structure/structure_engine.py:72:            choch_direction=choch["direction"],
+option_bot/structure/structure_engine.py:73:            liquidity=liquidity["liquidity"],
+option_bot/structure/structure_engine.py:74:            liquidity_side=liquidity["side"],
+option_bot/structure/structure_engine.py:78:        if liquidity["liquidity"]:
+option_bot/structure/structure_engine.py:79:            self.liquidity_memory.remember({
+option_bot/structure/structure_engine.py:81:                "side": liquidity["side"],
+option_bot/structure/structure_engine.py:82:                "level": liquidity["level"],
+option_bot/structure/structure_engine.py:83:                "direction": liquidity["direction"],
+option_bot/structure/structure_engine.py:89:        self.state.latest_liquidity_event = self.liquidity_memory.latest()
+option_bot/structure/structure_engine.py:92:        self.state.structure = classified["structure"]
+option_bot/structure/structure_engine.py:97:        # Liquidity Map V1 (Observation Only)
+option_bot/structure/structure_engine.py:99:            self.liquidity_map.add_above(
+option_bot/structure/structure_engine.py:106:            self.liquidity_map.add_below(
+option_bot/structure/structure_engine.py:112:        self.state.bos = bos["bos"]
+option_bot/structure/structure_engine.py:113:        self.state.bos_direction = bos["direction"]
+option_bot/structure/structure_engine.py:115:        self.state.choch = choch["choch"]
+option_bot/structure/structure_engine.py:116:        self.state.choch_direction = choch["direction"]
+option_bot/structure/structure_engine.py:118:        self.state.liquidity = liquidity["liquidity"]
+option_bot/structure/structure_engine.py:119:        self.state.liquidity_side = liquidity["side"]
+option_bot/structure/structure_engine.py:120:        self.state.liquidity_level = liquidity["level"]
+option_bot/structure/structure_engine.py:121:        self.state.liquidity_direction = liquidity["direction"]
+option_bot/structure/structure_engine.py:132:        self.state.nearest_liquidity_above = self.liquidity_map.nearest_above(
+option_bot/structure/structure_engine.py:136:        self.state.nearest_liquidity_below = self.liquidity_map.nearest_below(
+option_bot/structure/test_structure_v2.py:1:from option_bot.structure.structure_engine import StructureEngine
+option_bot/structure/test_structure_v2.py:11:engine = StructureEngine(log)
+option_bot/structure/test_structure_v2.py:15:bos = 0
+option_bot/structure/test_structure_v2.py:16:choch = 0
+option_bot/structure/test_structure_v2.py:22:print("STRUCTURE V2 OFFLINE REPLAY")
+option_bot/structure/test_structure_v2.py:53:                f"STRUCTURE={s['structure']}"
+option_bot/structure/test_structure_v2.py:56:        if s["bos"]:
+option_bot/structure/test_structure_v2.py:57:            bos += 1
+option_bot/structure/test_structure_v2.py:59:                f"[BOS] {candle['time']} "
+option_bot/structure/test_structure_v2.py:60:                f"{s['bos_direction']}"
+option_bot/structure/test_structure_v2.py:63:        if s["choch"]:
+option_bot/structure/test_structure_v2.py:64:            choch += 1
+option_bot/structure/test_structure_v2.py:66:                f"[CHOCH] {candle['time']} "
+option_bot/structure/test_structure_v2.py:67:                f"{s['choch_direction']}"
+option_bot/structure/test_structure_v2.py:76:print(f"BOS      : {bos}")
+option_bot/structure/test_structure_v2.py:77:print(f"CHOCH    : {choch}")
+option_bot/structure/test_structure_v2.py:81:    print(f"STRUCTURE: {s['structure']}")
+option_bot/structure/structure_builder.py:1:from option_bot.structure.structure_config import MIN_SWINGS
+option_bot/structure/structure_builder.py:3:class StructureBuilder:
+option_bot/structure/structure_builder.py:10:        if swing["confirmed"]:
+option_bot/structure/structure_builder.py:45:        structure = "UNKNOWN"
+option_bot/structure/structure_builder.py:56:        # Latest confirmed swings
+option_bot/structure/structure_builder.py:63:        # Previous confirmed swings
+option_bot/structure/structure_builder.py:79:                structure = "HH_HL"
+option_bot/structure/structure_builder.py:83:                structure = "LH_LL"
+option_bot/structure/structure_builder.py:88:            "structure": structure,
+option_bot/structure/structure_builder.py:92:            "bos": False,
+option_bot/structure/structure_builder.py:93:            "choch": False,
+option_bot/structure/liquidity_detector.py:2:Liquidity Sweep Detector V1
+option_bot/structure/liquidity_detector.py:5:1. Upside liquidity sweep:
+option_bot/structure/liquidity_detector.py:6:   Candle HIGH breaks confirmed swing HIGH,
+option_bot/structure/liquidity_detector.py:9:2. Downside liquidity sweep:
+option_bot/structure/liquidity_detector.py:10:   Candle LOW breaks confirmed swing LOW,
+option_bot/structure/liquidity_detector.py:18:class LiquidityDetector:
+option_bot/structure/liquidity_detector.py:21:        self.last_sweep_key = None
+option_bot/structure/liquidity_detector.py:30:            "liquidity": False,
+option_bot/structure/liquidity_detector.py:44:        # UPSIDE LIQUIDITY SWEEP
+option_bot/structure/liquidity_detector.py:46:        # Price trades above confirmed swing high
+option_bot/structure/liquidity_detector.py:50:        # Buy-side liquidity taken.
+option_bot/structure/liquidity_detector.py:51:        # Potential bearish reaction.
+option_bot/structure/liquidity_detector.py:64:            if key != self.last_sweep_key:
+option_bot/structure/liquidity_detector.py:65:                self.last_sweep_key = key
+option_bot/structure/liquidity_detector.py:67:                result["liquidity"] = True
+option_bot/structure/liquidity_detector.py:70:                result["direction"] = "BEARISH"
+option_bot/structure/liquidity_detector.py:73:        # DOWNSIDE LIQUIDITY SWEEP
+option_bot/structure/liquidity_detector.py:75:        # Price trades below confirmed swing low
+option_bot/structure/liquidity_detector.py:79:        # Sell-side liquidity taken.
+option_bot/structure/liquidity_detector.py:80:        # Potential bullish reaction.
+option_bot/structure/liquidity_detector.py:93:            if key != self.last_sweep_key:
+option_bot/structure/liquidity_detector.py:94:                self.last_sweep_key = key
+option_bot/structure/liquidity_detector.py:96:                result["liquidity"] = True
+option_bot/structure/liquidity_detector.py:99:                result["direction"] = "BULLISH"
+option_bot/structure/liquidity_detector.py:102:            "[LIQUIDITY] "
+option_bot/structure/liquidity_detector.py:109:            f"SWEEP={result['liquidity']} "
+option_bot/structure/structure_state.py:2:Shared Structure State
+option_bot/structure/structure_state.py:3:Used by all Structure V2 modules.
+option_bot/structure/structure_state.py:6:class StructureState:
+option_bot/structure/structure_state.py:11:        self.structure = "UNKNOWN"
+option_bot/structure/structure_state.py:16:        self.bos = False
+option_bot/structure/structure_state.py:17:        self.bos_direction = None
+option_bot/structure/structure_state.py:19:        self.choch = False
+option_bot/structure/structure_state.py:20:        self.choch_direction = None
+option_bot/structure/structure_state.py:22:        self.liquidity = False
+option_bot/structure/structure_state.py:23:        self.liquidity_side = None
+option_bot/structure/structure_state.py:24:        self.liquidity_level = None
+option_bot/structure/structure_state.py:25:        self.liquidity_direction = None
+option_bot/structure/structure_state.py:26:        self.latest_liquidity_event = None
+option_bot/structure/structure_state.py:30:        self.nearest_liquidity_above = None
+option_bot/structure/structure_state.py:31:        self.nearest_liquidity_below = None
+option_bot/structure/structure_state.py:39:            "structure": self.structure,
+option_bot/structure/structure_state.py:42:            "bos": self.bos,
+option_bot/structure/structure_state.py:43:            "bos_direction": self.bos_direction,
+option_bot/structure/structure_state.py:44:            "choch": self.choch,
+option_bot/structure/structure_state.py:45:            "choch_direction": self.choch_direction,
+option_bot/structure/structure_state.py:46:            "liquidity": self.liquidity,
+option_bot/structure/structure_state.py:47:            "liquidity_side": self.liquidity_side,
+option_bot/structure/structure_state.py:48:            "liquidity_level": self.liquidity_level,
+option_bot/structure/structure_state.py:49:            "liquidity_direction": self.liquidity_direction,
+option_bot/structure/structure_state.py:50:            "latest_liquidity_event": self.latest_liquidity_event,
+option_bot/structure/structure_state.py:54:            "nearest_liquidity_above": self.nearest_liquidity_above,
+option_bot/structure/structure_state.py:55:            "nearest_liquidity_below": self.nearest_liquidity_below,
+option_bot/structure/order_block_engine.py:15:        # Bullish Order Block
+option_bot/structure/order_block_engine.py:21:                "type": "BULLISH",
+option_bot/structure/order_block_engine.py:27:        # Bearish Order Block
+option_bot/structure/order_block_engine.py:33:                "type": "BEARISH",
+option_bot/structure/test_structure_engine.py:1:from option_bot.structure.structure_engine import StructureEngine
+option_bot/structure/test_structure_engine.py:6:engine = StructureEngine(log)
+option_bot/structure/test_state.py:1:from option_bot.structure.structure_engine import StructureEngine
+option_bot/structure/test_state.py:6:engine = StructureEngine(log)
+option_bot/structure/test_state.py:24:print("\n===== FINAL STRUCTURE STATE =====")
+option_bot/structure/liquidity_map.py:2:Liquidity Map V1
+option_bot/structure/liquidity_map.py:4:Maintains resting liquidity pools.
+option_bot/structure/liquidity_map.py:8:class LiquidityMap:
+option_bot/structure/test_classifier.py:1:from option_bot.structure.structure_classifier import StructureClassifier
+option_bot/structure/test_classifier.py:3:clf = StructureClassifier()
+option_bot/structure/bos_detector.py:2:Break Of Structure (BOS) Detector
+option_bot/structure/bos_detector.py:6:class BOSDetector:
+option_bot/structure/bos_detector.py:9:        self.last_bos_key = None
+option_bot/structure/bos_detector.py:20:            "bos": False,
+option_bot/structure/bos_detector.py:24:        # Bullish BOS
+option_bot/structure/bos_detector.py:29:            if key != self.last_bos_key:
+option_bot/structure/bos_detector.py:30:                self.last_bos_key = key
+option_bot/structure/bos_detector.py:31:                result["bos"] = True
+option_bot/structure/bos_detector.py:32:                result["direction"] = "BULLISH"
+option_bot/structure/bos_detector.py:34:        # Bearish BOS
+option_bot/structure/bos_detector.py:39:            if key != self.last_bos_key:
+option_bot/structure/bos_detector.py:40:                self.last_bos_key = key
+option_bot/structure/bos_detector.py:41:                result["bos"] = True
+option_bot/structure/bos_detector.py:42:                result["direction"] = "BEARISH"
+option_bot/structure/bos_detector.py:45:            "[BOS] "
+option_bot/structure/bos_detector.py:50:            f"BOS={result['bos']} "
+option_bot/structure/market_intent_engine.py:3:    Converts raw structure events into a single market intent.
+option_bot/structure/market_intent_engine.py:10:        bos,
+option_bot/structure/market_intent_engine.py:11:        bos_direction,
+option_bot/structure/market_intent_engine.py:12:        choch,
+option_bot/structure/market_intent_engine.py:13:        choch_direction,
+option_bot/structure/market_intent_engine.py:14:        liquidity,
+option_bot/structure/market_intent_engine.py:15:        liquidity_side,
+option_bot/structure/market_intent_engine.py:25:        if liquidity and choch:
+option_bot/structure/market_intent_engine.py:28:                liquidity_side in ("LOW", "DOWN", "BELOW", "SELL")
+option_bot/structure/market_intent_engine.py:29:                and choch_direction == "BULLISH"
+option_bot/structure/market_intent_engine.py:33:                reason.append("LIQUIDITY+CHOCH")
+option_bot/structure/market_intent_engine.py:36:                liquidity_side in ("HIGH", "UP", "ABOVE", "BUY")
+option_bot/structure/market_intent_engine.py:37:                and choch_direction == "BEARISH"
+option_bot/structure/market_intent_engine.py:41:                reason.append("LIQUIDITY+CHOCH")
+option_bot/structure/market_intent_engine.py:46:        elif bos:
+option_bot/structure/market_intent_engine.py:48:            if bos_direction in ("UP", "BULLISH"):
+option_bot/structure/market_intent_engine.py:51:                reason.append("BOS")
+option_bot/structure/market_intent_engine.py:53:            elif bos_direction in ("DOWN", "BEARISH"):
+option_bot/structure/market_intent_engine.py:56:                reason.append("BOS")
+option_bot/structure/market_intent_engine.py:59:        # Order Block Confirmation
+option_bot/structure/swing_detector.py:1:from option_bot.structure.structure_config import (
+option_bot/structure/swing_detector.py:35:                "confirmed": False,
+option_bot/structure/swing_detector.py:110:            "confirmed": swing_high or swing_low,
+option_bot/structure/structure_config.py:2:V2 Structure Configuration
+option_bot/structure/structure_config.py:5:# Pivot confirmation:
+option_bot/structure/structure_config.py:10:# History kept for structure analysis
+option_bot/structure/structure_config.py:13:# Minimum confirmed swings before structure
+option_bot/structure/choch_detector.py:2:Change Of Character (CHOCH) Detector
+option_bot/structure/choch_detector.py:6:class CHOCHDetector:
+option_bot/structure/choch_detector.py:9:        self.last_choch_key = None
+option_bot/structure/choch_detector.py:20:            "choch": False,
+option_bot/structure/choch_detector.py:24:        # Bullish CHOCH
+option_bot/structure/choch_detector.py:29:            if key != self.last_choch_key:
+option_bot/structure/choch_detector.py:30:                self.last_choch_key = key
+option_bot/structure/choch_detector.py:31:                result["choch"] = True
+option_bot/structure/choch_detector.py:32:                result["direction"] = "BULLISH"
+option_bot/structure/choch_detector.py:34:        # Bearish CHOCH
+option_bot/structure/choch_detector.py:39:            if key != self.last_choch_key:
+option_bot/structure/choch_detector.py:40:                self.last_choch_key = key
+option_bot/structure/choch_detector.py:41:                result["choch"] = True
+option_bot/structure/choch_detector.py:42:                result["direction"] = "BEARISH"
+option_bot/structure/choch_detector.py:45:            "[CHOCH] "
+option_bot/structure/choch_detector.py:50:            f"CHOCH={result['choch']} "
+option_bot/runtime/shared_state.py:5:# Dedicated Dow / market-structure trend.
+option_bot/runtime/shared_state.py:7:latest_structure_trend = "RANGE"
+option_bot/runtime/shared_state.py:194:    # OI CONFIRMATION
+option_bot/runtime/shared_state.py:235:    # V2 Market Structure
+option_bot/runtime/shared_state.py:236:    "structure": {}
+option_bot/runtime/shared_state.py:255:# LIQUIDITY MEMORY
+option_bot/runtime/shared_state.py:257:latest_liquidity_event = None
+option_bot/runtime/paper_watch_failed_move.py:100:                    log("🔥 FAILED MOVE CONFIRMED (UP → BACK INSIDE RANGE)")
+option_bot/runtime/paper_watch_failed_move.py:105:                    log("🔥 FAILED MOVE CONFIRMED (DOWN → BACK INSIDE RANGE)")
+option_bot/execution/live_executor.py:104:            print(f"✅ LIVE ENTRY CONFIRMED: {symbol} {side} x{qty} @ {executed_price}")
+option_bot/review_code/main.py:349:            # OPTION CHAIN CONFIRMATION
+option_bot/review_code/main.py:372:                    from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
+option_bot/review_code/main.py:374:                    oc_result = OptionChainConfirmation().confirm(
+option_bot/review_code/main.py:388:                        and oc_result["bias"] == "BEARISH"
+option_bot/review_code/main.py:392:                            "BLOCK CE : OPTION CHAIN BEARISH"
+option_bot/review_code/main.py:398:                        and oc_result["bias"] == "BULLISH"
+option_bot/review_code/main.py:402:                            "BLOCK PE : OPTION CHAIN BULLISH"
+option_bot/review_code/main.py:525:                                    reason = "BULLISH_SUPPORT"
+option_bot/review_code/main.py:529:                                    reason = "BEARISH_OPPOSE"
+option_bot/review_code/main.py:536:                                    reason = "BEARISH_SUPPORT"
+option_bot/review_code/main.py:540:                                    reason = "BULLISH_OPPOSE"
+option_bot/brain_lab/exp_brain.py:58:    # CONFIRM ENTRY
+option_bot/brain_lab/main_brain.py:58:    # STEP 2 → confirmation entry
+option_bot/brain_lab/power_candle.py:26:    # Bullish POWER
+option_bot/brain_lab/power_candle.py:30:    # Bearish POWER
+option_bot/brain_lab/confidence_engine.py:3:# POWER + PREMIUM + STRUCTURE
+option_bot/brain_lab/confidence_engine.py:17:    # PA structure
+option_bot/brain_lab/stable_brain.py:45:    # UP FAIL → wait confirmation
+option_bot/brain_lab/stable_brain.py:50:    # DOWN FAIL → wait confirmation
+option_bot/brain_lab/stable_brain.py:56:    # STEP 2 → confirmation entry
+option_bot/brain_lab/price_action_1m.py:26:    bullish = last["close"] > last["open"]
+option_bot/brain_lab/price_action_1m.py:27:    bearish = last["close"] < last["open"]
+option_bot/brain_lab/price_action_1m.py:32:            "direction": "buyer" if bullish else "seller",
+option_bot/config/mode.py:2:CONFIRM_LIVE = False
+option_bot/main.py:12:from option_bot.structure.structure_engine import StructureEngine
+option_bot/main.py:118:structure_engine = StructureEngine(log)
+option_bot/main.py:429:        structure = structure_engine.update(candle)
+option_bot/main.py:431:        # CURRENT NIFTY SPOT FOR STRUCTURE-AWARE EXIT
+option_bot/main.py:435:        shared_state.latest_structure = structure["structure"]
+option_bot/main.py:437:        # Preserve raw Dow / StructureEngine trend separately.
+option_bot/main.py:439:        shared_state.latest_structure_trend = structure["trend"]
+option_bot/main.py:440:        shared_state.latest_trend = structure["trend"]
+option_bot/main.py:442:        shared_state.latest_bos = structure["bos"]
+option_bot/main.py:443:        shared_state.latest_bos_direction = structure["bos_direction"]
+option_bot/main.py:445:        shared_state.latest_choch = structure["choch"]
+option_bot/main.py:446:        shared_state.latest_choch_direction = structure["choch_direction"]
+option_bot/main.py:448:        # EARLY HUNTER — LIQUIDITY OBSERVATION ONLY
+option_bot/main.py:450:        shared_state.latest_liquidity = structure.get("liquidity", False)
+option_bot/main.py:451:        shared_state.latest_liquidity_side = structure.get("liquidity_side")
+option_bot/main.py:452:        shared_state.latest_liquidity_level = structure.get("liquidity_level")
+option_bot/main.py:453:        shared_state.latest_liquidity_direction = structure.get("liquidity_direction")
+option_bot/main.py:454:        shared_state.latest_liquidity_event = structure.get("latest_liquidity_event")
+option_bot/main.py:455:        shared_state.latest_order_block = structure.get("latest_order_block")
+option_bot/main.py:457:        shared_state.nearest_liquidity_above = structure.get("nearest_liquidity_above")
+option_bot/main.py:458:        shared_state.nearest_liquidity_below = structure.get("nearest_liquidity_below")
+option_bot/main.py:460:        # EARLY HUNTER — REMEMBER LAST CONFIRMED LIQUIDITY SWEEP
+option_bot/main.py:462:        if structure.get("liquidity"):
+option_bot/main.py:463:            shared_state.last_confirmed_liquidity_side = structure.get("liquidity_side")
+option_bot/main.py:464:            shared_state.last_confirmed_liquidity_direction = structure.get("liquidity_direction")
+option_bot/main.py:465:            shared_state.last_confirmed_liquidity_level = structure.get("liquidity_level")
+option_bot/main.py:466:            shared_state.last_confirmed_liquidity_time = candle.get("time")
+option_bot/main.py:468:        # STRUCTURE LEVELS FOR EXIT ENGINE
+option_bot/main.py:469:        shared_state.latest_structure_high = structure.get("last_high")
+option_bot/main.py:470:        shared_state.latest_structure_low = structure.get("last_low")
+option_bot/main.py:472:        # REMEMBER LAST CONFIRMED BOS / CHOCH
+option_bot/main.py:473:        if structure.get("bos") and structure.get("bos_direction"):
+option_bot/main.py:474:            shared_state.last_confirmed_bos_direction = structure["bos_direction"]
+option_bot/main.py:475:            shared_state.last_confirmed_bos_time = candle.get("time")
+option_bot/main.py:477:        if structure.get("choch") and structure.get("choch_direction"):
+option_bot/main.py:478:            shared_state.last_confirmed_choch_direction = structure["choch_direction"]
+option_bot/main.py:479:            shared_state.last_confirmed_choch_time = candle.get("time")
+option_bot/main.py:482:            structure=structure,
+option_bot/main.py:483:            market_intent=structure.get("market_intent", "NEUTRAL"),
+option_bot/main.py:484:            structure_strength=structure.get("strength", 0),
+option_bot/main.py:485:            intent_reason=structure.get("intent_reason", []),
+option_bot/main.py:488:        log("STRUCTURE", f"{structure}")
+option_bot/main.py:537:            # OPTION CHAIN CONFIRMATION
+option_bot/main.py:560:                    from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
+option_bot/main.py:562:                    oc_result = OptionChainConfirmation().confirm(
+option_bot/main.py:576:                    # (BULLISH/BEARISH) must not create an unconditional veto.
+option_bot/main.py:594:                        # Brain's structure/flow/BOS qualification.
+option_bot/main.py:733:                                    reason = "BULLISH_SUPPORT"
+option_bot/main.py:737:                                    reason = "BEARISH_OPPOSE"
+option_bot/main.py:744:                                    reason = "BEARISH_SUPPORT"
+option_bot/main.py:748:                                    reason = "BULLISH_OPPOSE"
+option_bot/main.py:950:                    "➡️ EXIT CONFIRMED BY EXIT_LOGIC — SYNC GLOBAL PM"
+option_bot/live_combined_logger.py:239:            # Fallback layout context structure to shield booting systems
+option_bot/engine/exit_logic.py:253:        latest_structure_trend = "RANGE"
+option_bot/engine/exit_logic.py:410:            # Structure Intelligence
+option_bot/engine/exit_logic.py:414:                    if latest_structure_trend == "DOWN":
+option_bot/engine/exit_logic.py:416:                    elif latest_structure_trend == "UP":
+option_bot/engine/exit_logic.py:419:                    if latest_structure_trend == "UP":
+option_bot/engine/exit_logic.py:421:                    elif latest_structure_trend == "DOWN":
+option_bot/engine/exit_logic.py:955:                # 2 CONFIRMATION
+option_bot/engine/exit_logic.py:957:                # EARLY HUNTER: confirmation counter is binary (0/1/2).
+option_bot/engine/exit_logic.py:992:                    # Raw Dow / StructureEngine trend.
+option_bot/engine/exit_logic.py:994:                    latest_structure_trend = getattr(
+option_bot/engine/exit_logic.py:996:                        "latest_structure_trend",
+option_bot/engine/exit_logic.py:1018:                    # NIFTY MARKET STRUCTURE FOR EXIT JUDGE
+option_bot/engine/exit_logic.py:1019:                    structure_high = getattr(
+option_bot/engine/exit_logic.py:1021:                        "latest_structure_high",
+option_bot/engine/exit_logic.py:1025:                    structure_low = getattr(
+option_bot/engine/exit_logic.py:1027:                        "latest_structure_low",
+option_bot/engine/exit_logic.py:1031:                    confirmed_bos = getattr(
+option_bot/engine/exit_logic.py:1033:                        "last_confirmed_bos_direction",
+option_bot/engine/exit_logic.py:1037:                    confirmed_choch = getattr(
+option_bot/engine/exit_logic.py:1039:                        "last_confirmed_choch_direction",
+option_bot/engine/exit_logic.py:1056:                    confirmed_bos_time = getattr(
+option_bot/engine/exit_logic.py:1058:                        "last_confirmed_bos_time",
+option_bot/engine/exit_logic.py:1062:                    confirmed_choch_time = getattr(
+option_bot/engine/exit_logic.py:1064:                        "last_confirmed_choch_time",
+option_bot/engine/exit_logic.py:1069:                    # NIFTY STRUCTURE SL SHADOW VERDICT
+option_bot/engine/exit_logic.py:1072:                    structure_sl_verdict = "UNKNOWN"
+option_bot/engine/exit_logic.py:1078:                            and structure_low is not None
+option_bot/engine/exit_logic.py:1080:                            structure_sl_verdict = (
+option_bot/engine/exit_logic.py:1082:                                if nifty_spot > structure_low
+option_bot/engine/exit_logic.py:1089:                            and structure_high is not None
+option_bot/engine/exit_logic.py:1091:                            structure_sl_verdict = (
+option_bot/engine/exit_logic.py:1093:                                if nifty_spot < structure_high
+option_bot/engine/exit_logic.py:1098:                        structure_sl_verdict = "UNKNOWN"
+option_bot/engine/exit_logic.py:1101:                        "STRUCTURE_EXIT",
+option_bot/engine/exit_logic.py:1105:                        f"HIGH={structure_high} | "
+option_bot/engine/exit_logic.py:1106:                        f"LOW={structure_low} | "
+option_bot/engine/exit_logic.py:1107:                        f"BOS={confirmed_bos} | "
+option_bot/engine/exit_logic.py:1108:                        f"BOS_TIME={confirmed_bos_time} | "
+option_bot/engine/exit_logic.py:1109:                        f"CHOCH={confirmed_choch} | "
+option_bot/engine/exit_logic.py:1110:                        f"CHOCH_TIME={confirmed_choch_time} | "
+option_bot/engine/exit_logic.py:1111:                        f"SL_VERDICT={structure_sl_verdict}"
+option_bot/engine/exit_logic.py:1118:                        f"STRUCTURE_TREND={latest_structure_trend} | "
+option_bot/engine/exit_logic.py:1128:                    latest_structure_trend = "RANGE"
+option_bot/engine/exit_logic.py:1148:                # 🎯 EARLY HUNTER — NIFTY STRUCTURE AUTHORITY
+option_bot/engine/exit_logic.py:1150:                # NIFTY structure is the primary truth.
+option_bot/engine/exit_logic.py:1151:                # If raw NIFTY structure has turned against the active trade
+option_bot/engine/exit_logic.py:1153:                # confirmation/protection layers to keep the trade alive.
+option_bot/engine/exit_logic.py:1154:                early_hunter_structure_against = (
+option_bot/engine/exit_logic.py:1155:                    (direction == "CE" and latest_structure_trend == "DOWN")
+option_bot/engine/exit_logic.py:1157:                    (direction == "PE" and latest_structure_trend == "UP")
+option_bot/engine/exit_logic.py:1160:                if early_hunter_structure_against:
+option_bot/engine/exit_logic.py:1163:                        f"⚠ STRUCTURE WARNING ONLY | "
+option_bot/engine/exit_logic.py:1165:                        f"NIFTY_STRUCTURE={latest_structure_trend}"
+option_bot/engine/exit_logic.py:1168:                    # Structure (BOS/CHOCH) is Market Memory only.
+option_bot/engine/exit_logic.py:1310:                # FLOW + STRUCTURE + TREND
+option_bot/engine/exit_logic.py:1325:                    structure_ok = True
+option_bot/engine/exit_logic.py:1342:                                structure_ok = False
+option_bot/engine/exit_logic.py:1349:                                structure_ok = False
+option_bot/engine/exit_logic.py:1368:                        structure_ok
+option_bot/engine/exit_logic.py:1382:        # DISABLED_RESET_FORENSIC                         "🟢 FLOW+STRUCTURE "
+option_bot/engine/exit_logic.py:1440:                        latest_structure_trend=latest_structure_trend,
+option_bot/engine/exit_logic.py:1443:                        structure_ok=structure_ok,
+option_bot/engine/exit_logic.py:1454:                    # Once 2/2 is confirmed (including EARLY HUNTER forced
+option_bot/engine/exit_logic.py:1455:                    # confirmation), it cannot veto the confirmed SL exit.
+option_bot/engine/exit_logic.py:1496:                        f"STRUCTURE={structure_ok} | "
+option_bot/engine/hybrid_exit_judge.py:14:        latest_structure_trend,
+option_bot/engine/hybrid_exit_judge.py:17:        structure_ok,
+option_bot/engine/hybrid_exit_judge.py:37:        if structure_ok:
+option_bot/engine/hybrid_exit_judge.py:51:        # Dow / StructureEngine confirmation.
+option_bot/engine/hybrid_exit_judge.py:55:            if latest_structure_trend == "UP":
+option_bot/engine/hybrid_exit_judge.py:57:            elif latest_structure_trend == "DOWN":
+option_bot/engine/hybrid_exit_judge.py:60:            if latest_structure_trend == "DOWN":
+option_bot/engine/hybrid_exit_judge.py:62:            elif latest_structure_trend == "UP":
+option_bot/engine/hybrid_exit_judge.py:92:            f"STRUCTURE_TREND={latest_structure_trend}"
+option_bot/sprint1_step2/shared_state.py:190:    # OI CONFIRMATION
+option_bot/brain/brain_controller.py:4:from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
+option_bot/brain/brain_controller.py:23:        self.option_chain = OptionChainConfirmation()
+option_bot/brain/brain_controller.py:84:        structure_strength = board.get("structure_strength", 0)
+option_bot/brain/brain_controller.py:90:            f"STRENGTH={structure_strength} "
+option_bot/brain/brain_controller.py:123:        # OVERRIDE WITH DOW THEORY STRUCTURE
+option_bot/brain/brain_controller.py:125:        structure_trend = getattr(shared_state, "latest_trend", "RANGE")
+option_bot/brain/brain_controller.py:127:        if structure_trend in ("UP", "DOWN"):
+option_bot/brain/brain_controller.py:128:            trend = structure_trend
+option_bot/brain/brain_controller.py:130:        latest_bos = getattr(shared_state, "latest_bos", False)
+option_bot/brain/brain_controller.py:131:        latest_bos_direction = getattr(shared_state, "latest_bos_direction", None)
+option_bot/brain/brain_controller.py:133:        latest_choch = getattr(shared_state, "latest_choch", False)
+option_bot/brain/brain_controller.py:134:        latest_choch_direction = getattr(shared_state, "latest_choch_direction", None)
+option_bot/brain/brain_controller.py:136:        # EARLY HUNTER — LIQUIDITY EYES
+option_bot/brain/brain_controller.py:138:        latest_liquidity = getattr(shared_state, "latest_liquidity", False)
+option_bot/brain/brain_controller.py:139:        latest_liquidity_side = getattr(
+option_bot/brain/brain_controller.py:141:            "latest_liquidity_side",
+option_bot/brain/brain_controller.py:145:        latest_liquidity_event = getattr(
+option_bot/brain/brain_controller.py:147:            "latest_liquidity_event",
+option_bot/brain/brain_controller.py:154:            f"BOS={latest_bos_direction} | "
+option_bot/brain/brain_controller.py:155:            f"CHOCH={latest_choch_direction} | "
+option_bot/brain/brain_controller.py:156:            f"LIQ={latest_liquidity_side}"
+option_bot/brain/brain_controller.py:159:        nearest_liquidity_above = getattr(
+option_bot/brain/brain_controller.py:161:            "nearest_liquidity_above",
+option_bot/brain/brain_controller.py:165:        nearest_liquidity_below = getattr(
+option_bot/brain/brain_controller.py:167:            "nearest_liquidity_below",
+option_bot/brain/brain_controller.py:181:            "STRUCTURE",
+option_bot/brain/brain_controller.py:182:            f"BOS={latest_bos} BOS_DIR={latest_bos_direction} "
+option_bot/brain/brain_controller.py:183:            f"CHOCH={latest_choch} CHOCH_DIR={latest_choch_direction} "
+option_bot/brain/brain_controller.py:184:            f"LIQ={latest_liquidity} LIQ_SIDE={latest_liquidity_side} "
+option_bot/brain/brain_controller.py:185:            f"EVENT={latest_liquidity_event} "
+option_bot/brain/brain_controller.py:186:            f"ABOVE={nearest_liquidity_above} "
+option_bot/brain/brain_controller.py:187:            f"BELOW={nearest_liquidity_below}"
+option_bot/brain/brain_controller.py:191:            "STRUCTURE",
+option_bot/brain/brain_controller.py:192:            f"TREND={structure_trend} ACTIVE={trend}"
+option_bot/brain/brain_controller.py:211:        # LIQUIDITY INTELLIGENCE V3
+option_bot/brain/brain_controller.py:213:        liquidity_bonus = 0
+option_bot/brain/brain_controller.py:215:        if latest_liquidity_event and latest_liquidity_event.get("valid"):
+option_bot/brain/brain_controller.py:216:            direction = latest_liquidity_event.get("direction")
+option_bot/brain/brain_controller.py:218:            # Bullish sweep against downtrend -> reversal hint
+option_bot/brain/brain_controller.py:219:            if direction == "BULLISH" and trend == "DOWN":
+option_bot/brain/brain_controller.py:220:                liquidity_bonus = 10
+option_bot/brain/brain_controller.py:222:            # Bearish sweep against uptrend -> reversal hint
+option_bot/brain/brain_controller.py:223:            elif direction == "BEARISH" and trend == "UP":
+option_bot/brain/brain_controller.py:224:                liquidity_bonus = 10
+option_bot/brain/brain_controller.py:226:            # Sweep in same direction as trend -> weaker information
+option_bot/brain/brain_controller.py:227:            elif direction == "BULLISH":
+option_bot/brain/brain_controller.py:228:                liquidity_bonus = 3
+option_bot/brain/brain_controller.py:230:            elif direction == "BEARISH":
+option_bot/brain/brain_controller.py:231:                liquidity_bonus = -3
+option_bot/brain/brain_controller.py:234:            "LIQUIDITY_AI",
+option_bot/brain/brain_controller.py:235:            f"BONUS={liquidity_bonus} EVENT={latest_liquidity_event}"
+option_bot/brain/brain_controller.py:240:        # LIQUIDITY + CHOCH CONFLUENCE
+option_bot/brain/brain_controller.py:243:            latest_liquidity_event
+option_bot/brain/brain_controller.py:244:            and latest_liquidity_event.get("valid")
+option_bot/brain/brain_controller.py:245:            and latest_choch
+option_bot/brain/brain_controller.py:248:                latest_liquidity_event.get("direction") == "BULLISH"
+option_bot/brain/brain_controller.py:249:                and latest_choch_direction == "BULLISH"
+option_bot/brain/brain_controller.py:251:                liquidity_bonus += 5
+option_bot/brain/brain_controller.py:254:                latest_liquidity_event.get("direction") == "BEARISH"
+option_bot/brain/brain_controller.py:255:                and latest_choch_direction == "BEARISH"
+option_bot/brain/brain_controller.py:257:                liquidity_bonus += 5
+option_bot/brain/brain_controller.py:261:            f"LIQ_BONUS={liquidity_bonus} CHOCH={latest_choch_direction}"
+option_bot/brain/brain_controller.py:266:        # LIQUIDITY + BOS CONFLUENCE
+option_bot/brain/brain_controller.py:269:            latest_liquidity_event
+option_bot/brain/brain_controller.py:270:            and latest_liquidity_event.get("valid")
+option_bot/brain/brain_controller.py:271:            and latest_bos
+option_bot/brain/brain_controller.py:274:                latest_liquidity_event.get("direction") == "BULLISH"
+option_bot/brain/brain_controller.py:275:                and latest_bos_direction == "BULLISH"
+option_bot/brain/brain_controller.py:277:                liquidity_bonus += 5
+option_bot/brain/brain_controller.py:280:                latest_liquidity_event.get("direction") == "BEARISH"
+option_bot/brain/brain_controller.py:281:                and latest_bos_direction == "BEARISH"
+option_bot/brain/brain_controller.py:283:                liquidity_bonus += 5
+option_bot/brain/brain_controller.py:286:            "BOS_CONFLUENCE",
+option_bot/brain/brain_controller.py:287:            f"LIQ_BONUS={liquidity_bonus} BOS={latest_bos_direction}"
+option_bot/brain/brain_controller.py:292:        # DISTANCE TO NEAREST LIQUIDITY
+option_bot/brain/brain_controller.py:294:        liquidity_distance_bonus = 0
+option_bot/brain/brain_controller.py:296:        if nearest_liquidity_above:
+option_bot/brain/brain_controller.py:297:            dist = abs(close - nearest_liquidity_above["level"])
+option_bot/brain/brain_controller.py:299:                liquidity_distance_bonus += 3
+option_bot/brain/brain_controller.py:301:        if nearest_liquidity_below:
+option_bot/brain/brain_controller.py:302:            dist = abs(close - nearest_liquidity_below["level"])
+option_bot/brain/brain_controller.py:304:                liquidity_distance_bonus += 3
+option_bot/brain/brain_controller.py:306:        liquidity_bonus += liquidity_distance_bonus
+option_bot/brain/brain_controller.py:310:            f"DIST_BONUS={liquidity_distance_bonus} TOTAL={liquidity_bonus}"
+option_bot/brain/brain_controller.py:440:        # Allow strong structure-based intents even in low volatility.
+option_bot/brain/brain_controller.py:501:        confirmation_bonus = 0
+option_bot/brain/brain_controller.py:504:            confirmation_bonus = 5
+option_bot/brain/brain_controller.py:506:            confirmation_bonus = -5
+option_bot/brain/brain_controller.py:519:                + confirmation_bonus
+option_bot/brain/brain_controller.py:520:                + liquidity_bonus
+option_bot/brain/brain_controller.py:531:            f"OC_BONUS={confirmation_bonus:+d} | "
+option_bot/brain/brain_controller.py:558:        # NIFTY liquidity/price reversal gets first observation rights.
+option_bot/brain/brain_controller.py:563:                latest_liquidity
+option_bot/brain/brain_controller.py:564:                and latest_liquidity_side == "DOWN"
+option_bot/brain/brain_controller.py:568:                and latest_choch
+option_bot/brain/brain_controller.py:569:                and latest_choch_direction == "BULLISH"
+option_bot/brain/brain_controller.py:575:                latest_liquidity
+option_bot/brain/brain_controller.py:576:                and latest_liquidity_side == "UP"
+option_bot/brain/brain_controller.py:580:                and latest_choch
+option_bot/brain/brain_controller.py:581:                and latest_choch_direction == "BEARISH"
+option_bot/brain/brain_controller.py:614:                f"LIQ_SIDE={latest_liquidity_side} | "
+option_bot/brain/brain_controller.py:639:        # Primary truth = NIFTY price/structure.
+option_bot/brain/brain_controller.py:646:        # downside liquidity sweep + NIFTY price turns upward +
+option_bot/brain/brain_controller.py:650:        # upside liquidity sweep + NIFTY price turns downward +
+option_bot/brain/brain_controller.py:667:                    latest_liquidity
+option_bot/brain/brain_controller.py:668:                    and latest_liquidity_side in ("LOW", "DOWN", "BELOW", "SELL")
+option_bot/brain/brain_controller.py:672:                    and latest_choch
+option_bot/brain/brain_controller.py:673:                    and latest_choch_direction == "BULLISH"
+option_bot/brain/brain_controller.py:677:            # Do not wait for a full previous-close confirmation.
+option_bot/brain/brain_controller.py:678:            # Liquidity/CHOCH gives location; first positive flow gives the probe.
+option_bot/brain/brain_controller.py:686:                    latest_liquidity
+option_bot/brain/brain_controller.py:687:                    and latest_liquidity_side in ("HIGH", "UP", "ABOVE", "BUY")
+option_bot/brain/brain_controller.py:691:                    and latest_choch
+option_bot/brain/brain_controller.py:692:                    and latest_choch_direction == "BEARISH"
+option_bot/brain/brain_controller.py:696:            # Do not wait for a full previous-close confirmation.
+option_bot/brain/brain_controller.py:697:            # Liquidity/CHOCH gives location; first negative flow gives the probe.
+option_bot/brain/brain_controller.py:709:                f"STRUCTURE={structure_trend} | "
+option_bot/brain/brain_controller.py:710:                f"LIQ_SIDE={latest_liquidity_side} | "
+option_bot/brain/brain_controller.py:724:                f"STRUCTURE={structure_trend} | "
+option_bot/brain/brain_controller.py:725:                f"LIQ_SIDE={latest_liquidity_side} | "
+option_bot/brain/brain_controller.py:788:            f"LIQ={latest_liquidity} | "
+option_bot/brain/brain_controller.py:789:            f"LIQ_SIDE={latest_liquidity_side} | "
+option_bot/brain/brain_controller.py:790:            f"CHOCH={latest_choch} | "
+option_bot/brain/brain_controller.py:791:            f"CHOCH_DIR={latest_choch_direction}"
+option_bot/brain/brain_controller.py:845:                if signal == "CE" and ob_type == "BULLISH":
+option_bot/brain/brain_controller.py:848:                elif signal == "PE" and ob_type == "BEARISH":
+option_bot/brain/brain_controller.py:867:            early_structure_entry = (
+option_bot/brain/brain_controller.py:875:                        and latest_bos
+option_bot/brain/brain_controller.py:876:                        and latest_bos_direction in ("UP", "BULLISH")
+option_bot/brain/brain_controller.py:884:                        and latest_bos
+option_bot/brain/brain_controller.py:885:                        and latest_bos_direction in ("DOWN", "BEARISH")
+option_bot/brain/brain_controller.py:898:                    f"BOS={latest_bos_direction} | "
+option_bot/brain/brain_controller.py:916:                confirmation = self.option_chain.confirm(oc_payload)
+option_bot/brain/brain_controller.py:918:                confirmation_bonus = confirmation["confidence_bonus"]
+option_bot/brain/brain_controller.py:922:                    min(100, final_confidence + confirmation_bonus)
+option_bot/brain/brain_controller.py:926:                    f"SCORE={confirmation['score']} | "
+option_bot/brain/brain_controller.py:927:                    f"DIR={confirmation['direction']} | "
+option_bot/brain/brain_controller.py:928:                    f"AGE={confirmation['age_mode']} | "
+option_bot/brain/brain_controller.py:929:                    f"BONUS={confirmation['confidence_bonus']} | "
+option_bot/brain/brain_controller.py:930:                    f"STATE={confirmation['trade_permission'].get(signal, 'ALLOW')}"
+option_bot/brain/brain_controller.py:933:                state = confirmation["trade_permission"].get(signal, "ALLOW")
+option_bot/brain/brain_controller.py:940:                            f"OC_SCORE={confirmation['score']} | "
+option_bot/brain/brain_controller.py:948:                            f"🚫 OPTION CHAIN BLOCK ({signal}) | Score={confirmation['score']}"
+option_bot/brain/brain_controller.py:966:                f"OC={confirmation_bonus:+d} | "
+option_bot/brain/brain_controller.py:1206:            # Controlled exception: allow a strong structure-confirmed setup
+option_bot/brain/brain_controller.py:1207:            # only when BOS direction, flow and OC V4 all agree with the signal.
+option_bot/brain/brain_controller.py:1215:                bos_matches = (
+option_bot/brain/brain_controller.py:1216:                    latest_bos
+option_bot/brain/brain_controller.py:1218:                        (signal == "CE" and latest_bos_direction in ("UP", "BULLISH"))
+option_bot/brain/brain_controller.py:1220:                        (signal == "PE" and latest_bos_direction in ("DOWN", "BEARISH"))
+option_bot/brain/brain_controller.py:1232:                    and confirmation.get("score", 0) >= 70
+option_bot/brain/brain_controller.py:1233:                    and confirmation["trade_permission"].get(signal, "ALLOW") == "ALLOW"
+option_bot/brain/brain_controller.py:1245:                        f"BOS={latest_bos_direction} | FLOW={flow:.2f} | "
+option_bot/brain/brain_controller.py:1246:                        f"OC_SCORE={confirmation['score']} | FINAL={final_confidence}%"
+option_bot/brain/brain_controller.py:1275:                    reasons.append("PCR_BULLISH")
+option_bot/brain/brain_controller.py:1277:                    reasons.append("PCR_BEARISH")
+option_bot/brain/brain_controller.py:1283:                entry_bias = "BULLISH"
+option_bot/brain/brain_controller.py:1285:                entry_bias = "BEARISH"
+option_bot/replay/full_replay.py:5:from option_bot.structure.structure_engine import StructureEngine
+option_bot/replay/full_replay.py:15:from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
+option_bot/replay/full_replay.py:51:        self.structure_engine = StructureEngine(log)
+option_bot/replay/full_replay.py:292:            # LIVE-PARITY NIFTY STRUCTURE PIPELINE
+option_bot/replay/full_replay.py:293:            # Mirrors main.py structure processing
+option_bot/replay/full_replay.py:295:            structure_candle = {
+option_bot/replay/full_replay.py:303:            structure = self.structure_engine.update(structure_candle)
+option_bot/replay/full_replay.py:308:            shared_state.latest_structure = structure["structure"]
+option_bot/replay/full_replay.py:310:            # Preserve raw StructureEngine trend separately.
+option_bot/replay/full_replay.py:311:            shared_state.latest_structure_trend = structure["trend"]
+option_bot/replay/full_replay.py:312:            shared_state.latest_trend = structure["trend"]
+option_bot/replay/full_replay.py:314:            shared_state.latest_bos = structure["bos"]
+option_bot/replay/full_replay.py:315:            shared_state.latest_bos_direction = structure["bos_direction"]
+option_bot/replay/full_replay.py:317:            shared_state.latest_choch = structure["choch"]
+option_bot/replay/full_replay.py:318:            shared_state.latest_choch_direction = structure["choch_direction"]
+option_bot/replay/full_replay.py:320:            # EARLY HUNTER — LIVE-PARITY LIQUIDITY WIRING
+option_bot/replay/full_replay.py:322:            shared_state.latest_liquidity = structure.get("liquidity", False)
+option_bot/replay/full_replay.py:323:            shared_state.latest_liquidity_side = structure.get("liquidity_side")
+option_bot/replay/full_replay.py:324:            shared_state.latest_liquidity_level = structure.get("liquidity_level")
+option_bot/replay/full_replay.py:325:            shared_state.latest_liquidity_direction = structure.get("liquidity_direction")
+option_bot/replay/full_replay.py:326:            shared_state.latest_liquidity_event = structure.get("latest_liquidity_event")
+option_bot/replay/full_replay.py:327:            shared_state.latest_order_block = structure.get("latest_order_block")
+option_bot/replay/full_replay.py:329:            shared_state.nearest_liquidity_above = structure.get("nearest_liquidity_above")
+option_bot/replay/full_replay.py:330:            shared_state.nearest_liquidity_below = structure.get("nearest_liquidity_below")
+option_bot/replay/full_replay.py:332:            # Remember last confirmed liquidity sweep exactly like live main.py.
+option_bot/replay/full_replay.py:333:            if structure.get("liquidity"):
+option_bot/replay/full_replay.py:334:                shared_state.last_confirmed_liquidity_side = structure.get("liquidity_side")
+option_bot/replay/full_replay.py:335:                shared_state.last_confirmed_liquidity_direction = structure.get("liquidity_direction")
+option_bot/replay/full_replay.py:336:                shared_state.last_confirmed_liquidity_level = structure.get("liquidity_level")
+option_bot/replay/full_replay.py:337:                shared_state.last_confirmed_liquidity_time = candle.get("time")
+option_bot/replay/full_replay.py:339:            shared_state.latest_structure_high = structure.get("last_high")
+option_bot/replay/full_replay.py:340:            shared_state.latest_structure_low = structure.get("last_low")
+option_bot/replay/full_replay.py:342:            if structure.get("bos") and structure.get("bos_direction"):
+option_bot/replay/full_replay.py:343:                shared_state.last_confirmed_bos_direction = structure["bos_direction"]
+option_bot/replay/full_replay.py:344:                shared_state.last_confirmed_bos_time = candle.get("time")
+option_bot/replay/full_replay.py:346:            if structure.get("choch") and structure.get("choch_direction"):
+option_bot/replay/full_replay.py:347:                shared_state.last_confirmed_choch_direction = structure["choch_direction"]
+option_bot/replay/full_replay.py:348:                shared_state.last_confirmed_choch_time = candle.get("time")
+option_bot/replay/full_replay.py:351:                structure=structure
+option_bot/replay/full_replay.py:355:                f"[REPLAY_STRUCTURE] "
+option_bot/replay/full_replay.py:357:                f"TREND={structure.get('trend')} "
+option_bot/replay/full_replay.py:358:                f"STRUCTURE={structure.get('structure')} "
+option_bot/replay/full_replay.py:359:                f"HIGH={structure.get('last_high')} "
+option_bot/replay/full_replay.py:360:                f"LOW={structure.get('last_low')} "
+option_bot/replay/full_replay.py:361:                f"BOS={structure.get('bos_direction')} "
+option_bot/replay/full_replay.py:362:                f"CHOCH={structure.get('choch_direction')}"
+option_bot/replay/full_replay.py:463:                        oc_result = OptionChainConfirmation().confirm(analysis)
+option_bot/replay/full_replay.py:583:                # ExitLogic clears active_trade on a confirmed exit.
+option_bot/ai_ml/option_chain_confirmation.py:5:# 🛡️ OPTION CHAIN CONFIRMATION (INSTITUTIONAL RISK & VALIDATION LAYER)
+option_bot/ai_ml/option_chain_confirmation.py:9:class OptionChainConfirmation:
+option_bot/ai_ml/option_chain_confirmation.py:11:    def confirm(self, analysis: dict) -> dict:
+option_bot/ai_ml/option_chain_confirmation.py:68:        bullish_buildups = 0
+option_bot/ai_ml/option_chain_confirmation.py:69:        bearish_buildups = 0
+option_bot/ai_ml/option_chain_confirmation.py:76:                    if "LONG BUILD-UP" in pe or "SHORT BUILD-UP" in ce: bullish_buildups += 1
+option_bot/ai_ml/option_chain_confirmation.py:77:                    if "LONG BUILD-UP" in ce or "SHORT BUILD-UP" in pe: bearish_buildups += 1
+option_bot/ai_ml/option_chain_confirmation.py:84:        if score >= 25 and pcr_velocity >= 0: direction = "BULLISH"
+option_bot/ai_ml/option_chain_confirmation.py:85:        elif score <= -25 and pcr_velocity <= 0: direction = "BEARISH"
+option_bot/ai_ml/option_chain_confirmation.py:102:        if bullish_buildups > 0: reason.append(f"{bullish_buildups} Bullish Strikes")
+option_bot/ai_ml/option_chain_confirmation.py:103:        if bearish_buildups > 0: reason.append(f"{bearish_buildups} Bearish Strikes")
+option_bot/ai_ml/option_chain_confirmation.py:160:    validator = OptionChainConfirmation()
+option_bot/ai_ml/option_chain_confirmation.py:169:    pprint(validator.confirm(legacy_sample))
+option_bot/ai_ml/option_chain_confirmation.py:182:    pprint(validator.confirm(modern_sample))
+option_bot/ai_ml/option_chain_analyzer.py:57:            market_bias = "BULLISH"
+option_bot/ai_ml/option_chain_analyzer.py:59:            market_bias = "BEARISH"
+option_bot/risk_lab/power_guard.py:29:    # ❌ NOT CONFIRMED STRUCTURE
+option_bot/risk_lab/india_auto_sl.py:11:            return True, "STRUCTURE_BREAK"
+option_bot/risk_lab/india_auto_sl.py:15:            return True, "STRUCTURE_BREAK"
+option_bot/risk_lab/power_entry_guard.py:54:    # ❌ RULE 3: STOP-HUNT STRUCTURE
+option_bot/risk_lab/auto_sl.py:2:# INDIA STYLE AUTO SL — STRUCTURE + PREMIUM + CHOP + COOLDOWN
+option_bot/risk_lab/auto_sl.py:38:    # 1️⃣ STRUCTURE FAIL
+option_bot/risk_lab/auto_sl.py:63:    # 🔒 Minimum 2 confirmations
+option_bot/risk_lab/weak_valid_guard.py:9:    Returns True if structure is WEAK and should be BLOCKED.
+option_bot/risk_lab/weak_valid_guard.py:16:        return True   # insufficient structure → weak by default
+option_bot/risk_lab/power_confirm.py:1:# option_bot/risk/power_confirm.py
+option_bot/risk_lab/power_confirm.py:2:# POWER CONFIRM — NO GUESS, ONLY BEHAVIOUR
+option_bot/risk_lab/power_confirm.py:5:def is_power_confirmed(candles):
+option_bot/risk_lab/power_confirm.py:7:    POWER confirmed only if:
+option_bot/risk_lab/power_safe_mode.py:27:    bullish = c2["close"] > c2["open"] and c3["close"] > c3["open"]
+option_bot/risk_lab/power_safe_mode.py:28:    bearish = c2["close"] < c2["open"] and c3["close"] < c3["open"]
+option_bot/risk_lab/power_safe_mode.py:30:    direction_ok = bullish or bearish

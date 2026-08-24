@@ -120,9 +120,16 @@ class StructureEngine:
         self.state.liquidity_level = liquidity["level"]
         self.state.liquidity_direction = liquidity["direction"]
         self.state.latest_order_block = order_block
-        self.state.market_intent = intent["intent"]
-        self.state.strength = intent["strength"]
-        self.state.intent_reason = intent["reason"]
+        # Intent must reflect CURRENT structure events.
+        # Do not carry a stale BOS/REVERSAL intent into later candles.
+        if intent["intent"] != "NEUTRAL":
+            self.state.market_intent = intent["intent"]
+            self.state.strength = intent["strength"]
+            self.state.intent_reason = intent["reason"]
+        else:
+            self.state.market_intent = "NEUTRAL"
+            self.state.strength = 0
+            self.state.intent_reason = []
 
         self.state.nearest_liquidity_above = self.liquidity_map.nearest_above(
             candle["close"]

@@ -22,7 +22,7 @@ class CHOCHDetector:
         }
 
         # Bullish CHOCH
-        if last_high is not None and current_close > last_high:
+        if (    trend == "DOWN"    and last_high is not None    and current_close > last_high):
 
             key = ("UP", last_high)
 
@@ -32,7 +32,7 @@ class CHOCHDetector:
                 result["direction"] = "BULLISH"
 
         # Bearish CHOCH
-        elif last_low is not None and current_close < last_low:
+        elif (    trend == "UP"    and last_low is not None    and current_close < last_low):
 
             key = ("DOWN", last_low)
 

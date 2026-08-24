@@ -241,8 +241,19 @@ def update_market_intelligence(**kwargs):
 
     global market_intelligence
 
+    caller = inspect.stack()[1]
+    print(
+        f"[BOARD_CALLER] "
+        f"{caller.filename}:{caller.lineno} "
+        f"{caller.function}"
+    )
+
+    print("[BOARD_KWARGS]", kwargs)
+
     for k, v in kwargs.items():
         market_intelligence[k] = v
+
+    print("[MARKET_BOARD]", market_intelligence)
 
 
 def get_market_intelligence():
@@ -254,4 +265,6 @@ def get_market_intelligence():
 # =====================================
 # LIQUIDITY MEMORY
 # =====================================
+import inspect
+
 latest_liquidity_event = None
