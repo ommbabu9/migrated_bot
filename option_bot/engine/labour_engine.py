@@ -119,7 +119,8 @@ class LabourEngine:
                 price=premium,
                 tag={
                     "type": direction
-                }
+                },
+                trade_time=decision.get("replay_time")
             )
 
             # ---------------------------------

@@ -103,7 +103,12 @@ def forensic_rsi(price, period=14):
 # LOGGER
 # ==========================
 def log(tag, msg):
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] [{tag}] {msg}")
+    now = datetime.now()
+    print(
+        f"[{now.strftime('%Y-%m-%d %H:%M:%S')}] "
+        f"[{tag}] {msg}",
+        flush=True
+    )
 
 
 # ==========================
@@ -240,6 +245,9 @@ def read_live_data(file_path):
                 continue
 
 
+print("\n" + "=" * 80)
+print(f"🚀 SESSION START | {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+print("=" * 80)
 print("🚀 LIVE BOT STARTED")
 
 startup_time = time.time()
@@ -472,8 +480,15 @@ for row in read_live_data("merged.txt"):
 
         shared_state.update_market_intelligence(
             structure=structure,
+            trend=structure.get("trend"),
             market_intent=structure.get("market_intent", "NEUTRAL"),
             structure_strength=structure.get("strength", 0),
+            bos=structure.get("bos"),
+            bos_direction=structure.get("bos_direction"),
+            choch=structure.get("choch"),
+            choch_direction=structure.get("choch_direction"),
+            latest_liquidity_event=structure.get("latest_liquidity_event"),
+            latest_order_block=structure.get("latest_order_block"),
             intent_reason=structure.get("intent_reason", []),
         )
 
@@ -858,7 +873,9 @@ for row in read_live_data("merged.txt"):
                 pass
 
             # ==========================================
-            # EARLY HUNTER — SAME CYCLE OPPOSITE RE-PROBE
+            # EARLY HUNTER — OPPOSITE SIGNAL
+            # OLD THESIS EXIT ONLY
+            # NEW OPPOSITE ENTRY MUST WAIT FOR NEXT CYCLE
             # ==========================================
             try:
                 eh_active = exit_logic.active_trade
@@ -898,8 +915,17 @@ for row in read_live_data("merged.txt"):
 
                         log(
                             "EARLY_HUNTER",
-                            "✅ OLD POSITION CLOSED BY EXIT_LOGIC — SAME CYCLE RE-PROBE OPEN"
+                            "✅ OLD POSITION CLOSED — OPPOSITE ENTRY DEFERRED"
                         )
+
+                    # CRITICAL:
+                    # Opposite signal is NOT allowed to open a new position
+                    # in the same cycle. Require a fresh candle/cycle.
+                    log(
+                        "EARLY_HUNTER",
+                        "🚫 SAME-CYCLE OPPOSITE ENTRY BLOCKED"
+                    )
+                    continue
 
             except Exception as ex:
                 log(
@@ -930,7 +956,70 @@ for row in read_live_data("merged.txt"):
     try:
         if risk.has_position():
 
-            exit_signal = exit_logic.on_price(price)
+            # ==========================================================
+            # 🔥 FIX: EXIT MUST USE ACTIVE OPTION PREMIUM
+            # NOT NIFTY SPOT / LOGGER PRICE
+            # ==========================================================
+            exit_price = price
+
+            try:
+                active_trade = exit_logic.active_trade
+
+                if active_trade:
+                    active_symbol = active_trade.get("symbol")
+
+                    cache = getattr(
+                        shared_state,
+                        "live_option_cache",
+                        {}
+                    )
+
+                    if active_symbol and isinstance(cache, dict):
+                        cache_key = (
+                            active_symbol
+                            if active_symbol.startswith("NFO:")
+                            else f"NFO:{active_symbol}"
+                        )
+
+                        option_data = cache.get(cache_key)
+
+                        if isinstance(option_data, dict):
+                            cached_ltp = option_data.get("last_price")
+
+                            if cached_ltp is not None:
+                                cached_ltp = float(cached_ltp)
+
+                                if cached_ltp > 0:
+                                    exit_price = cached_ltp
+
+                                    print(
+                                        f"[EXIT_PRICE_SOURCE] "
+                                        f"OPTION_CACHE | "
+                                        f"SYMBOL={active_symbol} | "
+                                        f"LTP={exit_price}"
+                                    )
+                                else:
+                                    print(
+                                        f"[EXIT_PRICE_SOURCE] "
+                                        f"CACHE_LTP_INVALID | "
+                                        f"SYMBOL={active_symbol} | "
+                                        f"USING_PREVIOUS_PRICE={price}"
+                                    )
+                        else:
+                            print(
+                                f"[EXIT_PRICE_SOURCE] "
+                                f"CACHE_MISS | "
+                                f"SYMBOL={active_symbol} | "
+                                f"USING_PREVIOUS_PRICE={price}"
+                            )
+
+            except Exception as ex:
+                print(
+                    f"[EXIT_PRICE_SOURCE] "
+                    f"ERROR={ex} | USING_PREVIOUS_PRICE={price}"
+                )
+
+            exit_signal = exit_logic.on_price(exit_price)
 
             if exit_signal:
 
@@ -941,6 +1030,17 @@ for row in read_live_data("merged.txt"):
                     "ENGINE",
                     "➡️ EXIT CONFIRMED BY EXIT_LOGIC — SYNC GLOBAL PM"
                 )
+
+                # Account verified ExitLogic PnL exactly once
+                exit_pnl = exit_signal.get("pnl")
+                if exit_pnl is not None:
+                    risk_manager.update_pnl(float(exit_pnl))
+                    log(
+                        "RISK",
+                        f"✅ EXIT PNL ACCOUNTED | PNL={float(exit_pnl):.2f}"
+                    )
+                else:
+                    log("RISK", "⚠️ EXIT CONFIRMED WITHOUT PNL")
 
                 risk.close_position()
                 clear_runtime_position()

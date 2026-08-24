@@ -1,5 +1,6 @@
 # ==========================================
 import option_bot.runtime.shared_state as shared_state
+from option_bot.mini_system.mini_state_machine import MiniStateMachine
 from option_bot.brain.flow_v2 import FlowV2
 from option_bot.ai_ml.option_chain_confirmation import OptionChainConfirmation
 from option_bot.runtime.shared_state import get_memory_summary, get_pcr_trend, get_oi_trend, get_option_chain_score
@@ -21,6 +22,7 @@ class BrainController:
         self.last_signal = None
 
         self.option_chain = OptionChainConfirmation()
+        self.mini = MiniStateMachine()
 
 
     def on_candle(self, candle, flow):
@@ -84,6 +86,49 @@ class BrainController:
         structure_strength = board.get("structure_strength", 0)
         intent_reason = board.get("intent_reason", [])
 
+        # =====================================
+        # TACTICAL S/R -> HUNTER INPUT
+        # =====================================
+        # Macro S/R remains untouched.
+        # Tactical S/R is only an additional Hunter input.
+        oc_analysis_wrapper = getattr(
+            shared_state,
+            "last_option_chain_analysis",
+            None
+        )
+
+        oc_analysis = (
+            oc_analysis_wrapper.get("analysis", oc_analysis_wrapper)
+            if isinstance(oc_analysis_wrapper, dict)
+            else {}
+        )
+
+        hunter_support = oc_analysis.get(
+            "tactical_support",
+            board.get("support")
+        )
+
+        hunter_resistance = oc_analysis.get(
+            "tactical_resistance",
+            board.get("resistance")
+        )
+
+        hunter_dist_to_support = oc_analysis.get(
+            "dist_to_support"
+        )
+
+        hunter_dist_to_resistance = oc_analysis.get(
+            "dist_to_resistance"
+        )
+
+        self.log(
+            "HUNTER_SR_INPUT",
+            f"S={hunter_support} | "
+            f"R={hunter_resistance} | "
+            f"DIST_S={hunter_dist_to_support} | "
+            f"DIST_R={hunter_dist_to_resistance}"
+        )
+
         self.log(
             "MARKET_INTENT",
             f"INTENT={market_intent} "
@@ -120,11 +165,29 @@ class BrainController:
              trend = "RANGE"
 
         # =====================================
-        # OVERRIDE WITH DOW THEORY STRUCTURE
+        # CANONICAL NIFTY STRUCTURE TRUTH
         # =====================================
-        structure_trend = getattr(shared_state, "latest_trend", "RANGE")
+        # StructureEngine is the single source of truth
+        # for NIFTY market structure.
+        #
+        # IMPORTANT:
+        # UP, DOWN and RANGE are all valid structure states.
+        # Do NOT fall back to Brain's price/flow-derived trend
+        # when StructureEngine reports RANGE.
+        #
+        # This prevents:
+        #     STRUCTURE=RANGE -> ACTIVE=UP/DOWN
+        #
+        # Canonical source:
+        #     shared_state.latest_structure_trend
+        # =====================================
+        structure_trend = getattr(
+            shared_state,
+            "latest_structure_trend",
+            "RANGE"
+        )
 
-        if structure_trend in ("UP", "DOWN"):
+        if structure_trend in ("UP", "DOWN", "RANGE"):
             trend = structure_trend
 
         latest_bos = getattr(shared_state, "latest_bos", False)
@@ -146,6 +209,60 @@ class BrainController:
             shared_state,
             "latest_liquidity_event",
             None,
+        )
+
+        # =====================================
+        # EARLY HUNTER — CONFIRMED LIQUIDITY MEMORY
+        # =====================================
+        # Current liquidity can disappear on the next candle.
+        # Preserve the most recent confirmed sweep for Hunter.
+        # This does NOT create a signal by itself.
+        confirmed_liq_side = getattr(
+            shared_state,
+            "last_confirmed_liquidity_side",
+            None,
+        )
+        confirmed_liq_direction = getattr(
+            shared_state,
+            "last_confirmed_liquidity_direction",
+            None,
+        )
+        confirmed_liq_level = getattr(
+            shared_state,
+            "last_confirmed_liquidity_level",
+            None,
+        )
+        confirmed_liq_time = getattr(
+            shared_state,
+            "last_confirmed_liquidity_time",
+            None,
+        )
+
+        # Prefer current liquidity when available; otherwise use
+        # the last confirmed liquidity memory.
+        hunter_liquidity_side = (
+            latest_liquidity_side
+            if latest_liquidity and latest_liquidity_side
+            else confirmed_liq_side
+        )
+
+        hunter_liquidity_direction = (
+            getattr(
+                shared_state,
+                "latest_liquidity_direction",
+                None,
+            )
+            if latest_liquidity
+            else confirmed_liq_direction
+        )
+
+        self.log(
+            "HUNTER_LIQ_MEMORY",
+            f"CURRENT={latest_liquidity_side} | "
+            f"CONFIRMED={confirmed_liq_side} | "
+            f"DIR={hunter_liquidity_direction} | "
+            f"LEVEL={confirmed_liq_level} | "
+            f"TIME={confirmed_liq_time}"
         )
 
         self.log(
@@ -389,11 +506,18 @@ class BrainController:
         if trend in ("UP", "DOWN"):
             confidence += 20
 
-        # FLOW QUALITY
+        # FLOW QUALITY (Average = stability)
         if abs(avg_flow) >= 3.0:
             confidence += 20
 
         if abs(avg_flow) >= 6.0:
+            confidence += 10
+
+        # CURRENT FLOW QUALITY (Momentum)
+        if abs(flow) >= 5.0:
+            confidence += 10
+
+        if abs(flow) >= 8.0:
             confidence += 10
 
         # VOLATILITY QUALITY
@@ -437,9 +561,17 @@ class BrainController:
 
         # =====================================
         # BLOCK DEAD MARKET
+        # Allow strong structure-based intents even in low volatility.
         # =====================================
 
-        if volatility == "LOW":
+        if (
+            volatility == "LOW"
+            and market_intent == "NEUTRAL"
+        ):
+            self.log(
+                "FILTER",
+                f"🚫 LOW VOLATILITY | INTENT={market_intent}"
+            )
             return None
 
         signal = None
@@ -447,13 +579,13 @@ class BrainController:
         ce_trend = trend == "UP"
         ce_zone = zone == "HIGH"
         ce_flow = flow > 5
-        ce_avg = avg_flow > 1.5
+        ce_avg = True
         ce_close = close > self.close_history[-2]
 
         pe_trend = trend == "DOWN"
         pe_zone = zone == "LOW"
         pe_flow = flow < -5
-        pe_avg = avg_flow < -1.5
+        pe_avg = True
         pe_close = close < self.close_history[-2]
 
         print(
@@ -656,8 +788,7 @@ class BrainController:
             EARLY_ENTRY_ENABLED
             and (
                 (
-                    latest_liquidity
-                    and latest_liquidity_side in ("LOW", "DOWN", "BELOW", "SELL")
+                    hunter_liquidity_side in ("LOW", "DOWN", "BELOW", "SELL")
                 )
                 or (
                     trend == "DOWN"
@@ -675,8 +806,7 @@ class BrainController:
             EARLY_ENTRY_ENABLED
             and (
                 (
-                    latest_liquidity
-                    and latest_liquidity_side in ("HIGH", "UP", "ABOVE", "BUY")
+                    hunter_liquidity_side in ("HIGH", "UP", "ABOVE", "BUY")
                 )
                 or (
                     trend == "UP"
@@ -690,9 +820,65 @@ class BrainController:
             and flow < 0
         )
 
+        # =====================================
+        # 🎯 HUNTER S/R CONFLUENCE
+        # =====================================
+        # S/R does NOT create an entry by itself.
+        # It only strengthens an already-qualified Early Hunter probe.
+        hunter_sr_bonus = 0
+        hunter_sr_side = "NONE"
+
+        try:
+            if (
+                hunter_support is not None
+                and hunter_dist_to_support is not None
+                and float(hunter_dist_to_support) >= 0
+            ):
+                if float(hunter_dist_to_support) <= 25:
+                    hunter_support_bonus = 10
+                elif float(hunter_dist_to_support) <= 50:
+                    hunter_support_bonus = 5
+                else:
+                    hunter_support_bonus = 0
+            else:
+                hunter_support_bonus = 0
+
+            if (
+                hunter_resistance is not None
+                and hunter_dist_to_resistance is not None
+                and float(hunter_dist_to_resistance) >= 0
+            ):
+                if float(hunter_dist_to_resistance) <= 25:
+                    hunter_resistance_bonus = 10
+                elif float(hunter_dist_to_resistance) <= 50:
+                    hunter_resistance_bonus = 5
+                else:
+                    hunter_resistance_bonus = 0
+            else:
+                hunter_resistance_bonus = 0
+
+        except (TypeError, ValueError):
+            hunter_support_bonus = 0
+            hunter_resistance_bonus = 0
+
         if early_ce_trigger:
             signal = "CE"
             early_signal_generated = True
+            hunter_sr_bonus = hunter_support_bonus
+            hunter_sr_side = "SUPPORT"
+
+            final_confidence = min(
+                100,
+                final_confidence + hunter_sr_bonus
+            )
+
+            self.log(
+                "HUNTER_SR_SCORE",
+                f"SIDE=CE | S={hunter_support} | "
+                f"DIST_S={hunter_dist_to_support} | "
+                f"BONUS={hunter_sr_bonus} | "
+                f"FINAL={final_confidence}"
+            )
 
             self.log(
                 "EARLY_HUNTER",
@@ -708,6 +894,21 @@ class BrainController:
         elif early_pe_trigger:
             signal = "PE"
             early_signal_generated = True
+            hunter_sr_bonus = hunter_resistance_bonus
+            hunter_sr_side = "RESISTANCE"
+
+            final_confidence = min(
+                100,
+                final_confidence + hunter_sr_bonus
+            )
+
+            self.log(
+                "HUNTER_SR_SCORE",
+                f"SIDE=PE | R={hunter_resistance} | "
+                f"DIST_R={hunter_dist_to_resistance} | "
+                f"BONUS={hunter_sr_bonus} | "
+                f"FINAL={final_confidence}"
+            )
 
             self.log(
                 "EARLY_HUNTER",
@@ -727,9 +928,9 @@ class BrainController:
         # CE CONTINUATION
         elif (
             (trend == "UP" and intent_ce_cont)
-            and zone == "HIGH"
+
             and flow > 5
-            and avg_flow > 1.5
+            
             and close > self.close_history[-2]
         ):
             signal = "CE"
@@ -737,9 +938,9 @@ class BrainController:
         # PE CONTINUATION
         elif (
             (trend == "DOWN" and intent_pe_cont)
-            and zone == "LOW"
+
             and flow < -5
-            and avg_flow < -1.5
+            
             and close < self.close_history[-2]
         ):
             signal = "PE"
@@ -765,6 +966,48 @@ class BrainController:
             and close < self.close_history[-2]
         ):
             signal = "PE"
+
+
+        mini_signal = self.mini.update(
+            latest_bos=latest_bos,
+            latest_bos_direction=latest_bos_direction,
+            latest_liquidity=latest_liquidity,
+            latest_liquidity_side=latest_liquidity_side,
+            latest_liquidity_event=latest_liquidity_event,
+            candle=candle,
+        )
+
+        shared_state.mini_signal = mini_signal
+        shared_state.mini_state = self.mini.state.name
+        shared_state.mini_direction = self.mini.direction
+
+
+        self.log(
+            "MINI_SYSTEM",
+            f"RESULT={mini_signal} | "
+            f"STATE={self.mini.state.name} | "
+            f"DIR={self.mini.direction} | "
+            f"BOS={latest_bos_direction} | "
+            f"LIQ={latest_liquidity_side} | "
+            f"TIME={candle.get('time', candle.get('datetime', 'NA'))}"
+        )
+
+        self.log(
+            "SIGNAL_TRACE",
+            f"SIGNAL={signal} | "
+            f"TREND={trend} | "
+            f"ZONE={zone} | "
+            f"FLOW={flow:.2f} | "
+            f"AVG={avg_flow:.2f} | "
+            f"EARLY_CE={early_ce_trigger} | "
+            f"EARLY_PE={early_pe_trigger} | "
+            f"SCOUT={early_signal_generated} | "
+            f"MODE={market_mode} | "
+            f"LIQ={latest_liquidity} | "
+            f"LIQ_SIDE={latest_liquidity_side} | "
+            f"CHOCH={latest_choch} | "
+            f"CHOCH_DIR={latest_choch_direction}"
+        )
 
         self.log(
             "DOCTOR",
@@ -846,7 +1089,7 @@ class BrainController:
                         signal == "CE"
                         and trend == "UP"
                         and flow > 5
-                        and avg_flow > 1.5
+                        
                         and latest_bos
                         and latest_bos_direction in ("UP", "BULLISH")
                     )
@@ -855,14 +1098,52 @@ class BrainController:
                         signal == "PE"
                         and trend == "DOWN"
                         and flow < -5
-                        and avg_flow < -1.5
+                        
                         and latest_bos
                         and latest_bos_direction in ("DOWN", "BEARISH")
                     )
                 )
             )
 
-            early_entry_qualified = scout_entry
+            # EARLY HUNTER QUALIFICATION
+            # Scout signal alone must not bypass downstream quality gates.
+            # NIFTY structure remains the primary truth.
+            # Require structure-aligned confirmation before treating the
+            # probe as a qualified early entry.
+            early_entry_qualified = (
+                scout_entry
+                and (
+                    (
+                        signal == "CE"
+                        and (
+                            (
+                                latest_bos
+                                and latest_bos_direction in ("UP", "BULLISH")
+                            )
+                            or (
+                                latest_choch
+                                and latest_choch_direction == "BULLISH"
+                            )
+                        )
+                        and flow > 0
+                    )
+                    or
+                    (
+                        signal == "PE"
+                        and (
+                            (
+                                latest_bos
+                                and latest_bos_direction in ("DOWN", "BEARISH")
+                            )
+                            or (
+                                latest_choch
+                                and latest_choch_direction == "BEARISH"
+                            )
+                        )
+                        and flow < 0
+                    )
+                )
+            )
 
             if early_entry_qualified:
                 self.log(
@@ -881,6 +1162,12 @@ class BrainController:
             # =====================================
 
             analysis = getattr(shared_state, "last_option_chain_analysis", None)
+
+            confirmation = {
+                "score": 0,
+                "trade_permission": {"CE": "ALLOW", "PE": "ALLOW"},
+                "confidence_bonus": 0,
+            }
 
             if analysis:
 
@@ -908,7 +1195,7 @@ class BrainController:
                 state = confirmation["trade_permission"].get(signal, "ALLOW")
 
                 if state == "BLOCK":
-                    if scout_entry:
+                    if early_entry_qualified:
                         self.log(
                             "EARLY_ENTRY",
                             f"⚡ OC GATE OPEN FOR EARLY | {signal} | "
@@ -923,6 +1210,7 @@ class BrainController:
                             f"🚫 OPTION CHAIN BLOCK ({signal}) | Score={confirmation['score']}"
                         )
                         self.log("DOCTOR", "BLOCKED: OPTION_CHAIN")
+                        self.log("GATE_TRACE","GATE=OPTION_CHAIN")
                         return None
 
                 elif state == "CAUTION":
@@ -1035,6 +1323,7 @@ class BrainController:
                     f"flags={','.join(story_flags)}"
                 )
                 self.log("DOCTOR","BLOCKED: STORY_OR_DNA")
+                self.log("GATE_TRACE","GATE=STORY_OR_DNA")
                 return None
 
             # =====================================
@@ -1116,6 +1405,7 @@ class BrainController:
                         "🚫 FLOW_FLIP CONSENSUS -> NO TRADE"
                     )
                     self.log("DOCTOR","BLOCKED: FLOW_FLIP_CONSENSUS")
+                    self.log("GATE_TRACE","GATE=FLOW_FLIP")
                     return None
 
             # =====================================
@@ -1206,8 +1496,12 @@ class BrainController:
                 )
 
                 balanced_strong_exception = (
-                    flow_matches
-                    and oc_strong_allow
+                    bos_matches
+                    and flow_matches
+                    and (
+                        oc_strong_allow
+                        or abs(oc_score) >= 30
+                    )
                 )
 
                 if balanced_strong_exception:
@@ -1224,6 +1518,7 @@ class BrainController:
                     )
                     self.log("DOCTOR","BLOCKED: LOW_QUALITY_BALANCED")
                     self.log("FORENSIC","BLOCKED_BY_AI_GATE")
+                    self.log("GATE_TRACE","GATE=AI_QUALITY")
                     return None
 
             board = shared_state.get_market_intelligence()

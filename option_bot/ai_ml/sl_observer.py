@@ -42,6 +42,35 @@ class SLObserver:
         premium_history=None
     ):
 
+        # ==========================================================
+        # NSE SESSION GUARD
+        # Forensic observer memory only: 09:15 - 15:30 IST
+        # Does NOT change actual broker exit execution.
+        # ==========================================================
+        now = datetime.now()
+        minutes = now.hour * 60 + now.minute
+
+        if not (555 <= minutes <= 930):
+            print(
+                "[AI OBSERVER] BLOCKED OUTSIDE NSE SESSION "
+                f"| TIME={now.strftime('%Y-%m-%d %H:%M:%S')}"
+            )
+            return
+
+        # ==========================================================
+        # DUPLICATE ACTIVE-SL GUARD
+        # ==========================================================
+        if self.active_sl is not None:
+            if (
+                self.active_sl.get("trade_id") == trade_id
+                and self.active_sl.get("symbol") == symbol
+            ):
+                print(
+                    "[AI OBSERVER] DUPLICATE SL MEMORY BLOCKED "
+                    f"| SYMBOL={symbol} | TRADE_ID={trade_id}"
+                )
+                return
+
         self.active_sl = {
 
             "direction": direction,
@@ -275,6 +304,12 @@ class SLObserver:
 
             "entry_price":
                 self.active_sl["entry_price"],
+
+            "trade_id":
+                self.active_sl["trade_id"],
+
+            "symbol":
+                self.active_sl["symbol"],
 
             "sl_hits":
                 self.active_sl["sl_hits"],

@@ -130,6 +130,10 @@ class ExitLogic:
             "early_peak_profit":
             0.0,
 
+            # NORMAL TRADE MFE — persistent maximum favorable profit
+            "normal_peak_profit":
+            0.0,
+
             "early_expansion_armed":
             False,
 
@@ -352,6 +356,14 @@ class ExitLogic:
             # -------------------------
             profit_now = live_premium - trade["entry_price"]
 
+            # NORMAL TRADE MFE
+            # Keep the highest favorable profit reached by normal trades.
+            if not trade.get("early_entry", False):
+                trade["normal_peak_profit"] = max(
+                    trade.get("normal_peak_profit", 0.0),
+                    profit_now
+                )
+
             if profit_now <= -3:
                 score -= 15
             if profit_now <= -6:
@@ -451,6 +463,196 @@ class ExitLogic:
             )
 
         # ==========================
+
+        # ==========================================================
+        # 🧠 MARKET-AWARE RUNNER V2 CONTEXT
+        # ==========================================================
+
+        try:
+            runner_flow = getattr(
+                shared_state,
+                "latest_flow",
+                0
+            )
+
+            runner_trend = getattr(
+                shared_state,
+                "latest_trend",
+                "RANGE"
+            )
+
+            runner_structure = getattr(
+                shared_state,
+                "latest_structure_trend",
+                "RANGE"
+            )
+
+            runner_mode = getattr(
+                shared_state,
+                "latest_market_mode",
+                "ROTATIONAL"
+            )
+
+            runner_confidence = getattr(
+                shared_state,
+                "latest_confidence",
+                0
+            )
+
+        except Exception:
+            runner_flow = 0
+            runner_trend = "RANGE"
+            runner_structure = "RANGE"
+            runner_mode = "ROTATIONAL"
+            runner_confidence = 0
+
+        # ----------------------------------------------------------
+        # MARKET HEALTH
+        # ----------------------------------------------------------
+
+        try:
+            runner_board = shared_state.get_market_intelligence()
+
+            runner_health = runner_board.get(
+                "trade_health",
+                runner_board.get(
+                    "momentum_health",
+                    50
+                )
+            )
+
+        except Exception:
+            runner_health = 50
+
+        # ----------------------------------------------------------
+        # MARKET SUPPORT / PRESSURE
+        # ----------------------------------------------------------
+
+        runner_support = 0
+        runner_pressure = 0
+
+        if direction == "CE":
+
+            if runner_structure == "UP":
+                runner_support += 4
+            elif runner_structure == "DOWN":
+                runner_pressure += 4
+
+            if runner_trend == "UP":
+                runner_support += 2
+            elif runner_trend == "DOWN":
+                runner_pressure += 2
+
+            if runner_flow > 0:
+                runner_support += 2
+            elif runner_flow < -4:
+                runner_pressure += 2
+
+        else:
+
+            if runner_structure == "DOWN":
+                runner_support += 4
+            elif runner_structure == "UP":
+                runner_pressure += 4
+
+            if runner_trend == "DOWN":
+                runner_support += 2
+            elif runner_trend == "UP":
+                runner_pressure += 2
+
+            if runner_flow < 0:
+                runner_support += 2
+            elif runner_flow > 4:
+                runner_pressure += 2
+
+        if runner_health >= 80:
+            runner_support += 2
+
+        elif runner_health <= 35:
+            runner_pressure += 3
+
+        if runner_support >= runner_pressure + 4:
+            runner_market_state = "SUPPORTIVE"
+
+        elif runner_pressure >= runner_support + 4:
+            runner_market_state = "AGAINST"
+
+        else:
+            runner_market_state = "MIXED"
+
+        # ----------------------------------------------------------
+        # PREMIUM VELOCITY / MFE / PULLBACK
+        # ----------------------------------------------------------
+
+        runner_history = trade.get(
+            "premium_history",
+            []
+        )
+
+        runner_velocity = 0.0
+
+        if len(runner_history) >= 3:
+            runner_velocity = (
+                runner_history[-1]
+                -
+                runner_history[-3]
+            )
+
+        runner_profit = (
+            live_premium
+            -
+            trade["entry_price"]
+        )
+
+        # ==========================================================
+        # LIVE-CAPTURED MFE — USE THE CORRECT PEAK FOR THIS TRADE
+        # ==========================================================
+        if trade.get("early_entry", False):
+            stored_mfe = trade.get("early_peak_profit", 0.0)
+        else:
+            stored_mfe = trade.get("normal_peak_profit", 0.0)
+
+        runner_mfe = max(
+            stored_mfe,
+            runner_profit
+        )
+
+        runner_pullback = max(
+            0.0,
+            runner_mfe - runner_profit
+        )
+
+        # IMPORTANT:
+        # Defined here so BOTH runner branches can safely use them.
+
+        favorable_velocity = (
+            (direction == "CE" and runner_velocity > 1.5)
+            or
+            (direction == "PE" and runner_velocity < -1.5)
+        )
+
+        adverse_velocity = (
+            (direction == "CE" and runner_velocity < -1.5)
+            or
+            (direction == "PE" and runner_velocity > 1.5)
+        )
+
+        self.log(
+            "MARKET_AWARE",
+            f"STATE={runner_market_state} | "
+            f"SUP={runner_support} | "
+            f"PRESS={runner_pressure} | "
+            f"STRUCT={runner_structure} | "
+            f"TREND={runner_trend} | "
+            f"FLOW={runner_flow:.2f} | "
+            f"MODE={runner_mode} | "
+            f"CONF={runner_confidence} | "
+            f"HEALTH={runner_health} | "
+            f"VEL={runner_velocity:.2f} | "
+            f"MFE={runner_mfe:.2f} | "
+            f"PB={runner_pullback:.2f}"
+        )
+
         # 🎯 TARGET HIT
         # ==========================
 
@@ -675,8 +877,10 @@ class ExitLogic:
             }
 
         # ==========================
-        # 🍦 CONE TRAILING
-        # ==========================
+
+        # ==========================================================
+        # 🧠 MARKET-AWARE RUNNER + INTELLIGENT CONE V2
+        # ==========================================================
 
         profit = (
             live_premium
@@ -684,24 +888,60 @@ class ExitLogic:
             trade["entry_price"]
         )
 
-        # EARLY HUNTER runner uses asymmetric protection.
-        # Normal trades retain the verified cone unchanged.
+        # ==========================================================
+        # EARLY HUNTER RUNNER
+        # ==========================================================
+
         if (
             trade.get("early_entry", False)
             and trade.get("early_expansion_armed", False)
         ):
+
             trade["trail_started"] = True
 
-            peak = trade.get("early_peak_profit", profit)
+            peak = trade.get(
+                "early_peak_profit",
+                profit
+            )
 
+            # Base lock
             if peak < 10:
                 lock_profit = 1.0
+
             elif peak < 15:
-                lock_profit = max(2.0, peak - 8.0)
+                lock_profit = peak - 8.0
+
             elif peak < 25:
                 lock_profit = peak - 10.0
+
             else:
                 lock_profit = peak - 12.0
+
+            # Market breathing
+            if runner_market_state == "SUPPORTIVE":
+                lock_profit -= 2.0
+
+            elif runner_market_state == "AGAINST":
+                lock_profit += 2.0
+
+            # Velocity
+            if favorable_velocity:
+                lock_profit -= 1.0
+
+            elif adverse_velocity:
+                lock_profit += 1.0
+
+            # Pullback protection
+            if runner_pullback >= 8:
+                lock_profit += 1.5
+
+            elif runner_pullback >= 5:
+                lock_profit += 0.75
+
+            lock_profit = max(
+                1.0,
+                lock_profit
+            )
 
             runner_sl = (
                 trade["entry_price"]
@@ -711,19 +951,29 @@ class ExitLogic:
 
             old_sl = trade["sl"]
 
+            # MONOTONIC SL — NEVER MOVE BACKWARD
             trade["sl"] = max(
                 old_sl,
                 runner_sl
             )
 
             if trade["sl"] > old_sl:
+
                 self.log(
-                    "EARLY_HUNTER",
-                    f"🏃 RUNNER TRAIL | "
+                    "MARKET_AWARE",
+                    f"🏃 RUNNER V2 | "
+                    f"STATE={runner_market_state} | "
                     f"MFE={peak:.2f} | "
+                    f"PROFIT={profit:.2f} | "
+                    f"VEL={runner_velocity:.2f} | "
+                    f"PB={runner_pullback:.2f} | "
                     f"LOCK={lock_profit:+.2f} | "
                     f"SL={trade['sl']:.2f}"
                 )
+
+        # ==========================================================
+        # NORMAL INTELLIGENT CONE
+        # ==========================================================
 
         elif profit >= 4:
 
@@ -731,12 +981,42 @@ class ExitLogic:
 
             if profit < 8:
                 cone_gap = 7.0
+
             elif profit < 12:
                 cone_gap = 6.0
+
             elif profit < 16:
                 cone_gap = 5.0
+
             else:
                 cone_gap = 4.5
+
+            # Market breathing
+            if runner_market_state == "SUPPORTIVE":
+                cone_gap += 1.5
+
+            elif runner_market_state == "AGAINST":
+                cone_gap -= 1.5
+
+            # Velocity
+            if favorable_velocity:
+                cone_gap += 1.0
+
+            elif adverse_velocity:
+                cone_gap -= 1.0
+
+            # Pullback
+            if runner_pullback >= 8:
+                cone_gap -= 1.0
+
+            elif runner_pullback >= 5:
+                cone_gap -= 0.5
+
+            # Safe bounds
+            cone_gap = max(
+                3.5,
+                min(9.0, cone_gap)
+            )
 
             cone_sl = (
                 live_premium
@@ -746,6 +1026,7 @@ class ExitLogic:
 
             old_sl = trade["sl"]
 
+            # MONOTONIC SL — NEVER MOVE BACKWARD
             trade["sl"] = max(
                 old_sl,
                 cone_sl
@@ -754,14 +1035,16 @@ class ExitLogic:
             if trade["sl"] > old_sl:
 
                 self.log(
-                    "EXIT",
-                    f"🍦 CONE TRAIL | "
-                    f"PROFIT={profit:.2f} "
-                    f"GAP={cone_gap:.2f} "
+                    "MARKET_AWARE",
+                    f"🍦 CONE V2 | "
+                    f"STATE={runner_market_state} | "
+                    f"PROFIT={profit:.2f} | "
+                    f"GAP={cone_gap:.2f} | "
+                    f"VEL={runner_velocity:.2f} | "
+                    f"PB={runner_pullback:.2f} | "
                     f"SL={trade['sl']:.2f}"
                 )
 
-        # ==========================
         # 🧪 FIRST 3-MIN FAIL EXIT
         # ==========================
 
@@ -1213,17 +1496,24 @@ class ExitLogic:
                 # ==========================
                 # 🚨 THESIS DEAD EXIT
                 # ==========================
+                # =====================================
+                # CANONICAL NIFTY STRUCTURE — THESIS TRUTH
+                # =====================================
+                # Exit thesis direction must follow the
+                # raw NIFTY StructureEngine trend.
+                # Brain ACTIVE trend is intentionally NOT
+                # authoritative here.
                 thesis_dead = (
                     (
                         direction == "CE"
                         and latest_flow <= -8
-                        and latest_trend != "UP"
+                        and latest_structure_trend != "UP"
                     )
                     or
                     (
                         direction == "PE"
                         and latest_flow >= 8
-                        and latest_trend != "DOWN"
+                        and latest_structure_trend != "DOWN"
                     )
                 )
 
@@ -1255,19 +1545,23 @@ class ExitLogic:
                 # ==========================
                 # 🟢 ADAPTIVE SOFT HOLD
                 # ==========================
+                # =====================================
+                # CANONICAL NIFTY STRUCTURE — SOFT HOLD
+                # =====================================
                 soft_hold = (
-                    trade["sl_hits"] == 1
+                    not trade.get("trail_started", False)
+                    and trade["sl_hits"] == 1
                     and (
                         (
                             direction == "CE"
                             and latest_flow > 0
-                            and latest_trend == "UP"
+                            and latest_structure_trend == "UP"
                         )
                         or
                         (
                             direction == "PE"
                             and latest_flow < 0
-                            and latest_trend == "DOWN"
+                            and latest_structure_trend == "DOWN"
                         )
                     )
                 )
@@ -1292,10 +1586,11 @@ class ExitLogic:
                         (direction == "PE" and latest_flow < 0)
                     )
 
+                    # Canonical NIFTY structure confirmation.
                     trend_ok = (
-                        (direction == "CE" and latest_trend == "UP")
+                        (direction == "CE" and latest_structure_trend == "UP")
                         or
-                        (direction == "PE" and latest_trend == "DOWN")
+                        (direction == "PE" and latest_structure_trend == "DOWN")
                     )
 
                     structure_ok = True
@@ -1429,7 +1724,28 @@ class ExitLogic:
                     # HYBRID may protect only the FIRST SL touch.
                     # Once 2/2 is confirmed (including EARLY HUNTER forced
                     # confirmation), it cannot veto the confirmed SL exit.
-                    if (
+                    #
+                    # EARLY HUNTER STRUCTURE AUTHORITY:
+                    # NIFTY raw structure has priority when it is already
+                    # against the active trade at the SL touch.
+                    structure_authority_against = (
+                        (direction == "CE" and latest_structure_trend == "DOWN")
+                        or
+                        (direction == "PE" and latest_structure_trend == "UP")
+                    )
+
+                    if structure_authority_against:
+                        self.log(
+                            "HYBRID",
+                            f"🚨 STRUCTURE AUTHORITY | "
+                            f"DIR={direction} | "
+                            f"NIFTY_STRUCTURE={latest_structure_trend} | "
+                            f"HYBRID_PROTECTION=BLOCKED"
+                        )
+
+                        doctor_allow_exit = True
+
+                    elif (
                         hybrid_decision == "HOLD"
                         and trade["sl_hits"] < 2
                     ):
@@ -1442,7 +1758,8 @@ class ExitLogic:
                     )
 
                 if (
-                    soft_sl_eligible
+                    not trade.get("trail_started", False)
+                    and not structure_authority_against
                     and trade["sl_hits"] == 1
                 ):
                     doctor_allow_exit = False
@@ -1453,6 +1770,28 @@ class ExitLogic:
                     )
 
                 try:
+                    # ==========================================================
+                    # 🏆 WINNER PROTECTION
+                    # Runner V2 has already started and current profit is positive.
+                    # A confirmed SL touch must bank the protected winner.
+                    # ==========================================================
+                    protected_winner = (
+                        trade.get("trail_started", False)
+                        and profit > 0
+                        and trade["sl_hits"] >= 1
+                    )
+
+                    if protected_winner:
+                        doctor_allow_exit = True
+                        self.log(
+                            "DOCTOR",
+                            f"🏆 WINNER PROTECTION | "
+                            f"PROFIT={profit:.2f} | "
+                            f"MFE={trade.get('early_peak_profit', 0.0):.2f} | "
+                            f"SL_HITS={trade['sl_hits']} | "
+                            f"DOCTOR=EXIT"
+                        )
+
                     chief = self.chief.decide(
                         brain=None,
                         hybrid="EXIT" if doctor_allow_exit else "HOLD",
@@ -1580,6 +1919,7 @@ class ExitLogic:
         else:
 
             # recovered
+            trade["sl_touch_active"] = False
             trade["sl_hits"] = 0
 
         return None

@@ -1,6 +1,6 @@
 class OptionChainAnalyzer:
 
-    def analyze(self, rows):
+    def analyze(self, rows, spot=None):
 
         ce_total_oi = sum(
             row.get("ce_oi", 0)
@@ -28,6 +28,48 @@ class OptionChainAnalyzer:
             rows,
             key=lambda r: r.get("pe_oi", 0),
             default={"strike": None, "pe_oi": 0}
+        )
+
+        # ============================================================
+        # TACTICAL S/R — nearest OI levels around current spot
+        # Macro S/R remains max-OI support/resistance.
+        # Tactical S/R gives the Hunter nearby actionable levels.
+        # ============================================================
+        # Use the REAL live NIFTY spot supplied by the observer.
+        # Never infer spot from max-OI strikes.
+        if spot is None:
+            for r in rows:
+                if r.get("spot") is not None:
+                    spot = float(r["spot"])
+                    break
+
+        if spot is None:
+            raise ValueError(
+                "OptionChainAnalyzer.analyze() requires live spot"
+            )
+
+        spot = float(spot)
+
+        strikes = sorted({
+            float(r["strike"])
+            for r in rows
+            if r.get("strike") is not None
+        })
+
+        lower_strikes = [x for x in strikes if x <= spot]
+        upper_strikes = [x for x in strikes if x >= spot]
+
+        tactical_support = max(lower_strikes) if lower_strikes else None
+        tactical_resistance = min(upper_strikes) if upper_strikes else None
+
+        dist_to_support = (
+            round(spot - tactical_support, 2)
+            if tactical_support is not None else None
+        )
+
+        dist_to_resistance = (
+            round(tactical_resistance - spot, 2)
+            if tactical_resistance is not None else None
         )
 
         oi_imbalance = pe_total_oi - ce_total_oi
@@ -64,8 +106,15 @@ class OptionChainAnalyzer:
             "ce_total_oi": ce_total_oi,
             "pe_total_oi": pe_total_oi,
             "pcr": pcr,
+            # Macro option-chain S/R
             "resistance": ce_resistance.get("strike"),
             "support": pe_support.get("strike"),
+
+            # Tactical S/R around current spot
+            "tactical_support": tactical_support,
+            "tactical_resistance": tactical_resistance,
+            "dist_to_support": dist_to_support,
+            "dist_to_resistance": dist_to_resistance,
             "max_ce_oi": ce_resistance.get("ce_oi", 0),
             "max_pe_oi": pe_support.get("pe_oi", 0),
             "call_oi": ce_total_oi,
